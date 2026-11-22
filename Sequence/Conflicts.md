@@ -174,11 +174,18 @@ An entry marked **Decided** records the canonical resolution implemented across 
 
 - **Decided.** ToxiGen is admitted under one `AcademicCurated` corpus witness trunk; the generator model, prompt, and human annotators are participant entities in each record, attesting how each statement was generated and rated rather than asserting harmful text as truth ([9. Sources](Sources.md) operation 9.4; [Corpora: ToxiGen](../Corpora/ToxiGen.md)).
 
-## Chess
+## Chess and state-transition trajectories
 
 ### K1. The ladder's conductor: `fastchess` for matches and SPRT, `cutechess` for watched GUI play
 
 - **Decided (2026-10-06).** `fastchess` conducts automated engine matches, pentanomial SPRT gates across ablation rungs, CPU-affinity pinning (`-use-affinity`), and UCI compliance checks; `cutechess` conducts watched GUI sessions and cross-checks; and Ordo computes chess-ladder ratings over closed match sets, kept strictly separate from Laplace `consensus` Glicko-2 standings ([27. Chess](Chess.md) operation 27.7).
+
+### K2. Pure state trajectories (`[P0, P1, …, Pn]`), `[P_k, P_{k+1}]` transitions, and altitude-scoped occurrences (zero KVP tag bags)
+
+- **Earlier defect.** Initial PGN ingestion interleaved move tuples inside game trajectories (`[P0, M0, P1, …]` and `[P, M, P']`), causing sawtooth 4D curves between 32-piece board centroids and 3-part move tuples, and decomposed raw PGN headers and clock comments as literal string key-value pairs (`["White", name]`, `["WhiteElo", "2850"]`, `["CurrentPosition", "<FEN>"]`, `["Link", "https://…"]`, `"[%clk 0:09:58.5]"`)—colliding on English words `"White"`/`"Black"`, severing Elo from the player, violating the no-FEN-entity law, and minting ~245 entities per game.
+- **Decided.** Across chess and all state-transition modalities ([27. Chess](Chess.md) operations 27.2 and 27.3; [Corpora: Games](../Corpora/Games.md)):
+  1. **Pure state-to-state trajectories:** A line is `[P0, P1, P2, …, Pn]` (`n + 1` canonical board states; `P0` alone for `n == 0`), and a witnessed transition claim is `[P_k, P_{k+1}]` scored by mover outcome (`1.0 / 0.5 / 0.0`). Rules (`chess.firmware`) govern which `P_k → P_{k+1}` deltas are legal and terminal; custom start FENs decode directly into `P0 = line[0]` with zero stored FEN strings, and SAN/UCI/FEN/PGN headers are synthesized at the read edge.
+  2. **Altitude inheritance & FIDE highway intersection:** Facts attach once at the exact altitude where they hold or change—`["FIDE", FideId]` (`["FIDE", 1503014]`) at the player highway altitude across `fide`, PGN `WhiteFideId`/`BlackFideId`, and Wikidata `P1440`; positional seats `[seat_0, seat_1]` (`0` = White, `1` = Black, binding `[player, elo]` with compositional decimal `elo`), outcome codepoint, numeric date `[Y, M, D]`, time control, event, venue, and ECO once at the game occurrence altitude; and compositional integer decisecond `clocks` (`[c_0, …, c_{n-1}]`) plus genuine commentary/variations only at the ply altitude. Ephemeral URLs (`Link`, `ECOUrl`), `CurrentPosition` FENs, duplicate UTC timestamps, and string KVP wrappers are never recorded.
 
 ## What this page leaves behind
 

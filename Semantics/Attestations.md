@@ -12,7 +12,7 @@ Curated corpora give attestations, observations, witnessing, usage, examples, an
 
 Entities get the attestations, because an entity is the complete structure being attested to. Codepoints get attestations, such as a stroke count; words get attestations; sentences get attestations; and so on at every tier. A sentence from OpenSubtitles, for example, is attested to be English, or whichever language it is.
 
-Attestations are recorded at the highest tier possible for a given corpus. OpenSubtitles gives the language of sentences, not of words.
+Attestations and occurrence metadata obey strict **altitude inheritance**: each fact is recorded **once** at the highest compositional tier where it holds or changes—never stamped onto child plies, clauses, or tokens, and never serialized as flat key-value string pairs (`["White", name]`, `["WhiteElo", "2850"]`). OpenSubtitles gives the language of sentences, not of words; geographic hierarchy records City, State, and Zip once rather than repeating them per street; and a chess game records `[seat_0, seat_1]` and ratings once at the game/player altitude while ply-level storage holds only per-ply deltas such as numeric clock readings. Shared content entities (`"legal"` across ten thousand law-office documents, `"255"` across prose/code/pixels, or board state `P_k` across openings, games, and tablebases) never clone or overwrite one another: witnesses stack and intersect on the same `lp_id` through GIN posting lists.
 
 ## Strands
 

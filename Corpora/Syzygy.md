@@ -29,7 +29,7 @@ A table is a deterministic provider ([INVENTIONS](../Repositories/Laplace/docs/I
 | `lp_tablebase_wdl`, `lp_tablebase_dtz` | the verdict for the side to move; 0 where the tables do not cover the position (more pieces than they hold, castling rights) |
 | `lp_tablebase_rank` | every legal move, best first: the mover's result, then a win's soonest zeroing and a loss's latest, then the position that zeroes again soonest |
 | `lp_tablebase_line` | the best-play line, rank's first move each ply, to mate, through each zeroing move into the smaller tables, with its result under the 50-move rule |
-| `lp_tablebase_probe_fen`, `lp_tablebase_line_fen` | the same from a FEN, each move and ply with its SAN, UCI, the IDs of the move and the position it makes, and the ID of its `[P, M, P']` claim |
+| `lp_tablebase_probe_fen`, `lp_tablebase_line_fen` | the same from a FEN, each move and ply with its SAN, UCI, the IDs of the move and the position it makes, and the ID of its `[P_k, P_{k+1}]` claim |
 
 A table is mapped (`os_map_read`) when a probe first needs it and is never read whole. At most `max_open` tables are mapped at once (64 by default), and the least recently used one no probe holds is unmapped first. A 5-piece pawn position's line maps only the tables its probes reach: ten for `8/4k3/8/8/8/3PK3/8/2R2r2 w`, and the same line comes out with two mapped at most (`laplace tablebase -n 2`).
 
@@ -49,7 +49,7 @@ The database is read beside the probe, in one containment probe of the position 
 The recipe (`lines.recipe`) says `grammar pgn`, `records played` and `input decode syzygy` ([Recipes](../Reference/Recipes.md)). The decoder (`src/chess_syzygy.c`) works once a run, when the first table is opened:
 
 1. It reads the database the ingest loads into, through the Engine's reader. It takes the trunks of the sources whose recipes read chess (`grammar pgn`, or a part read by it) and walks down a level at a time to their records, the vertices said `RECORD`.
-2. From each record it finds the line the record holds, at most three levels down. A line is a composition of an odd number of constituents, at least three, whose first and last are positions. Only a path's ends and length cross the socket (`ends_of`).
+2. From each record it finds the line the record holds, at most three levels down. A line is a composition of at least two canonical board positions (`[P0, P1, …, Pn]`) whose first and last constituents are positions. Only a path's ends and length cross the socket (`ends_of`).
 3. It decodes the last position of each line. For each line that ends within the tables' pieces, it decodes every position of the line. A position is decoded from its constituents by the IDs `chess_rules.c` composes, and each is checked by composing its ID again. A position with castling rights is in no table.
 4. From each reached position it probes the best-play line. A drawn position has none. A line another reached position's line holds from its start on, with the same result, is that line's tail and is not written again.
 5. Each table's file is then the lines that begin in its material, either colouring, in their positions' ID order.
@@ -62,14 +62,14 @@ A line is written as the PGN a game of it is, its start a FEN tag of the positio
 1... Kg8 2. Kb2 Kh8 3. Kc3 Kg8 4. Kd4 Kh8 5. Ke5 Kg8 6. Kf6 Kh8 7. Qg7# 1-0
 ```
 
-`chess.c` reads it as it reads every game ([Chess](../Sequence/Chess.md)): the record `[line, [FEN, text]]`, its line `[P0, M0, P1, …, P12]`, and for each move the `[P, M, P']` claim a game that plays it records, scored for the side that moves (1 for White's moves here, 0 for Black's), attested by the Syzygy trunk. The IDs, from the Engine's `tests/syzygy-tablebase.sh`:
+`chess.c` reads it as it reads every game ([Chess](../Sequence/Chess.md)): the occurrence record `[line, meta]` (where `line` is the pure board-state trajectory `[P0, P1, …, P12]` and `meta` carries the outcome `'1'` with no redundant FEN string), and for each ply the `[P_k, P_{k+1}]` transition claim a game that plays it records, scored for the side that moves (1 for White's moves here, 0 for Black's), attested by the Syzygy trunk. The IDs, from the Engine's `tests/syzygy-tablebase.sh`:
 
 | | ID |
 | --- | --- |
 | P0, `7k/1Q6/8/8/8/8/8/K7 b`, a loss in 12 | `ba7239ecffb26a06aca87a451b8fea07` |
-| the line `[P0, M0, …, P12]` | `6554c79ccee9acdcb4aa4adfa1b4a6d3` |
-| the first transition, `[P0, Kh8-g8, P1]` | `ac29dc80b021cf10a8981eff93aff99b` |
-| the last, `Qg7#` | `af54408d836efc56137dcc45c70a0f9e` |
+| the line `[P0, P1, …, P12]` | `b8deb32ea992db34bb6e765a027153a7` |
+| the first transition, `[P0, P1]` (`1... Kg8`) | `d733ad489eb46d6987211c335707f6ee` |
+| the last transition, `[P11, P12]` (`7. Qg7#`) | `93baa643af35c92087fb56f0b0aa9644` |
 
 P0 is the position after `1. Qxb7` in the Engine's `reaches.pgn`, a game that takes Black's last pawn, and that game's `1... Kg8` is the tables' move: the game and the tablebase line claim one transition, by identity alone.
 

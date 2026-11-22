@@ -38,9 +38,9 @@ Centroids collide in the 4-ball by commutativity, while trajectories separate wi
 
 ## Trajectories
 
-Content is stored as physicality trajectories on geometry ZM. The physical trajectory records the order of the constituents, so no ordinal is needed in the metadata.
+Content is stored as physicality trajectories on geometry ZM. The physical trajectory records the order of the constituents, so no ordinal or string column-name key (`"White"`, `"Black"`) is needed in the metadata, and state-transition domains store pure sequences of canonical states (`[P0, P1, …, Pn]`) where consecutive states `P_k → P_{k+1}` define the transition without interleaving redundant move labels or repeating parent-altitude metadata on child vertices.
 
-The trajectory and its GIN index (`laplace_path_ops`) give containment, precedes, follows, co-occurrence, gap distance, and **microsecond salience** ([19. Pull](../Sequence/Pull.md) operation 19.11)—intrinsic self-information $I(e)$ from GIN posting cardinalities, joint span contraction and multi-tier promotion, and `M`-outcome `WIN`/`LOSS` causal contrast—without edge tables or separate stat tables.
+The trajectory and its GIN index (`laplace_path_ops`) give containment, precedes, follows, co-occurrence, gap distance, multi-witness set intersections (ten thousand documents intersecting on `"legal"`, or openings, games, and tablebase lines intersecting on board state `P_k`), and **microsecond salience** ([19. Pull](../Sequence/Pull.md) operation 19.11)—intrinsic self-information $I(e)$ from GIN posting cardinalities, joint span contraction and multi-tier promotion, and `M`-outcome `WIN`/`LOSS` causal contrast—without edge tables or separate stat tables.
 
 ## Hop and fanout
 
