@@ -6,8 +6,8 @@
 
 | Table | Columns | Partitioned |
 | --- | --- | --- |
-| `entity` | `id blake3`, `tier smallint`, `coord geometry(PointZM)` (the real 4D coordinate), `hilbert bigint`, `mask bit(64)` (`CHECK laplace_mask_valid`) | 9 tier range partitions (`entity_t0`..`entity_t8plus`, `RANGE (tier)`), primary key `(id, tier)` (see [30. Conflicts](../Sequence/Conflicts.md) P4) |
-| `physicality` | `entity blake3`, `tier smallint`, `hilbert bigint`, `path geometry` (the constituents' IDs in X/Y/Z; each vertex's M its run, role, outcome, and position: [Physicality](../Storage/Physicality.md#physicality)), `mask bit(64)` (`CHECK laplace_mask_valid`) | 9 tier range partitions (`physicality_t0`..`physicality_t8plus`, `RANGE (tier)`), primary key `(entity, tier)`, foreign key `(entity, tier) → entity(id, tier) ON UPDATE CASCADE` |
+| `entity` | `id blake3`, `tier smallint`, `coord geometry(PointZM)` (the real 4D coordinate), `hilbert bigint`, `mask bigint` (`CHECK laplace_mask_valid`) | 9 tier range partitions (`entity_t0`..`entity_t8plus`, `RANGE (tier)`), primary key `(id, tier)` (see [30. Conflicts](../Sequence/Conflicts.md) P4) |
+| `physicality` | `entity blake3`, `tier smallint`, `path geometry` (the constituents' IDs in X/Y/Z; each vertex's M its run, role, outcome, and position: [Physicality](../Storage/Physicality.md#physicality)), `mask bigint` (`CHECK laplace_mask_valid`) | 9 tier range partitions (`physicality_t0`..`physicality_t8plus`, `RANGE (tier)`), primary key `(entity, tier)`, foreign key `(entity, tier) → entity(id, tier) ON UPDATE CASCADE` |
 | `attestation` | `claim blake3`, `witness blake3` (the source's trunk ID), `lineage blake3` (or NULL), `games bigint`, `tokens bigint`, `score double precision`, `"position" integer` (or NULL), `trust double precision` | 16 ways by the first hex digit of the claim's ID (`attestation_0`..`attestation_f`, `RANGE (claim)`), each with `fillfactor` 80; `UNIQUE NULLS NOT DISTINCT (claim, witness, lineage)` |
 | `consensus` | `claim blake3` (primary key), `rating double precision`, `deviation double precision`, `volatility double precision`, `matches bigint` | 16 ways by the first hex digit of the claim's ID (`consensus_0`..`consensus_f`, `RANGE (claim)`), each with `fillfactor` 80 (updated in place) |
 
@@ -15,7 +15,7 @@ An ID is the extension's type `blake3`: 16 bytes, the BLAKE3 hash. Hilbert value
 
 ## The mask
 
-Both `entity.mask` and `physicality.mask` are 64-bit carriers (`bit(64)`, [Claims: Masks](../Semantics/Claims.md#masks)) partitioned into disjoint fields by Laplace-Native's `manifest/banks.tsv` ([Types: Masks](Types.md#masks)): `kind` is an 8-bit row-role flag set at bit 0 (claim, record, tuple, file), while every other bank (`upos` 5@8, `lexfile` 6@13, `deprel` 6@19, `vnrole` 6@25, `wnframe` 6@31) is an enum field storing `slot + 1` (`0` = absent) from its frozen list in `manifest/slots/LIST.tsv`.
+Both `entity.mask` and `physicality.mask` are fixed 8-byte 64-bit carriers (`bigint`, [Claims: Masks](../Semantics/Claims.md#masks)) partitioned into disjoint fields by Laplace-Native's `manifest/banks.tsv` ([Types: Masks](Types.md#masks)): `kind` is an 8-bit row-role flag set at bit 0 (claim, record, tuple, file), while every other bank (`upos` 5@8, `lexfile` 6@13, `deprel` 6@19, `vnrole` 6@25, `wnframe` 6@31) is an enum field storing `slot + 1` (`0` = absent) from its frozen list in `manifest/slots/LIST.tsv`.
 
 Operators: `mask ? bit`, `mask ?& bits`, `mask ?| bits` (`smallint` / `smallint[]`, `laplace_mask_has`, `_has_all`, `_has_any`). `laplace_bank_bit(bank text, value text) → smallint` gives a value's field descriptor from its content as text (`-1` when absent, an error for an unknown bank). `laplace_bank_of(blake3) → (bank, grp, carrier, bit)` gives the bank a type's ID belongs to.
 
@@ -24,7 +24,7 @@ Operators: `mask ? bit`, `mask ?& bits`, `mask ?| bits` (`smallint` / `smallint[
 `laplace_schema_indexes()` (`sql/operations.sql`) makes them all on the partitioned parents, one per partition; the install and reconcile scripts call it, and `laplace index` calls it again if one was dropped:
 
 - `entity_tier_hilbert` on `entity (tier, hilbert, id)` (`entity_hilbert` removed);
-- `entity_coord` on `entity USING gist (coord laplace_point4d_ops)` and `entity_angular` on `entity USING gist (coord laplace_angular4d_ops)`;
+- `entity_coord` on `entity USING gist (coord laplace_point4d_ops)` (32-byte outward-rounded `float32[8]` `laplace_box4d` keys with exact heap recheck; default `entity_angular` removed);
 - `physicality_paths` on `physicality USING gin (path laplace_path_ops, mask laplace_mask_ops) WITH (gin_pending_list_limit = 32768)` — one composite GIN over decoded vertex IDs and mask fields;
 - `physicality_assertions` partial GIN on `physicality USING gin (path laplace_path_ops) WITH (gin_pending_list_limit = 32768) WHERE laplace_path_has_roles(path, 6)`;
 - `attestation_witness_lineage` on `attestation (witness, lineage NULLS FIRST) INCLUDE (trust)`;

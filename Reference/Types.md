@@ -32,7 +32,7 @@ The part-of-speech tagsets are lists too: the Brown Corpus's tags (`brown`, 472)
 
 ## Masks
 
-[Claims](../Semantics/Claims.md): `entity.mask` and `physicality.mask` hold 64-bit carriers (`bit(64)`, `LP_MASK_BITS = 64`) denoting row roles and closed semantic enumerations, set as the layers and claims that attest them are merged (`lp_mask_put`, `lp_mask_merge`). A mask is an indexed prefilter: a miss in it is never absence. The number a wordnet gives a sense among a lemma's senses is an observation the wordnet states, content of the sense, not a mask.
+[Claims](../Semantics/Claims.md): `entity.mask` and `physicality.mask` hold fixed 8-byte 64-bit carriers (`bigint`, `LP_MASK_BITS = 64`) denoting row roles and closed semantic enumerations, set as the layers and claims that attest them are merged (`lp_mask_put`, `lp_mask_merge`). A mask is an indexed prefilter: a miss in it is never absence. The number a wordnet gives a sense among a lemma's senses is an observation the wordnet states, content of the sense, not a mask.
 
 The container index (`physicality_paths`) carries both `path laplace_path_ops` and `mask laplace_mask_ops`, so "the claims that hold `dog` and say NOUN" intersects GIN posting lists directly without scanning ordinary sentences ([Physicality](../Storage/Physicality.md#indexes)).
 
