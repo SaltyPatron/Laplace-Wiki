@@ -28,6 +28,8 @@ The computer proof has known computer limitations, and they do not invalidate th
 
 Knowledge can occupy the same space; matter cannot.
 
+Two distinct entities — such as anagrams (`[A,B]` and `[B,A]`) or distinct compositions whose constituents average to the same centroid — legitimately share the exact same 4D point and the exact same 64-bit Hilbert key (`16 bits/dim × 4`, stored sign-flipped on `entity.hilbert` as `bigint`). The 64-bit Hilbert curve is strictly for **locality**: sequencing Super-Fibonacci points across S³ in DUCET order, keeping heap and B-tree pages spatially co-located during Hilbert-ordered ingest, and pruning 4D range queries via `entity_tier_hilbert` alongside outward-rounded 32-byte `float32[8]` GiST keys (`entity_coord`). **Uniqueness** belongs strictly to the 128-bit `blake3` content hash (`entity.id`), and order/permutations separate via the directed constituent trajectory (`physicality.path`).
+
 ## Four dimensions
 
 Everything in Laplace is 4D. Every entity's geometric position is its real 4D coordinate on `entity.coord` (unpacked for 3D Glome projection and realized 4D curve metrics), while [Identity](Identity.md#the-id-in-geometry) and [Physicality](Physicality.md) bit-pack 128-bit constituent IDs and vertex metadata into PostGIS `geometry` ZM mantissas in `[0.25, 0.5)` strictly as an indexed storage and containment carrier.
