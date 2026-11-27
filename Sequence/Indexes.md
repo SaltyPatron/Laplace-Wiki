@@ -20,20 +20,20 @@ Laplace exploits GiST and GIN indexing for novel mechanisms, measured end to end
 ### 14.2 B-trees on Hilbert values
 
 - **In:** the `entity` table.
-- **Do:** build `entity_hilbert` on `entity (hilbert)` and `entity_tier_hilbert` on `entity (tier, hilbert, id)`, where `hilbert` is stored sign-flipped (`h ^ 0x8000000000000000`) so signed `bigint` B-tree order equals unsigned 4D Hilbert order. Because the Hilbert key derives deterministically from the 4D coordinate, spatial neighborhoods map to compact Hilbert intervals and bulk loads in Hilbert order keep heap pages spatially coherent.
+- **Do:** build `entity_tier_hilbert` on `entity (tier, hilbert, id)` (the redundant `entity_hilbert` index was removed), where `hilbert` is stored sign-flipped (`h ^ 0x8000000000000000`) so signed `bigint` B-tree order equals unsigned 4D Hilbert order. Because the Hilbert key derives deterministically from the 4D coordinate, spatial neighborhoods map to compact Hilbert intervals and bulk loads in Hilbert order keep heap pages spatially coherent.
 - **Out:** locality, range scans, and tier-scoped Hilbert ordering.
 - **From:** [Reference: Schema](../Reference/Schema.md#the-indexes), [Atoms: Placement](../Storage/Atoms.md#placement), [Research: Geometry: Hilbert curves](../Research/Geometry.md#hilbert-curves).
 
 ### 14.3 4D GiST on real coordinates
 
 - **In:** `entity.coord` (`geometry(PointZM)`).
-- **Do:** build `entity_coord USING gist (coord laplace_point4d_ops)` and `entity_angular USING gist (coord laplace_angular4d_ops)`. GiST bounding boxes conservatively bound the 4D fixed-point coordinates and support exact 4D Euclidean and angular k-NN candidate ordering ahead of exact fixed-point / binary64 recheck in C.
+- **Do:** build `entity_coord USING gist (coord laplace_point4d_ops)` (the unused default `entity_angular` index was removed, though `laplace_angular4d_ops` and `<=>` remain available in the extension). GiST keys use outward-rounded 32-byte `float32[8]` `laplace_box4d` boxes (64-byte `laplace_path4d_key` for paths) that conservatively bound the 4D fixed-point coordinates and support exact 4D Euclidean k-NN candidate ordering ahead of exact fixed-point / binary64 heap recheck in C.
 - **Out:** 4D spatial and angular nearest neighbors, plus fast endpoint candidate pruning for Fréchet, DTW, and EDR curve queries.
 - **From:** [Reference: Schema](../Reference/Schema.md#the-indexes), [Physicality: Indexes](../Storage/Physicality.md#indexes), [Research: Geometry: GiST](../Research/Geometry.md#gist).
 
 ### 14.4 Composite GIN on `physicality.path` and `physicality.mask`
 
-- **In:** `physicality.path` (`geometry`) and `physicality.mask` (`bit(64)`).
+- **In:** `physicality.path` (`geometry`) and `physicality.mask` (`bigint`).
 - **Do:** build `physicality_paths USING gin (path laplace_path_ops, mask laplace_mask_ops) WITH (gin_pending_list_limit = 32768)` and the partial assertion index `physicality_assertions USING gin (path laplace_path_ops) WITH (gin_pending_list_limit = 32768) WHERE laplace_path_has_roles(path, 6)`. `laplace_path_ops` extracts the 128-bit constituent `lp_id`s directly from the packed EWKB mantissas with zero array side-columns, while `laplace_mask_ops` indexes the 64-bit `mask` bank descriptors (`kind`, `upos`, `lexfile`, `deprel`, `vnrole`, `wnframe` from `manifest/banks.tsv`). Because `physicality` is partitioned by `tier` (`t0`..`t8plus`), upward containment probes (`tier > child.tier`) automatically prune lower and equal tier partitions, and intersecting constituent IDs with `mask` bits happens inside one composite GIN scan before exact SIMD vertex-order recheck on matching rows.
 - **Out:** microsecond-to-millisecond containment, phrase, gap, collection-membership, and mask-filtered claim lookups with zero `contains` or `precedes` edge tables.
 - **From:** [Reference: Schema](../Reference/Schema.md#the-indexes), [Physicality: Indexes](../Storage/Physicality.md#indexes), [Query: Containers and occurrences](../Query.md#containers-and-occurrences), [Research: Geometry: GIN](../Research/Geometry.md#gin).

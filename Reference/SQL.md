@@ -49,7 +49,7 @@ The extension installs one type, `blake3`, its operators and operator classes, a
 | Function | Returns | Computes | Native |
 | --- | --- | --- | --- |
 | `laplace_distance4d(geometry, geometry)` | `float8` | Euclidean distance between two POINT ZM | `lp_distance4` |
-| `laplace_hilbert4(geometry)` | `bigint` | the Hilbert value of a POINT ZM, unflipped | `lp_hilbert4` |
+| `laplace_hilbert4(geometry)` | `bigint` | the sign-flipped Hilbert key of a POINT ZM (`h ^ 0x8000000000000000`, matching `entity.hilbert` and `laplace_hilbert(text)`) | `lp_hilbert_key(lp_hilbert4)` |
 | `laplace_inside(geometry)` | `boolean` | whether a POINT ZM is inside the wall, exactly | `lp_coord_inside` |
 | `laplace_centroid4d_ewkb(geometry)` aggregate | `bytea` | the exact 4D centroid of POINT ZM values, as EWKB; `laplace_centroid4d_step` and `laplace_centroid4d_final` | `lp_centroid4_exact` |
 
@@ -149,8 +149,8 @@ Zero-SPI Direct-AM C functions inspect partitioned `entity`, `physicality`, `att
 | `laplace_highway_fingerprint()` | `text` | the highway's fingerprint; `STABLE` |
 | `laplace_bank_bit(bank text, value text)` | `smallint` | a value's bit in a bank, its frozen slot; -1 when the bank does not hold it; an error for a bank that does not exist |
 | `laplace_bank_of(blake3)` | `(bank, grp, carrier, bit)` | the bank a type is a value of, and its bit; nulls for none |
-| `laplace_mask_has(bit, smallint)`, `laplace_mask_has_all(bit, smallint[])`, `laplace_mask_has_any(bit, smallint[])` | `boolean` | the operators `?`, `?&` and `?\|` on a mask, with `contsel` as their selectivity |
-| `laplace_mask_ops` | GIN operator class for `bit`, `STORAGE smallint` | strategies 1 `?`, 2 `?&`, 3 `?\|`: the keys are the positions of the set bits |
+| `laplace_mask_has(bigint, smallint)`, `laplace_mask_has_all(bigint, smallint[])`, `laplace_mask_has_any(bigint, smallint[])` | `boolean` | the operators `?`, `?&` and `?\|` on a mask, with `contsel` as their selectivity |
+| `laplace_mask_ops` | GIN operator class for `bigint`, `STORAGE smallint` | strategies 1 `?`, 2 `?&`, 3 `?\|`: the keys are the positions of the set bits (extracted via `__builtin_ctzll`) |
 
 ## Settings
 

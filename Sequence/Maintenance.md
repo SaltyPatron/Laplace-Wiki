@@ -41,7 +41,7 @@ A running install: everything through [22. Users](Users.md).
 ### 29.5 Reseed only when semantics change
 
 - **In:** a change to a governed manifest or recipe.
-- **Do:** introducing a new content predicate in a `.recipe` requires zero C manifest edits and zero reseeds ([6. Registries](Registries.md) operation 6.1). Appending a new slot to `manifest/slots/*.tsv` or a new trust class touches no existing `bit(64)` mask and owes no reseed. A reseed (or targeted per-source `laplace forget` + re-ingest under 29.1) is owed only when a recipe's semantic mapping changes or historical rows must populate a newly added `manifest/banks.tsv` bank. Retired slots keep their slot numbers forever so historical masks never decode against the wrong meaning.
+- **Do:** introducing a new content predicate in a `.recipe` requires zero C manifest edits and zero reseeds ([6. Registries](Registries.md) operation 6.1). Appending a new slot to `manifest/slots/*.tsv` or a new trust class touches no existing `bigint` mask and owes no reseed. A reseed (or targeted per-source `laplace forget` + re-ingest under 29.1) is owed only when a recipe's semantic mapping changes or historical rows must populate a newly added `manifest/banks.tsv` bank. Retired slots keep their slot numbers forever so historical masks never decode against the wrong meaning.
 - **Out:** a targeted re-ingest/reseed only when semantics change, or none.
 - **From:** `Laplace-Native/manifest/banks.tsv`; [6. Registries](Registries.md) operations 6.1 and 6.2.
 

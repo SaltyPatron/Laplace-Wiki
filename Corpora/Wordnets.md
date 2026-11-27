@@ -44,7 +44,7 @@ Open English WordNet and Open Multilingual Wordnet share [`wn-lmf.recipe`](https
 
 [`recipes/princeton-wordnet/`](https://github.com/SaltyPatron/Laplace-Engine/tree/main/recipes/princeton-wordnet) supplies:
 
-- `lexnames.recipe`: the 45 lexicographer files (`noun.animal`, `verb.motion`, ...), populating the `lexfile` highway list and `bit(64)` mask bank (`6` bits at offset `13`).
+- `lexnames.recipe`: the 45 lexicographer files (`noun.animal`, `verb.motion`, ...), populating the `lexfile` highway list and 64-bit `bigint` mask bank (`6` bits at offset `13`).
 - `frames.recipe`, `sents.recipe`, `sentidx.recipe`: Princeton's 35 generic verb frames (`wnframe` bank, `6` bits at offset `31`) and sense-specific verb sentence templates.
 - `index-sense.recipe`: sense-key (`abandon%2:40:00::`) resolution mappings for `highway.bin` (targeting `[lemma, eng, ILI]` lexicalization strands in `Batch 2`).
 - `cntlist.recipe`, `cntlist-rev.recipe`: SemCor empirical `tag_cnt` frequency counts and `sense_number` rank observations on each resolved sense.

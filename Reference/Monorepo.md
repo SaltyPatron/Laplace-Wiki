@@ -117,7 +117,7 @@ Every conversation surface, `/v1/chat/completions`, `/v1/completions`, MCP `chat
 | Hilbert value | 128-bit, 32 bits per axis | 64-bit, 16 bits per axis (`h ^ 0x8000000000000000` in SQL) |
 | tier-0 record | 80 bytes with a 128-byte header, decomposition tables, and a trailer checksum | 64 bytes, ID-sorted, BLAKE3-256 fingerprinted, 4 disjoint shards |
 | path vertex | 212 bits: id, ordinal, run, 52 flag bits with five vertex classes (P2) | `43 + 43 + 42` bits of id + 28 spare bits in X, Y, Z; run (`30b`), `said` (`3b`), `outcome` (`2b`), `position` (`18b`) in M |
-| masks | 32-byte `highway_mask` and `qualifier_mask` | single 64-bit `bit(64)` carrier (`manifest/banks.tsv`: `kind` flags + `slot + 1` closed enums) |
+| masks | 32-byte `highway_mask` and `qualifier_mask` | single fixed 8-byte `bigint` carrier (`manifest/banks.tsv`: `kind` flags + `slot + 1` closed enums) |
 | composition coordinate | centroid; Karcher mean in the managed model path (P3) | exact 128-bit integer centroid |
 | partitioning | `HASH` 64 ways, by id or by subject (256 partitions) | 50 `RANGE` partitions (`9 + 9` tier ranges on `entity`/`physicality`, `16 + 16` hex ranges on `attestation`/`consensus`) |
 | a claim | a row of `attestations` with a typed `type_id` and masks; the cell a row of `consensus` | an n-ary composition in `entity` and `physicality`, attested in `attestation`, rated in `consensus` |

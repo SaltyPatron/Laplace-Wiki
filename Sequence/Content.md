@@ -126,7 +126,7 @@ These are architecture smells in repeated ingest work, and each is a defect even
 
 ## What this stage leaves behind
 
-Entities and physicalities (including file and source trunks with their `bit(64)` masks) and every observation their trajectories carry, with a receipt and a resumable journal, admitted by a plan that provably does not change what exists.
+Entities and physicalities (including file and source trunks with their fixed 8-byte `bigint` masks) and every observation their trajectories carry, with a receipt and a resumable journal, admitted by a plan that provably does not change what exists.
 
 ## Without this stage
 

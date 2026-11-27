@@ -20,7 +20,7 @@ Laplace separates open-ended semantic claims from fixed-width hardware accelerat
 ### 6.2 Fix the 64-bit `mask` banks
 
 - **In:** `Laplace-Native/manifest/banks.tsv` and the frozen slot lists in `manifest/slots/`.
-- **Do:** partition the single 64-bit carrier (`uint64_t` in C, `bit(64)` on `entity.mask` and `physicality.mask` in PostgreSQL) into disjoint, append-only bit fields whose offsets never move:
+- **Do:** partition the single 64-bit carrier (`uint64_t` in C, fixed 8-byte `bigint` on `entity.mask` and `physicality.mask` in PostgreSQL) into disjoint, append-only bit fields whose offsets never move:
   - `kind` (8-bit flag set at offset `0` on row carriers): row roles (`CLAIM`, `RECORD`, `TUPLE`, `FILE`), distinguishing assertions and records from ordinary prose or media trajectories inside the composite GIN index;
   - `upos` (5-bit enum at offset `8`): Universal Dependencies universal parts of speech;
   - `lexfile` (6-bit enum at offset `13`): WordNet lexicographer semantic files;
@@ -28,7 +28,7 @@ Laplace separates open-ended semantic claims from fixed-width hardware accelerat
   - `vnrole` (6-bit enum at offset `25`): VerbNet thematic roles;
   - `wnframe` (6-bit enum at offset `31`): WordNet syntactic verb frames.
 
-  Each enum field stores `slot + 1` (`0` = absent) from its append-only `manifest/slots/LIST.tsv`, leaving upper bits of the 64-bit carrier free for future governed banks. Slots are only ever appended or tombstoned, never renumbered or reused, so stored `bit(64)` masks never silently change meaning across versions. (Codepoint-level Unicode properties stay in their dedicated 256-bit `tier0.flags` ROM rather than consuming `entity.mask` bits.)
+  Each enum field stores `slot + 1` (`0` = absent) from its append-only `manifest/slots/LIST.tsv`, leaving upper bits of the 64-bit carrier free for future governed banks. Slots are only ever appended or tombstoned, never renumbered or reused, so stored `bigint` masks never silently change meaning across versions. (Codepoint-level Unicode properties stay in their dedicated 256-bit `tier0.flags` ROM rather than consuming `entity.mask` bits.)
 - **Out:** the 64-bit `mask` layout (`LP_MASK_BITS` and `laplace_mask_*`), shared identically by `Laplace-Native`, `Laplace-postgres`, and `Laplace-Engine`.
 - **From:** `Laplace-Native/manifest/banks.tsv`; [Reference: Schema](../Reference/Schema.md#the-mask); [Reference: Types, masks and the highway](../Reference/Types.md#masks).
 

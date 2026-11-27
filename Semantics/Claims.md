@@ -30,7 +30,7 @@ There is **one** `blake3` claim composition ID shared across all four canonical 
 
 ## Masks
 
-Both `entity.mask` and `physicality.mask` carry a single fixed `bit(64)` (`uint64_t`) bitmask defined by `Laplace-Native/manifest/banks.tsv` and indexed by GIN (`laplace_mask_ops`): `kind` (`8`-bit row-role flags at bit `0`: `CLAIM`, `RECORD`, `TUPLE`, `FILE`), `upos` (`5` bits at offset `8`), `lexfile` (`6` bits at offset `13`), `deprel` (`6` bits at offset `19`), `vnrole` (`6` bits at offset `25`), and `wnframe` (`6` bits at offset `31`), where enum banks store `slot + 1` (`0` = absent). (By contrast, the 256-bit Unicode Character Database property bitmap per codepoint lives in the separate `tier0.flags` ROM perf-cache, never as 256-bit SQL columns.)
+Both `entity.mask` and `physicality.mask` carry a single fixed 8-byte `bigint` (`uint64_t`) bitmask defined by `Laplace-Native/manifest/banks.tsv` and indexed by GIN (`laplace_mask_ops`): `kind` (`8`-bit row-role flags at bit `0`: `CLAIM`, `RECORD`, `TUPLE`, `FILE`), `upos` (`5` bits at offset `8`), `lexfile` (`6` bits at offset `13`), `deprel` (`6` bits at offset `19`), `vnrole` (`6` bits at offset `25`), and `wnframe` (`6` bits at offset `31`), where enum banks store `slot + 1` (`0` = absent). (By contrast, the 256-bit Unicode Character Database property bitmap per codepoint lives in the separate `tier0.flags` ROM perf-cache, never as 256-bit SQL columns.)
 
 Masks are made for enums, and the enums are flagged too, enumerated as completely as possible at once. Identifiers are not masked: an ILI is an identifier, and there is no mask for 116,000 ILI concepts. The question a mask answers is asked across all of the sources: does this source say this is a noun? Does it say it is this? Is it that?
 

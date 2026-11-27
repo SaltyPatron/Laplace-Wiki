@@ -47,7 +47,7 @@ The layout file, the flags path plus `.layout`, is tab-separated, one field per 
 
 ## The Hilbert value
 
-`lp_hilbert4`: the grid is `g[d] = floor((x + 1) / 2 · 65536)`, `x = m / 2^53`, clamped to `[0, 65535]`, computed in IEEE double without contraction so the bits are the same on every CPU. Skilling's axes-to-transpose over 4 axes of 16 bits, branchless (`hilbert_transpose`), then the interleave: bit *b* of axis *i* goes to bit `4b + (3 − i)` of the 64-bit value; `pdep` on x86-64-v3, scalar otherwise, same result. Stored in `entity.hilbert` and `physicality.hilbert` as `bigint` with the top bit flipped, `h ^ 0x8000000000000000`, so `bigint` order equals Hilbert order.
+`lp_hilbert4`: the grid is `g[d] = floor((x + 1) / 2 · 65536)`, `x = m / 2^53`, clamped to `[0, 65535]`, computed in IEEE double without contraction so the bits are the same on every CPU. Skilling's axes-to-transpose over 4 axes of 16 bits, branchless (`hilbert_transpose`), then the interleave: bit *b* of axis *i* goes to bit `4b + (3 − i)` of the 64-bit value; `pdep` on x86-64-v3, scalar otherwise, same result. Stored in `entity.hilbert` as `bigint` with the top bit flipped, `h ^ 0x8000000000000000`, so `bigint` order equals Hilbert order (`physicality` carries no separate `hilbert` column; bulk loads inherit `entity.hilbert` in memory for Hilbert-ordered insertion).
 
 ## The packed path vertex
 
@@ -75,8 +75,8 @@ Paths move only as EWKB and binary COPY; WKT at default precision changed 93.5% 
 
 | Table | Fields |
 | --- | --- |
-| `entity` / `stage.lp_entity_*` | `id` 16 B; `tier` int16; `coord` EWKB POINT ZM 37 B; `hilbert` int64, top bit flipped; `mask` `bit(64)`: bit length as big-endian `int32` (`64`), then `8` bytes, bit *b* in byte `b >> 3` under `0x80 >> (b & 7)` |
-| `physicality` / `stage.lp_physicality_*` | `entity` 16 B; `tier` int16; `hilbert` int64; `path` EWKB; `mask` `bit(64)`: bit length as big-endian `int32` (`64`), then `8` bytes, bit *b* in byte `b >> 3` under `0x80 >> (b & 7)` |
+| `entity` / `stage.lp_entity_*` | `id` 16 B; `tier` int16; `coord` EWKB POINT ZM 37 B; `hilbert` int64, top bit flipped; `mask` `bigint` (8 B big-endian int64, bit *b* = `1ULL << b`) |
+| `physicality` / `stage.lp_physicality_*` | `entity` 16 B; `tier` int16; `path` EWKB; `mask` `bigint` (8 B big-endian int64, bit *b* = `1ULL << b`) |
 | `attestation` | `claim` 16 B; `witness` 16 B; `lineage` 16 B or NULL; `games` int64; `tokens` int64; `score` float8; `position` int32 or NULL; `trust` float8 |
 | `consensus` | `claim` 16 B; `rating`, `deviation`, `volatility` float8; `matches` int64 (`bigint`) |
 

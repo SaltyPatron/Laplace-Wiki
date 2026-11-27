@@ -2,7 +2,7 @@
 
 VerbNet attests what each class file says of its verb classes and subclasses (`leave-51.2`), class-scoped thematic roles (`[vnclass, role]`) and selectional restrictions, verb members (`grouping` PropBank rolesets, `fn_mapping` FrameNet frames, and `wn` WordNet sense keys), and syntactic-semantic frames.
 
-Two sources in [`recipes/order`](https://github.com/SaltyPatron/Laplace-Engine/blob/main/recipes/order) read VerbNet XML class hierarchies via [`classes.recipe`](https://github.com/SaltyPatron/Laplace-Engine/blob/main/recipes/verbnet/classes.recipe): `verbnet` (VerbNet 3.4) and `verbnet-gl` (VerbNet Generative Lexicon subcategorizations). VerbNet classes and thematic roles populate the highway's `vnclass` (609 classes) and `vnrole` (39 roles, mapped to the `vnrole` `bit(64)` bank: `6` bits at offset `25`, [Types](../Reference/Types.md)), while member mappings supply highway edges ([Hops](Hops.md)).
+Two sources in [`recipes/order`](https://github.com/SaltyPatron/Laplace-Engine/blob/main/recipes/order) read VerbNet XML class hierarchies via [`classes.recipe`](https://github.com/SaltyPatron/Laplace-Engine/blob/main/recipes/verbnet/classes.recipe): `verbnet` (VerbNet 3.4) and `verbnet-gl` (VerbNet Generative Lexicon subcategorizations). VerbNet classes and thematic roles populate the highway's `vnclass` (609 classes) and `vnrole` (39 roles, mapped to the `vnrole` 64-bit `bigint` bank: `6` bits at offset `25`, [Types](../Reference/Types.md)), while member mappings supply highway edges ([Hops](Hops.md)).
 
 ## Sources
 

@@ -48,7 +48,7 @@ With nothing named: each source runs in a process of its own with the same optio
 
 ## laplace projection
 
-`laplace projection [-d conninfo] [--apply]`. Audits (`--apply` omitted) or atomically repairs (`--apply`) derived 4D `entity.coord` and `physicality.hilbert` values across the stored DAG via `laplace_recoordinate(apply)`, rejecting unknown or non-atomic leaves while preserving all content IDs, packed paths, 64-bit masks, witnesses, and `consensus` standings.
+`laplace projection [-d conninfo] [--apply]`. Audits (`--apply` omitted) or atomically repairs (`--apply`) derived 4D `entity.coord` and `entity.hilbert` values across the stored DAG via `laplace_recoordinate(apply)`, rejecting unknown or non-atomic leaves while preserving all content IDs, packed paths, 64-bit masks, witnesses, and `consensus` standings.
 
 ## laplace forget
 

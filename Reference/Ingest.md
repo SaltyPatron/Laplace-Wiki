@@ -36,7 +36,7 @@ The files' trunks are probed first: a file whose trunk is recorded is recorded w
 
 ### COPY
 
-New nodes (and existing carriers gaining mask or spare annotations) are ordered by topological wave, lane, and Hilbert key (`hilbert_order`), then streamed via binary `COPY` into per-run, per-lane `UNLOGGED` `stage.lp_entity_<xid>_<lane>` and `stage.lp_physicality_<xid>_<lane>` tables (`lanes = min(cores, pool, available)`), without two-phase commit (`PREPARE TRANSACTION`) and without writing partial sections directly into `public.*` while a file is mid-stream. Both `entity.mask` and `physicality.mask` are 64-bit carriers (`bit(64)`, serialized as a 4-byte bit length `64` followed by 8 bytes). Each window merges set-wise inside PostgreSQL through `laplace_merge_stage` and `laplace_enrich_stage`, preserving Hilbert locality and parent-table invariants.
+New nodes (and existing carriers gaining mask or spare annotations) are ordered by topological wave, lane, and Hilbert key (`hilbert_order`), then streamed via binary `COPY` into per-run, per-lane `UNLOGGED` `stage.lp_entity_<xid>_<lane>` and `stage.lp_physicality_<xid>_<lane>` tables (`lanes = min(cores, pool, available)`), without two-phase commit (`PREPARE TRANSACTION`) and without writing partial sections directly into `public.*` while a file is mid-stream. Both `entity.mask` and `physicality.mask` are fixed 8-byte `bigint` carriers (`uint64_t` bit *b* = `1ULL << b`, zero varlena overhead). Each window merges set-wise inside PostgreSQL through `laplace_merge_stage` and `laplace_enrich_stage`, preserving Hilbert locality and parent-table invariants.
 
 ### Records and the series
 
@@ -78,7 +78,7 @@ Every statement the ingest issues, all parameters binary, all sets:
 | --- | --- |
 | trunk & frontier probe | `SELECT 1 FROM entity WHERE id = ANY($1::blake3[])` and `laplace_present_stage` per tier frontier |
 | session | `SET synchronous_commit = off` on loader connections; `laplace_ensure_stage` allocates per-run `UNLOGGED` `stage.lp_*` lanes |
-| COPY (`stage.*`) | binary `COPY` into `stage.lp_entity_<xid>_<lane>` and `stage.lp_physicality_<xid>_<lane>` with 64-bit `mask` (`bit(64)`) and binary EWKB `coord`/`path` |
+| COPY (`stage.*`) | binary `COPY` into `stage.lp_entity_<xid>_<lane>` and `stage.lp_physicality_<xid>_<lane>` with fixed 8-byte `mask` (`bigint`) and binary EWKB `coord`/`path` |
 | stage merge | `laplace_merge_stage` and `laplace_enrich_stage` merge novel entities, paths, and mask/spare enrichments in Hilbert order |
 | series & witness | `laplace_accumulate_series` folds per-batch events; once the source trunk `[record, file trunks]` is merged, `laplace_attest_stage` writes `public.attestation` `(claim, witness, lineage, games, tokens, score, "position", trust)` and folds `public.consensus` |
 | GIN cleanup | `laplace_clean_stage` / `laplace_clean_partitions` drains GIN pending lists across touched partitions |
