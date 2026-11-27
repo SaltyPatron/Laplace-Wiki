@@ -6,8 +6,8 @@
 
 | Table | Columns | Partitioned |
 | --- | --- | --- |
-| `entity` | `id blake3`, `tier smallint`, `coord geometry(PointZM)` (the real 4D coordinate), `hilbert bigint`, `mask bit(64)` (`CHECK laplace_mask_valid`) | 9 tier range partitions (`entity_t0`..`entity_t8plus`, `RANGE (tier)`), primary key `(tier, id)`, per-partition unique index on `(id)` (see [30. Conflicts](../Sequence/Conflicts.md) P4) |
-| `physicality` | `entity blake3`, `tier smallint`, `hilbert bigint`, `path geometry` (the constituents' IDs in X/Y/Z; each vertex's M its run, role, outcome, and position: [Physicality](../Storage/Physicality.md#physicality)), `mask bit(64)` (`CHECK laplace_mask_valid`) | 9 tier range partitions (`physicality_t0`..`physicality_t8plus`, `RANGE (tier)`), primary key `(tier, entity)`, foreign key `(tier, entity) → entity(tier, id) ON UPDATE CASCADE`, per-partition unique index on `(entity)` |
+| `entity` | `id blake3`, `tier smallint`, `coord geometry(PointZM)` (the real 4D coordinate), `hilbert bigint`, `mask bit(64)` (`CHECK laplace_mask_valid`) | 9 tier range partitions (`entity_t0`..`entity_t8plus`, `RANGE (tier)`), primary key `(id, tier)` (see [30. Conflicts](../Sequence/Conflicts.md) P4) |
+| `physicality` | `entity blake3`, `tier smallint`, `hilbert bigint`, `path geometry` (the constituents' IDs in X/Y/Z; each vertex's M its run, role, outcome, and position: [Physicality](../Storage/Physicality.md#physicality)), `mask bit(64)` (`CHECK laplace_mask_valid`) | 9 tier range partitions (`physicality_t0`..`physicality_t8plus`, `RANGE (tier)`), primary key `(entity, tier)`, foreign key `(entity, tier) → entity(id, tier) ON UPDATE CASCADE` |
 | `attestation` | `claim blake3`, `witness blake3` (the source's trunk ID), `lineage blake3` (or NULL), `games bigint`, `tokens bigint`, `score double precision`, `"position" integer` (or NULL), `trust double precision` | 16 ways by the first hex digit of the claim's ID (`attestation_0`..`attestation_f`, `RANGE (claim)`), each with `fillfactor` 80; `UNIQUE NULLS NOT DISTINCT (claim, witness, lineage)` |
 | `consensus` | `claim blake3` (primary key), `rating double precision`, `deviation double precision`, `volatility double precision`, `matches bigint` | 16 ways by the first hex digit of the claim's ID (`consensus_0`..`consensus_f`, `RANGE (claim)`), each with `fillfactor` 80 (updated in place) |
 
@@ -23,11 +23,12 @@ Operators: `mask ? bit`, `mask ?& bits`, `mask ?| bits` (`smallint` / `smallint[
 
 `laplace_schema_indexes()` (`sql/operations.sql`) makes them all on the partitioned parents, one per partition; the install and reconcile scripts call it, and `laplace index` calls it again if one was dropped:
 
-- `entity_hilbert` on `entity (hilbert)` and `entity_tier_hilbert` on `entity (tier, hilbert, id)`;
+- `entity_tier_hilbert` on `entity (tier, hilbert, id)` (`entity_hilbert` removed);
 - `entity_coord` on `entity USING gist (coord laplace_point4d_ops)` and `entity_angular` on `entity USING gist (coord laplace_angular4d_ops)`;
 - `physicality_paths` on `physicality USING gin (path laplace_path_ops, mask laplace_mask_ops) WITH (gin_pending_list_limit = 32768)` — one composite GIN over decoded vertex IDs and mask fields;
 - `physicality_assertions` partial GIN on `physicality USING gin (path laplace_path_ops) WITH (gin_pending_list_limit = 32768) WHERE laplace_path_has_roles(path, 6)`;
-- `attestation_witness_lineage` on `attestation (witness, lineage NULLS FIRST) INCLUDE (trust)`.
+- `attestation_witness_lineage` on `attestation (witness, lineage NULLS FIRST) INCLUDE (trust)`;
+- `consensus_standing` on `consensus (laplace_confidence(rating, deviation, 2::double precision) DESC, matches DESC, claim) WHERE matches > 0`.
 
 ## The highway, in place
 
