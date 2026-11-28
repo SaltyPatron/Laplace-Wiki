@@ -62,23 +62,23 @@ A line is written as the PGN a game of it is, its start a FEN tag of the positio
 1... Kg8 2. Kb2 Kh8 3. Kc3 Kg8 4. Kd4 Kh8 5. Ke5 Kg8 6. Kf6 Kh8 7. Qg7# 1-0
 ```
 
-`chess.c` reads it as it reads every game ([Chess](../Sequence/Chess.md)): the occurrence record `[line, meta]` (where `line` is the pure board-state trajectory `[P0, P1, …, P12]` and `meta` carries the outcome `'1'` with no redundant FEN string), and for each ply the `[P_k, P_{k+1}]` transition claim a game that plays it records, scored for the side that moves (1 for White's moves here, 0 for Black's), attested by the Syzygy trunk. The IDs, from the Engine's `tests/syzygy-tablebase.sh`:
+`chess.c` reads it as it reads every played game ([Chess](../Sequence/Chess.md)): the occurrence record `[line, meta]` (where `line` is the pure board-state trajectory `[P0, P1, …, P12]` and `meta` carries the outcome `'1'` with no redundant FEN string), attesting `line = [P0, P1, …, P12]` **once at game altitude** with the line's outcome (`1-0` → `1.0`, `1/2-1/2` → `0.5`, `0-1` → `0.0`) under the Syzygy trunk rather than exploding synthetic per-ply `[P_k, P_{k+1}]` win/loss claims. The canonical IDs from the Engine's `tests/syzygy-tablebase.sh`:
 
 | | ID |
 | --- | --- |
 | P0, `7k/1Q6/8/8/8/8/8/K7 b`, a loss in 12 | `ba7239ecffb26a06aca87a451b8fea07` |
 | the line `[P0, P1, …, P12]` | `b8deb32ea992db34bb6e765a027153a7` |
-| the first transition, `[P0, P1]` (`1... Kg8`) | `d733ad489eb46d6987211c335707f6ee` |
-| the last transition, `[P11, P12]` (`7. Qg7#`) | `93baa643af35c92087fb56f0b0aa9644` |
+| the first transition pair `[P0, P1]` (`1... Kg8`) | `d733ad489eb46d6987211c335707f6ee` |
+| the last transition pair `[P11, P12]` (`7. Qg7#`) | `93baa643af35c92087fb56f0b0aa9644` |
 
-P0 is the position after `1. Qxb7` in the Engine's `reaches.pgn`, a game that takes Black's last pawn, and that game's `1... Kg8` is the tables' move: the game and the tablebase line claim one transition, by identity alone.
+P0 is the position after `1. Qxb7` in the Engine's `reaches.pgn`, a game that takes Black's last pawn, and that game's `1... Kg8` reaches `P1`: the game trajectory and the tablebase line intersect directly on their shared canonical positions `P0` and `P1` through GIN `laplace_path_ops` on `physicality.path`.
 
 ## What the substrate shares
 
 Content addressing shares whatever lines hold in common, and the source writes nothing but lines:
 
-- A tablebase transition is the same claim a game records when it plays that move, so the tables' lines converge with the games that stand on them, and each transition's standing gathers both kinds of witness.
-- Lines converge with one another. Best play from a position is a function of the position, so two lines that meet share every position, move and transition from there on. A line wholly the tail of another reached position's line is not written.
+- A tablebase line shares every canonical position `P_k` with the games that reach it, so GIN set intersections (`laplace_path_ops`) on `physicality.path` converge games and tablebase lines without per-ply transition-claim explosions, while altitude inheritance joins each game-altitude outcome.
+- Lines converge with one another. Best play from a position is a function of the position, so two lines that meet share every position from there on. A line wholly the tail of another reached position's line is not written.
 - Positions, boards, `[piece, square]` pairs, squares and moves are one entity wherever they stand.
 
 Eight lines from the positions the Engine's checks probe hold 161 plies. Read into an empty node table they make 866 compositions, about five a ply, with 240 reused within them. What the source adds therefore grows with the positions recorded games reach, not with the tables. The tables themselves hold 3,891,168 legal positions in the five 3-piece tables, counted by the former decoder that wrote them all, and about $1.1 \times 10^9$ in the 30 4-piece tables and $2 \times 10^{11}$ in the 110 5-piece tables, counting placements with about 80% legal as in the 3-piece tables. Every one of those verdicts is a read, and none is a row.

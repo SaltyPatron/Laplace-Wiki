@@ -41,8 +41,8 @@ Laplace exploits GiST and GIN indexing for novel mechanisms, measured end to end
 ### 14.5 Indexes on `attestation` and `consensus`
 
 - **In:** `attestation` and `consensus`, each range-partitioned 16 ways by the first hex digit of `claim` (`_0`..`_f`) with `fillfactor = 80`.
-- **Do:** build primary key `(claim)` on `consensus`, `UNIQUE NULLS NOT DISTINCT (claim, witness, lineage)` on `attestation`, and `attestation_witness_lineage` on `attestation (witness, lineage NULLS FIRST) INCLUDE (trust)` (`laplace_schema_indexes()`).
-- **Out:** single-partition point and batch lookups for claim standing and witness series, HOT in-place Glicko-2 updates on `consensus`, and fast per-witness scans for `laplace forget` and Fisher-information royalty attribution (`share_bp = 10000`).
+- **Do:** build primary key `(claim)` on `consensus`, `UNIQUE NULLS NOT DISTINCT (claim, witness, lineage)` on `attestation`, and the ~16 KB partial unique covering index `attestation_witness_reg` on `attestation (claim) INCLUDE (lineage, trust) WHERE claim = witness` (`laplace_schema_indexes()`, replacing the former ~1.2 GB full-table `attestation_witness_lineage` index).
+- **Out:** single-partition point and batch lookups for claim standing and witness series, HOT in-place Glicko-2 updates on `consensus`, index-only witness `(lineage, trust)` hydration over `attestation_witness_reg`, and fast claim-partitioned updates for `laplace forget` and Fisher-information royalty attribution (`share_bp = 10000`).
 - **From:** [Reference: Schema](../Reference/Schema.md#the-indexes), [Research: Engine Measurements: Consensus writes](../Research/Engine.md#consensus-writes).
 
 ### 14.6 Combined claim and occurrence probes (zero side tables)

@@ -128,7 +128,7 @@ Zero-SPI Direct-AM C functions inspect partitioned `entity`, `physicality`, `att
 | `laplace_known_files(ids blake3[])` | `SETOF (ordinal bigint, id blake3)` | subset of `ids` present in `entity`, with 1-based input ordinal |
 | `laplace_attestation_games(ids blake3[])` | `SETOF (ordinal bigint, games bigint)` | witness game counts from `attestation` by trunk ID (`id`) |
 | `laplace_standing_counts(ids blake3[])` | `(matched bigint, orphaned bigint)` | counts matched `consensus` standings and orphaned IDs across partitions |
-| `laplace_attestation_count(target_witness blake3 DEFAULT NULL)` | `bigint` | total or per-witness `attestation` row count across `0..f` partitions |
+| `laplace_attestation_count(target_witness blake3 DEFAULT NULL)` | `bigint` | total or per-witness claim testimony row count across `0..f` partitions (excluding `claim = witness` self-registration rows) |
 | `laplace_nonempty()` | `(has_entities boolean, has_standings boolean)` | early-exit partition scan indicating whether any `entity` or `consensus` rows exist |
 | `laplace_entity_tier_sample()` | `SETOF (tier smallint, estimated bigint)` | sampled tier distribution from non-empty `entity` partitions |
 | `laplace_entity_tier_count(target_tier smallint)` | `bigint` | exact entity count at `target_tier` across non-empty partitions |
@@ -169,6 +169,7 @@ Provenance by containment (`walk_up`, `down_from`, `tally_under`, `attested` in 
 
 | Function | Returns | Computes |
 | --- | --- | --- |
+| `laplace_register_witnesses(witnesses regclass)` | `bigint` | registers canonical witness self-registration rows `(claim = witness, games = 0, tokens = 0, score = 0, "position" IS NULL, trust NOT NULL)` carrying `(lineage, trust)` once per witness prior to parallel attestation publication (`VOLATILE STRICT`) |
 | `laplace_attested(claims blake3[], scope blake3[] DEFAULT '{}')` | `SETOF (claim blake3, witness blake3, games bigint, tokens bigint, score float8, pos bigint, trust float8)` | containment walk up `physicality_paths` from `claims` to `witness` trunks (filtered by `scope` when non-empty), tallying exact `games`, `tokens`, `score`, and `pos` per `(claim, witness)` |
 | `laplace_attribution(claims blake3[], scope blake3[] DEFAULT '{}')` | `SETOF (witness blake3, claims_touched bigint, games bigint, fisher_weight float8, share_bp integer)` | aggregates `laplace_attested` joined to `consensus` and `attestation`, weighting each witness trunk by Glicko-2 Fisher information ($I_{c,s} = g(\varphi_s)^2 E(1 - E)$ / $1/\varphi^2$) and normalizing deterministic basis points (`share_bp` summing to `10000`) for `WHY` receipts and royalty settlement |
 
