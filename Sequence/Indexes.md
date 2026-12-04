@@ -1,48 +1,48 @@
 # 14. Indexes
 
-After a bulk load the indexes are built, the planner is told what the columns really are, and the install is measured and checked against itself.
+Indexes are created with the schema before ingestion, maintained continuously during loads, and verified by measurement on the populated database.
 
-Laplace exploits GiST and GIN indexing for novel mechanisms, measured end to end on the deployed server against loaded content rather than simulated in mock harnesses.
+Laplace exploits GiST and GIN indexing for novel mechanisms from the first row inserted — never deferred until after bulk loads and never dropped for maintenance — and measures them end to end on the deployed server against loaded content rather than simulated in mock harnesses.
 
 ## Before this stage
 
-[11. Content](Content.md), [12. Attestations](Attestations.md), and [13. Consensus](Consensus.md) loaded. [8. Database](Database.md) operation 8.12, the planning settings.
+[8. Database](Database.md) creates the tables and these indexes together before ingestion begins; measurement and verification (14.6–14.12) run once [11. Content](Content.md), [12. Attestations](Attestations.md), and [13. Consensus](Consensus.md) are populated.
 
 ## Operations
 
 ### 14.1 Primary and unique B-trees on `entity` and `physicality`
 
-- **In:** `entity` and `physicality`, each range-partitioned 9 ways by `tier` (`t0`..`t8plus`).
-- **Do:** build primary keys `(tier, id)` on `entity` and `(tier, entity)` on `physicality`, per-partition `UNIQUE (id)` / `UNIQUE (entity)` indexes, and the foreign key `(tier, entity) → entity(tier, id) ON UPDATE CASCADE` (`laplace_schema_indexes()`).
-- **Out:** point lookups by `(tier, id)` that prune to one tier partition and hit one B-tree, and point lookups by `id` alone that probe at most the 9 tier partitions.
+- **In:** `entity` (uniquely keyed by `id`) and `physicality` (range-partitioned 9 ways by structural `tier`, `t0`..`t8plus`).
+- **Do:** create `PRIMARY KEY (id)` on `entity`, `PRIMARY KEY (tier, entity)` on `physicality`, and the foreign key from `physicality(entity)` to `entity(id)` (`laplace_schema_indexes()`) as part of schema initialization before ingestion.
+- **Out:** single-B-tree point lookups by canonical `id` on `entity` (never duplicating an `id` across tiers) and tier-pruned trajectory lookups on `physicality`.
 - **From:** [Reference: Schema](../Reference/Schema.md#the-four-tables), [Deployment](../Operations/Deployment.md), [Research: Engine Measurements: Queries](../Research/Engine.md#queries).
 
 ### 14.2 B-trees on Hilbert values
 
 - **In:** the `entity` table.
-- **Do:** build `entity_tier_hilbert` on `entity (tier, hilbert, id)` (the redundant `entity_hilbert` index was removed), where `hilbert` is stored sign-flipped (`h ^ 0x8000000000000000`) so signed `bigint` B-tree order equals unsigned 4D Hilbert order. Because the Hilbert key derives deterministically from the 4D coordinate, spatial neighborhoods map to compact Hilbert intervals and bulk loads in Hilbert order keep heap pages spatially coherent.
+- **Do:** create `entity_hilbert` on `entity (hilbert, id)`, where `hilbert` is stored sign-flipped (`h ^ 0x8000000000000000`) so signed `bigint` B-tree order equals unsigned 4D Hilbert order. Because the Hilbert key derives deterministically from the 4D coordinate, spatial neighborhoods map to compact Hilbert intervals and bulk loads in Hilbert order keep heap pages spatially coherent.
 - **Out:** locality, range scans, and tier-scoped Hilbert ordering.
 - **From:** [Reference: Schema](../Reference/Schema.md#the-indexes), [Atoms: Placement](../Storage/Atoms.md#placement), [Research: Geometry: Hilbert curves](../Research/Geometry.md#hilbert-curves).
 
 ### 14.3 4D GiST on real coordinates
 
 - **In:** `entity.coord` (`geometry(PointZM)`).
-- **Do:** build `entity_coord USING gist (coord laplace_point4d_ops)` (the unused default `entity_angular` index was removed, though `laplace_angular4d_ops` and `<=>` remain available in the extension). GiST keys use outward-rounded 32-byte `float32[8]` `laplace_box4d` boxes (64-byte `laplace_path4d_key` for paths) that conservatively bound the 4D fixed-point coordinates and support exact 4D Euclidean k-NN candidate ordering ahead of exact fixed-point / binary64 heap recheck in C.
+- **Do:** create `entity_coord USING gist (coord laplace_point4d_ops)` (with `laplace_angular4d_ops` and `<=>` also available in the extension). GiST keys use outward-rounded 32-byte `float32[8]` `laplace_box4d` boxes (64-byte `laplace_path4d_key` for paths) that conservatively bound the 4D fixed-point coordinates and support exact 4D Euclidean k-NN candidate ordering ahead of exact fixed-point / binary64 heap recheck in C.
 - **Out:** 4D spatial and angular nearest neighbors, plus fast endpoint candidate pruning for Fréchet, DTW, and EDR curve queries.
 - **From:** [Reference: Schema](../Reference/Schema.md#the-indexes), [Physicality: Indexes](../Storage/Physicality.md#indexes), [Research: Geometry: GiST](../Research/Geometry.md#gist).
 
 ### 14.4 Composite GIN on `physicality.path` and `physicality.mask`
 
 - **In:** `physicality.path` (`geometry`) and `physicality.mask` (`bigint`).
-- **Do:** build `physicality_paths USING gin (path laplace_path_ops, mask laplace_mask_ops) WITH (gin_pending_list_limit = 32768)` and the partial assertion index `physicality_assertions USING gin (path laplace_path_ops) WITH (gin_pending_list_limit = 32768) WHERE laplace_path_has_roles(path, 6)`. `laplace_path_ops` extracts the 128-bit constituent `lp_id`s directly from the packed EWKB mantissas with zero array side-columns, while `laplace_mask_ops` indexes the 64-bit `mask` bank descriptors (`kind`, `upos`, `lexfile`, `deprel`, `vnrole`, `wnframe` from `manifest/banks.tsv`). Because `physicality` is partitioned by `tier` (`t0`..`t8plus`), upward containment probes (`tier > child.tier`) automatically prune lower and equal tier partitions, and intersecting constituent IDs with `mask` bits happens inside one composite GIN scan before exact SIMD vertex-order recheck on matching rows.
+- **Do:** create `physicality_paths USING gin (path laplace_path_ops, mask laplace_mask_ops)` and the partial assertion index `physicality_assertions USING gin (path laplace_path_ops) WHERE laplace_path_has_roles(path, 6)` with schema initialization, maintaining GIN pending lists continuously in stream so containment reads stay fast throughout ingestion. `laplace_path_ops` extracts the 128-bit constituent `lp_id`s directly from the packed EWKB mantissas with zero array side-columns, while `laplace_mask_ops` indexes the 64-bit `mask` bank descriptors (`kind`, `upos`, `lexfile`, `deprel`, `vnrole`, `wnframe` from `manifest/banks.tsv`). Because `physicality` is partitioned by `tier` (`t0`..`t8plus`), upward containment probes (`tier > child.tier`) automatically prune lower and equal tier partitions, and intersecting constituent IDs with `mask` bits happens inside one composite GIN scan before exact SIMD vertex-order recheck on matching rows.
 - **Out:** microsecond-to-millisecond containment, phrase, gap, collection-membership, and mask-filtered claim lookups with zero `contains` or `precedes` edge tables.
 - **From:** [Reference: Schema](../Reference/Schema.md#the-indexes), [Physicality: Indexes](../Storage/Physicality.md#indexes), [Query: Containers and occurrences](../Query.md#containers-and-occurrences), [Research: Geometry: GIN](../Research/Geometry.md#gin).
 
 ### 14.5 Indexes on `attestation` and `consensus`
 
 - **In:** `attestation` and `consensus`, each range-partitioned 16 ways by the first hex digit of `claim` (`_0`..`_f`) with `fillfactor = 80`.
-- **Do:** build primary key `(claim)` on `consensus`, `UNIQUE NULLS NOT DISTINCT (claim, witness, lineage)` on `attestation`, and the ~16 KB partial unique covering index `attestation_witness_reg` on `attestation (claim) INCLUDE (lineage, trust) WHERE claim = witness` (`laplace_schema_indexes()`, replacing the former ~1.2 GB full-table `attestation_witness_lineage` index).
-- **Out:** single-partition point and batch lookups for claim standing and witness series, HOT in-place Glicko-2 updates on `consensus`, index-only witness `(lineage, trust)` hydration over `attestation_witness_reg`, and fast claim-partitioned updates for `laplace forget` and Fisher-information royalty attribution (`share_bp = 10000`).
+- **Do:** create primary key `(claim)` on `consensus`, `UNIQUE NULLS NOT DISTINCT (claim, witness, lineage)` on `attestation`, the partial unique covering index `attestation_witness_reg` on `attestation (claim) INCLUDE (lineage, trust) WHERE claim = witness`, and witness-scoped indexing on `attestation (witness, claim)` so `laplace forget <witness>` and source attribution never fall back to full 16-partition sequential scans (`laplace_schema_indexes()`).
+- **Out:** single-partition point and batch lookups for claim standing and witness series, HOT in-place Glicko-2 updates on `consensus`, index-only witness `(lineage, trust)` hydration over `attestation_witness_reg`, and indexed `laplace forget` and Fisher-information royalty attribution (`share_bp = 10000`).
 - **From:** [Reference: Schema](../Reference/Schema.md#the-indexes), [Research: Engine Measurements: Consensus writes](../Research/Engine.md#consensus-writes).
 
 ### 14.6 Combined claim and occurrence probes (zero side tables)
@@ -55,7 +55,7 @@ Laplace exploits GiST and GIN indexing for novel mechanisms, measured end to end
 ### 14.7 `ANALYZE`
 
 - **In:** every table.
-- **Do:** run `ANALYZE`, with statistics on the path column at 0, because histograms of packed IDs mean nothing.
+- **Do:** run `ANALYZE` across the tables so PostgreSQL 18's planner has fresh cardinality and selectivity statistics after loading new corpora.
 - **From:** [Database: Planning](../Operations/Database.md#planning).
 
 ### 14.8 Measure every native operation
@@ -83,14 +83,14 @@ Laplace exploits GiST and GIN indexing for novel mechanisms, measured end to end
 - **In:** the fingerprints of [3. Builds](Builds.md) operation 3.8 and [5. Tier 0](Tier-0.md) operation 5.7.
 - **Do:** the database reports whether its tier 0 is this engine's. Two installs with the same fingerprint produce the same coordinates for the same content.
 - **Out:** an install that knows which build and which tier 0 it has.
-- **From:** [Atoms: Generation](../Storage/Atoms.md#generation); `docs/OPERATING_SEQUENCE.md` §6.
+- **From:** [Atoms: Generation](../Storage/Atoms.md#generation).
 
-### 14.12 Publish the hot cache generations
+### 14.12 Verify mapped perf-cache generations
 
-- **In:** the loaded database and the roster of [7. Perfcaches](Perfcaches.md).
-- **Do:** from the canonical rows, emit the admitted and hot ROMs that depend on content: the pixel, patch, region, and image generations, the audio generations, the chess position and transition floors, the factor ROM, and the generation-corpus ROM, each binding the generations it depends on, published by write-to-temporary, checksum, and atomic replace, one way, never seeding the database back. A record present in a cache is thereafter a bounded lookup at [11. Content](Content.md) operation 11.8 and at [19. Pull](Pull.md).
-- **Out:** the higher cache generations of this install.
-- **From:** `docs/specs/33_Perfcache_Blob_Law.md` §Roster; [7. Perfcaches](Perfcaches.md) operations 7.5 to 7.7.
+- **In:** the loaded database and the deterministic perf-cache ROMs built in [5. Tier 0](Tier-0.md) and [7. Perfcaches](Perfcaches.md) (`tier0.bin`, `tier0.flags`, `highway.bin`, `chess.bin`).
+- **Do:** verify that every mapped perf-cache ROM's fingerprint and dependency chain matches the deployed database and native build, and refresh any derived domain ROMs atomically (write-to-temporary, checksum, atomic replace) whenever their underlying canonical records change — never deferring perf-caches until after bulk ingestion and never seeding the database back from a cache.
+- **Out:** verified, synchronized perf-cache generations across client processes and PostgreSQL backends.
+- **From:** [7. Perfcaches](Perfcaches.md) operations 7.5 to 7.7.
 
 ## What this stage leaves behind
 

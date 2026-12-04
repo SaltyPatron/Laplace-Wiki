@@ -47,7 +47,7 @@ The probability of any accidental collision among n nodes is 1 − exp(−n(n−
 
 At 128 bits the probability reaches 10⁻¹² at 2.6 × 10¹³ nodes, 10⁻⁶ at 2.6 × 10¹⁶, and 0.5 at 2.2 × 10¹⁹. For comparison, at n = 10¹² a 64-bit ID gives a probability of about 1, a 96-bit ID 6.3 × 10⁻⁶, and a 256-bit ID 4.3 × 10⁻⁵⁴.
 
-The rule in [Ingestion](../Storage/Ingestion.md#deduplication), that matching trunks have matching children, holds up to these probabilities. The cost of a deliberate collision at 128 bits and at wider truncations is in [Numerics](Numerics.md#collision-economics).
+The rule in [Ingestion](../Storage/Ingestion.md#deduplication), that matching trunks have matching children, holds up to these probabilities. The accidental collision bounds at 128 bits and wider widths are in [Numerics](Numerics.md#collision-bounds-for-128-bit-content-ids).
 
 ## Hash input
 
@@ -127,7 +127,7 @@ JavaScript and Lua engines hide tags and pointers in NaN payloads. LuaJIT GC64 u
 
 ### The safe region
 
-With sign 0 and biased exponent fixed at `0x3FF`, a double lies in [1, 2) and all 2⁵² fraction patterns are normal, finite numbers. The region excludes:
+With sign 0 and a fixed normal biased exponent—`0x3FD` in Laplace, placing values in `[0.25, 0.5)` inside the unit 4-ball (or `0x3FF` in `[1, 2)` in general IEEE-754 tests)—all 2⁵² fraction patterns are normal, finite, nonzero numbers. The region excludes:
 
 - NaN and infinity (exponent `0x7FF`);
 - subnormals (exponent 0), which flush-to-zero and denormals-are-zero modes turn into zero;
@@ -138,19 +138,18 @@ x87 80-bit loads and stores of a normal double are exact, and FTZ/DAZ affect onl
 
 ### Layout
 
+Laplace packs every 128-bit child `lp_id` into the low fraction bits of X, Y, and Z with sign `0` and biased exponent `0x3FD` (`[0.25, 0.5)`), leaving 28 spare bits (see [Identity](../Storage/Identity.md#the-id-in-geometry)):
+
 ```text
-ID bits 127..85 (43) -> X fraction bits 51..9   (bits 8..0 spare)
-ID bits  84..42 (43) -> Y fraction bits 51..9   (bits 8..0 spare)
-ID bits  41..0  (42) -> Z fraction bits 51..10  (bits 9..0 spare)
-each double: sign 0 | exponent 0x3FF | fraction   => X, Y, Z in [1, 2)
+ID bits 127..85 (43) -> X fraction bits 42..0   (bits 51..43 spare)
+ID bits  84..42 (43) -> Y fraction bits 42..0   (bits 51..43 spare)
+ID bits  41..0  (42) -> Z fraction bits 41..0   (bits 51..42 spare)
+each double: sign 0 | exponent 0x3FD | fraction  => X, Y, Z in [0.25, 0.5)
 ```
 
-> [!NOTE]
-> Laplace uses biased exponent `0x3FD` instead, so X, Y, and Z lie between 0.25 and 0.5, inside the 4-ball. That region is equally safe: every fraction pattern is a normal, finite, nonzero number. The prototype places the 43, 43, and 42 ID bits in the low fraction bits. See [Identity](../Storage/Identity.md#the-id-in-geometry).
+The spare bits total 28, as in [Identity](../Storage/Identity.md#the-id-in-geometry). Unpacking checks the sign, the `0x3FD` exponent, and the spare bits as a cheap corruption test.
 
-The spare bits total 28, as in [Identity](../Storage/Identity.md#the-id-in-geometry). Unpacking can check the sign, the exponent, and the spare bits as a cheap corruption test.
-
-**Measured:** 1,000,008 IDs (0, 2¹²⁸ − 1, `0x55…`, `0xAA…`, every single-bit ID, and 10⁶ random IDs) round-tripped exactly. Every value was finite and normal, in [1, 1.9999999999998863].
+**Measured:** 1,000,008 IDs (0, 2¹²⁸ − 1, `0x55…`, `0xAA…`, every single-bit ID, and 10⁶ random IDs) round-tripped bit for bit across both normal exponent regions (`0x3FD` in `[0.25, 0.5)` and `0x3FF` in `[1, 2)`), with every value finite and normal.
 
 ### Text round trips
 

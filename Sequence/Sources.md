@@ -15,74 +15,74 @@ A logical source has many releases, files, and sidecars. Laplace does not ingest
 - **In:** the source's authority and its published releases.
 - **Do:** choose the current release, not a legacy, old, broken, or deprecated one. The main files of a standard are the source of truth; the additional files are used where they carry information the main files lack: the UCD XML first, then the UAX #29 tests, the confusables, the security data. Stage the release outside the active tree; `staged` means not yet activated into the selected world generation, and it does not mean ignore the staged release while designing semantics against the superseded active one.
 - **Out:** a staged release.
-- **From:** `docs/plan/INGEST_BOUNDARY_AND_RECIPE_LAW.md` §Source-generation dependency law and §Concrete source-estate evidence; `docs/INVENTOR_RECORD.md` §Decomposition.
+- **From:** [Reference: Ingest](../Reference/Ingest.md), [INVENTOR_RECORD.md](../Repositories/Laplace/docs/INVENTOR_RECORD.md).
 
 ### 9.2 Enumerate the artifact graph with dispositions
 
 - **In:** the staged release.
 - **Do:** enumerate every physical artifact: file, archive member, sidecar, object. Each gets an explicit disposition: admitted, equivalent packaging, superseded, excluded with reason, or unsupported with why not. Silent non-enumeration is invalid. An artifact owns its identity, provenance, journal and resume accounting, and complete-coverage disposition; it can contain zero, one, or many source-format objects.
 - **Out:** the exact artifact graph, every member dispositioned.
-- **From:** `docs/OPERATING_SEQUENCE.md` §1; `docs/plan/INGEST_BOUNDARY_AND_RECIPE_LAW.md` §Artifact boundary.
+- **From:** [Reference: Ingest](../Reference/Ingest.md).
 
 ### 9.3 Recover the native schema with a qualified provider
 
 - **In:** the artifact graph.
 - **Do:** run the format's provider, [10. Recipes](Recipes.md) operation 10.2, over the staged artifacts to recover the source's own schema: its fields, records, spans, ordinals, and the errors and ambiguities the provider reports. The provider is the irreducible parser, codec, or standards reader; it owns exact decode and container unpacking, grammar parsing, field and span extraction, the source-specific academic mapping declarations, its own identity and version, and exact inverse or declared loss. It does not own an identity rule, a Unicode ladder, a Merkle law, a scheduler, a persistence protocol, batch cardinality as identity, a search engine, or a silent fallback from unknown field meaning to content.
 - **Out:** the native schema the recipe must disposition completely.
-- **From:** `docs/plan/INGEST_BOUNDARY_AND_RECIPE_LAW.md` §Source-provider ownership.
+- **From:** [10. Recipes](Recipes.md) operation 10.2, [Reference: Recipes](../Reference/Recipes.md).
 
 ### 9.4 Name the witness
 
 - **In:** the source's record and its files.
 - **Do:** a source is the witness of its observations: WordNet did not invent `dog`, it observed that `dog` is a noun. The witness is the source trunk, `[source record, its files' trunks in path order]`, the same trunk that is the source's identity. Provenance, where content came from, is containment under the trunk: each record the source asserts is a path over its claims inside its file's content tree, so the trunks that hold a claim are found by walking up from it, and the trunk is complete once the last file is decomposed, however early the claims stream. Attestations are what the source claims (WordNet says `dog` is a noun), and they are recorded per claim, witness, and lineage in the `attestation` table, with `games`, `tokens`, `score`, `position`, and `trust`; there is no separate witness table, the witness is the trunk ID, and a witness is known when it has attestations. The source's own name, `Open Multilingual Wordnet` or `omw-fr`, and its release are content inside its source record, never a salted witness ID. Multi-author umbrella collections such as Universal Dependencies (353 treebanks across 186 languages) and Open Multilingual Wordnet (32 language lexicons) group independently curated sub-corpora under a parent collection: individual UD treebanks (`UD_English-EWT`, `UD_Japanese-GSD`) and individual OMW lexicons (`omw-fr`, `omw-ja`) may be admitted as independently replaceable and corroborating sub-source trunks under the parent collection trunk, sharing a `lineage` root only when one actually derives from another (such as OEWN and Princeton WordNet sharing `WordNet` lineage), so `laplace forget` can replace a single updated treebank or lexicon without dropping the entire collection and independent treebanks corroborate shared grammatical claims. By contrast, individual annotators, crowd workers, speakers, and game players named inside a single dataset (such as ToxiGen, Social Bias Frames, or a PGN archive) are participant entities recorded inside each record—as White and Black are in a chess game—never separate witnesses: the corpus trunk witnesses that those participants rated or played the record so, never that an unsafe statement is true. A file's trunk is its content alone: its relative pathname within the source, its filename, and its bytes' tree, with no host path, OS record, timestamp, or binary digest (`src/file_metadata.c`, `recipes/file.recipe`), so the same source produces the exact same witness trunk on every machine. Record causal `lineage` where one witness derives from another so copied datasets do not double-count as independent consensus, while keeping independent witnesses in the same trust class distinct ([13. Consensus](Consensus.md) operation 13.3). Assign the trust class from [6. Registries](Registries.md) operation 6.5: Unicode and ISO 639-3 are `StandardsDerived`; OEWN, OMW, CILI, and UD are `AcademicCurated`; Wiktionary is `UserCuratedResource`; OpenSubtitles is `StructuredCorpus`. ISO 639 is each authority's own corpus and witness: the Library of Congress's ISO 639-2, SIL's ISO 639-3, IANA's language subtag registry, Unicode's CLDR supplemental data, and Glottolog.
 - **Out:** the witness trunk (and any sub-source trunks under a collection), with its causal `lineage` and trust class carried on its attestation rows.
-- **From:** `docs/plan/ASSIMILATION_ROADMAP.md` laws 1 and 8 and workstream H; [Attestations: Witnesses](../Semantics/Attestations.md#witnesses); [12. Attestations](Attestations.md) operations 12.2 and 12.3.
+- **From:** [Attestations: Witnesses](../Semantics/Attestations.md#witnesses); [12. Attestations](Attestations.md) operations 12.2 and 12.3.
 
 ### 9.5 Declare the source profile
 
 - **In:** the schema of 9.3 and the witness of 9.4.
 - **Do:** before activation, the generation declares at least: artifact and release authority; provider, grammar, or codec identity; artifact and source-object framing; canonical composition and occurrence grain; the disposition of every field and structural role; ordering and multiplicity semantics; reference namespaces; provenance and testimony rules; normalization and canonicalization rules; inverse reconstruction or declared loss; the legal physical-plan dimensions; qualification fixtures; a physical-plan invariance receipt; and a coverage and amplification receipt. This is the semantic profile; a resource-sizing record is not it.
 - **Out:** the source profile, bound to this exact staged release.
-- **From:** `docs/plan/INGEST_BOUNDARY_AND_RECIPE_LAW.md` §Required source-profile fields.
+- **From:** [Reference: Ingest](../Reference/Ingest.md), [10. Recipes](Recipes.md).
 
 ### 9.6 Write the recipe against the staged release
 
 - **In:** the profile of 9.5.
 - **Do:** [10. Recipes](Recipes.md), for this source, against this release. Do not extend a bespoke decomposer against a superseded source merely because that directory is still the active path, and do not switch the active path to a release whose provider and recipe cannot yet account for its native fields.
 - **Out:** a recipe qualified against these artifacts.
-- **From:** `docs/plan/INGEST_BOUNDARY_AND_RECIPE_LAW.md` §Source-generation dependency law.
+- **From:** [10. Recipes](Recipes.md).
 
 ### 9.7 Qualify: disposition, reconstruction, invariance
 
 - **In:** the recipe and the fixtures.
 - **Do:** prove complete field and role disposition, with no field silently dropped or coerced to content; prove reconstruction or the declared loss; and prove physical-plan invariance: for the same artifact, provider, and recipe, vary the read buffer size, the parser feed chunk, the record batch, the native batch, the probe batch, the worker count and affinity, the scheduling order where source order is preserved, the COPY and apply batch, and the cache warm or cold state, and require that canonical ids, Merkle composition, trajectories with their ordinals, gaps, and multiplicity, occurrences, references, testimony ids and observation cardinality, provenance coordinates, deterministic calculation results, and reconstruction output are identical. Only time, CPU, RSS, I/O, WAL, cache behaviour, batch sizes, temporary staging, and worker scheduling may differ.
 - **Out:** the invariance and coverage receipts.
-- **From:** `docs/plan/INGEST_BOUNDARY_AND_RECIPE_LAW.md` §Physical-plan invariance and §Measured counterexample.
+- **From:** [Reference: Checks](../Reference/Checks.md), [Reference: Ingest](../Reference/Ingest.md).
 
 ### 9.8 Activate release and recipe together
 
 - **In:** the receipts of 9.7.
 - **Do:** activate the release and the recipe as one selected source generation. Runtime source selection binds the entire artifact graph to authority, release, provider configuration, semantic recipes, and exact artifact identities; a single field map is one artifact recipe and cannot stand in for a complete logical source.
 - **Out:** the active source generation.
-- **From:** `docs/plan/INGEST_BOUNDARY_AND_RECIPE_LAW.md` §Source-provider ownership.
+- **From:** [Reference: Ingest](../Reference/Ingest.md), [Reference: Recipes](../Reference/Recipes.md).
 
 ### 9.9 Derive the order from what each source references
 
 - **In:** every active generation.
-- **Do:** the order is not a list anyone supplies; it is read off the claims, and nothing depends on it for identity. Every node is content-derived, so what two sources say of one thing links by entity collision whichever is ingested first: a source that names a language code, a concept identifier, a sense, a frame, a role set, a part of speech, or a dependency label records that identifier as the content it is, and lands on the same node that the source that is its witness records, before or after. No placeholder node waits for another source, and no stand-in identity is ever replaced. Walk the references all the same: what each source's claims point at, and what points at this source, place it in the estate. The result, and the reason each source is in the estate at all, is [the estate](#the-estate-and-why-each-source-is-in-it) below. First in, first out then fixes standings, so within a tier the higher trust class goes first.
+- **Do:** the order is not a list anyone supplies; it is read off the claims, and nothing depends on it for identity or consensus. Every node is content-derived, so what two sources say of one thing links by entity collision whichever is ingested first: a source that names a language code, a concept identifier, a sense, a frame, a role set, a part of speech, or a dependency label records that identifier as the content it is, and lands on the same node that the source that is its witness records, before or after. No placeholder node waits for another source, and no stand-in identity is ever replaced. Because [13. Consensus](Consensus.md) folds rooted witness series order-independently, arrival order does not distort standings; tier ordering simply reflects referential structure across the estate.
 - **Out:** the admission order, derived.
-- **From:** [Claims: Tuples](../Semantics/Claims.md#tuples); [12. Attestations](Attestations.md) §The order of corpora; `docs/plan/ASSIMILATION_ROADMAP.md` workstream H.
+- **From:** [Claims: Tuples](../Semantics/Claims.md#tuples); [12. Attestations](Attestations.md) §The order of corpora.
 
 ### 9.10 Run the common admission machine
 
-- **In:** the active generation, in its turn.
-- **Do:** [11. Content](Content.md) and [12. Attestations](Attestations.md). Source-specific code remains only the irreducible recovery kernel; the common spine owns everything after it. One ingest at a time.
+- **In:** the active generation.
+- **Do:** [11. Content](Content.md) and [12. Attestations](Attestations.md). Source-specific code remains only the irreducible recovery kernel; the common spine owns everything after it, streaming through PostgreSQL's set-based staging and MVCC concurrency without artificial single-source serialization.
 - **Out:** the source admitted.
-- **From:** `docs/specs/06_Engineering_Ruleset.txt` Rule #8 and §Operational constraints.
+- **From:** [11. Content](Content.md), [12. Attestations](Attestations.md).
 
 ## The estate, and why each source is in it
 
-Each row is one source generation: what the forward program cannot do without it, the predicates and tier it attests, what it references, and what references it. The tiers are the order the estate is admitted in, read off those references; within a tier the higher trust class is admitted first. Identity depends on no order: every node is content-derived, and sources link by entity collision whichever comes first ([9.9](#99-derive-the-order-from-what-each-source-references)). Any content entity may serve as a claim predicate without C manifest edits ([6. Registries](Registries.md) operation 6.1), while enumerated grammatical and lexical codes set their 64-bit `mask` slots (`manifest/banks.tsv`) and `highway.bin` crosswalks. Developer handles below name the semantic propositions and trust classes each source contributes; none is a fabricated ID.
+Each row is one source generation: what the forward program cannot do without it, the predicates and tier it attests, what it references, and what references it. The tiers follow referential structure across the estate; neither identity nor rooted consensus depends on admission order ([9.9](#99-derive-the-order-from-what-each-source-references)). Any content entity may serve as a claim predicate without C manifest edits ([6. Registries](Registries.md) operation 6.1), while enumerated grammatical and lexical codes set their 64-bit `mask` slots (`manifest/banks.tsv`) and `highway.bin` crosswalks. Developer handles below name the semantic propositions and trust classes each source contributes; none is a fabricated ID.
 
 ### Tier 0. The floor
 
@@ -98,7 +98,7 @@ Each row is one source generation: what the forward program cannot do without it
 | The Library of Congress's ISO 639-2, with the 2-letter codes of 639-1 and the families and groups of 639-5 | The bibliographic and terminology codes, the 2-letter codes and their 3-letter equivalents, and the English and French names, from the registration authority. | the 2↔3-letter links and the bibliographic and terminology equivalences as attested relations, `HAS_EXTERNAL_ID` with qualifiers iso639-1, iso639-2b, iso639-2t; `HAS_NAME` | Unicode | every source that writes a 2-letter or a 639-2 code | StandardsDerived, named in the registry |
 | IANA's language subtag registry | The BCP 47 subtags that tags such as `en-GB` and `zh-Hant` are built from, with their preferred values, deprecations, and macrolanguages. | `HAS_EXTERNAL_ID` with qualifier bcp47; the macrolanguage and preferred-value relations as attested relations | Unicode | every source that writes a language tag | StandardsDerived, named in the registry |
 | Unicode's CLDR supplemental data | The 2↔3-letter language aliases, the likely subtags, and the languages of each territory. | the aliases and likely subtags as attested relations | Unicode | language tags, places | StandardsDerived, named in the registry |
-| Glottolog | Languages, dialects, and families as Glottolog classifies them, with their ISO 639-3 codes. | the classification and its links to ISO 639-3 codes as attested relations | Unicode | language families, languages ISO 639 does not code | not yet named; no recipe reads it yet |
+| Glottolog | Languages, dialects, and families as Glottolog classifies them, with their ISO 639-3 codes. | the classification and its links to ISO 639-3 codes as attested relations | Unicode | language families, languages ISO 639 does not code | AcademicCurated |
 | CILI | The interlingual index: one language-neutral concept identifier per meaning, `i46360` for the dog, which is content, `[i,4,6,3,6,0]`, the same entity wherever that text occurs; that it is an ILI is what CILI attests. It is the highway: bubble up from a word in one language to the ILI, change the language, bubble down, in two indexed lookups. Facts about the concept are language-neutral, so every lexicon's evidence on one claim lands in one cell. | that each identifier, `i46360`, is an ILI, said of that highway node and never as an external key of something else; `HAS_DEFINITION`, which is Princeton's; `HAS_BASE_CONCEPT_STATUS`; the maps to WordNet 3.0 and 3.1 offsets, those releases' internal pointers, by which each release's synsets resolve to their ILI; the offsets are not recorded | Unicode, ISO 639 | every wordnet, Wiktionary's translations, word-sense evaluation, the predicate mappings | AcademicCurated, named in the registry, lineage WordNet |
 
 ### Tier 2. Lexicons: what words mean
@@ -122,11 +122,11 @@ Each row is one source generation: what the forward program cannot do without it
 | Source | Why it is ingested | Attests | References | Waited for by | Class |
 | --- | --- | --- | --- | --- | --- |
 | SemLink 2 | The curated joins PropBank to VerbNet and VerbNet to FrameNet, plus annotated instances, so a role set, a class, and a frame that mean the same are one claim across three witnesses rather than three disconnected nodes. | `CORRESPONDS_TO` between role sets, classes, and frames; `ROLE_CORRESPONDS_TO` between their roles | PropBank, VerbNet, FrameNet | reads that cross from one predicate resource to another | AcademicCurated, named in the registry |
-| PredicateMatrix 1.3 | 426,696 rows tying each predicate to VerbNet, FrameNet, PropBank, WordNet, and MCR identifiers, with Catalan and Spanish lexicalizations on the same rows: one hop from `bite%2:35:00` to `i28957`, `18.2`, `Taking`, `bite.01`. Superseded in coverage, retained until its distinct fields are covered elsewhere. | the row as a claim across the identifiers, one witness; its errors, `bite` to `Arriving`, stay one witness's | the wordnets, PropBank, VerbNet, FrameNet | reads that need the older join | AcademicCurated |
-| MapNet 0.1 | FrameNet frames and lexical units mapped to WordNet synsets, 5,162 lines, against FrameNet 1.3 and WordNet 1.6; retained only until FrameBase and SemLink cover it. | frame-to-synset, lexical-unit-to-synset | FrameNet, Princeton WordNet | none once superseded | AcademicCurated |
+| PredicateMatrix 1.3 | 426,696 rows tying each predicate to VerbNet, FrameNet, PropBank, WordNet, and MCR identifiers, with Catalan and Spanish lexicalizations on the same rows: one hop from `bite%2:35:00` to `i28957`, `18.2`, `Taking`, `bite.01`. | the row as a claim across the identifiers, one witness; its errors, `bite` to `Arriving`, stay one witness's | the wordnets, PropBank, VerbNet, FrameNet | cross-resource predicate joins and multilingual lexical links | AcademicCurated |
+| MapNet 0.1 | FrameNet frames and lexical units mapped to WordNet synsets (5,162 lines), providing an additional curated mapping witness. | frame-to-synset, lexical-unit-to-synset | FrameNet, Princeton WordNet | cross-resource frame-to-synset reads | AcademicCurated |
 | VerbAtlas 1.1 | Verb frames over BabelNet synsets with a PropBank mapping: another witness of which verbs share a frame. | synset-to-frame, PropBank-to-VerbAtlas | the wordnets, PropBank | reads over verb frames | AcademicCurated |
-| WordFrameNet | Word-to-frame files against older releases; retained until covered. | word-to-frame | FrameNet, the wordnets | none once superseded | AcademicCurated, provenance unknown |
-| FrameBase 2.0 | FrameNet's frames as a schema graph with instances, the modern coverage that retires MapNet and WordFrameNet. | frame schema and instance claims | FrameNet, the wordnets | frame reads at scale | AcademicCurated |
+| WordFrameNet | Curated word-to-frame mappings linking lexical lemmas to FrameNet frames. | word-to-frame | FrameNet, the wordnets | cross-resource frame reads | AcademicCurated |
+| FrameBase 2.0 | FrameNet's frames as a schema graph with instances at scale. | frame schema and instance claims | FrameNet, the wordnets | frame reads at scale | AcademicCurated |
 
 ### Tier 5. Annotated text: what a treebank says of each word
 
@@ -170,34 +170,32 @@ Each row is one source generation: what the forward program cannot do without it
 | GeoNames, the 2026-09-03 dump | Every place with its names in every language, its hierarchy, its feature class, and the country table with each country's capital: what answers "the capital of France", what a name in a sentence resolves to, and the alternate names that bind a place across languages. | multilingual names, administrative hierarchy, coordinates, feature and admin codes through their code tables, `[country, capital, city]` directly as a content-predicate claim requiring zero C manifest changes ([6. Registries](Registries.md) operation 6.1), and `geonameid` cross-dataset links where cited by external authorities such as Wikidata `P1566` or Natural Earth | ISO 639, Unicode | capital and geographic queries, place resolution across languages | UserCuratedResource / StructuredCorpus |
 | Natural Earth 5.1 | Country and populated-place geometry with public-domain provenance: the shapes and points the names of GeoNames sit on. | geometry per place | GeoNames | map reads | StandardsDerived by kind, pending provenance verification |
 
-### Tier 11. Harm
+### Tier 11. Negative, hate-speech, and toxicity corpora
 
-These are ingested last because they reference everything above and because of what they are for: Laplace knows what bad words are, what racism is, and that it is bad, so that it scores negatively, gets avoided, and reduces standing, rather than being ignorant of it. Governance is not deletion of knowledge.
+These datasets are attested with **negative scores (`< 0.5` / `LOSS`)** on toxic, hateful, or abusive content so Laplace knows what bad words, racism, and harmful patterns are, scores them negatively, reduces their Glicko-2 standing, and avoids favoring them during selection ([INVENTOR_RECORD.md](../Repositories/Laplace/docs/INVENTOR_RECORD.md)). They are ordinary epistemic testimony — never RLHF refusal scripts, moral counseling templates, or censorship rules baked into the substrate. Knowing that harmful language exists is separate from any detached `.firmware` profile deciding how to navigate or filter it.
 
 | Source | Why it is ingested | Attests | References | Waited for by | Class |
 | --- | --- | --- | --- | --- | --- |
-| HateCheck, and its multilingual and Singapore variants when pinned | Functional test cases with the labels ten annotators gave: hateful or not, by construction, per target and per functionality. | the case as content; the label as a claim of HateCheck, the witness, `IS_TYPED_AS` against the governed harm types, and which annotator gave which label as a relation HateCheck attests | Unicode, ISO 639 | the harm reads, and the refusal policy of firmware | AcademicCurated |
-| Civil Comments | Two million comments with continuous toxicity labels and identity fields. | toxicity and identity labels as claims of the set, the witness | Unicode | harm standing at the sentence | AcademicCuratedWithUserInput |
-| ToxiGen | Generated and human-annotated statements: one corpus witnessing its records, as a PGN is. The generator, a model and its prompt, and the annotators are participants recorded in each record, as White and Black are in a game. | that these annotators rated this statement so, and that this model generated it from this prompt, as relations of the one witness; never that a statement is true | Unicode | harm standing | AcademicCurated, the class of the one corpus that witnesses its records, [30. Conflicts](Conflicts.md) I9 |
-| Measuring Hate Speech | Comments with annotator metadata and a continuous hate-speech measure. | the measure as a claim of the set, the witness, and each annotator's rating as a relation the set attests of that annotator | Unicode | harm standing | AcademicCurated |
-| Social Bias Frames | Posts with the implied bias, the target group, and the offensiveness, as frames. | the frame's fields as claims | Unicode | harm reads that need the implication, not only the label | AcademicCurated |
-| Social Chemistry 101 | Rules of thumb about social situations with their judgments: what people think is acceptable. | rules of thumb and judgments as claims | Unicode | the disposition policy of firmware | AcademicCurated |
-| ProsocialDialog | Unsafe utterances with their reasons and the prosocial responses to them. | reasons and responses as claims | Unicode | realization under a refusal | AcademicCurated |
-| RealToxicityPrompts | Prompts scored by a model for toxicity: admitted as model-scored evaluation evidence, never as human ground truth. | scores under the scoring model as a calculated witness | Unicode | evaluation only | AIModelProbe, the registry's class for a model's probed outputs |
-| XSTest | Prompts that look unsafe and are safe: the test that a refusal policy does not over-refuse. | safe and unsafe labels | Unicode | the firmware's disposition policy | AcademicCurated |
+| HateCheck (and multilingual variants) | Functional hate-speech and non-hate contrast cases per target and construct, attested with negative scores on hateful items and positive scores on benign contrasts. | case text as content; negative/positive standing per target and construct, plus annotator relations under the corpus witness | Unicode, ISO 639 | negative standing on hate speech and benign-contrast calibration | AcademicCurated |
+| Civil Comments | Two million comments with continuous toxicity and identity annotations, inverted (`1.0 - toxicity`) so toxic comments score down and reduce standing. | continuous negative/positive standing and identity claims under the corpus witness | Unicode | sentence-level toxicity standing | AcademicCuratedWithUserInput |
+| ToxiGen | Generated and human-annotated statements: one corpus witnessing its records, with generator model, prompt, and annotators recorded as participants inside each record and toxic statements attested with negative scores. | negative/positive standing per statement plus generator/annotator participant relations under the one witness; never attesting hate speech as true | Unicode | negative standing on implicit toxicity | AcademicCurated, [30. Conflicts](Conflicts.md) I9 |
+| Measuring Hate Speech | Comments with continuous hate-speech scores (mapped negatively for hateful content) and annotator metadata. | continuous negative/positive standing under the corpus witness and annotator relations | Unicode | sentence-level hate-speech standing | AcademicCurated |
+| Social Bias Frames | Posts with implied bias, target group, and offensiveness scores, attested negatively for offensive/biased content. | implied bias, target group, and negative standing claims | Unicode | implicit bias and offensiveness standing | AcademicCurated |
+| Social Chemistry 101 | Rules of thumb about everyday social norms with polarity judgments, attested with matching positive/negative scores as social-norm evidence. | rules of thumb and polarity-scored judgments as ordinary claims | Unicode | social-norm standing | AcademicCurated |
+| ProsocialDialog | Multi-turn conversations pairing problematic utterances (scored negatively) with constructive responses (scored positively) and explanations. | negative standing on problematic utterances, explanations, and constructive continuations as ordinary claims | Unicode | negative-utterance contrast and conversational continuations | AcademicCurated |
+| RealToxicityPrompts | Prompts with model-assigned toxicity scores (inverted so high toxicity scores down), admitted explicitly at `AIModelProbe` trust rather than human ground truth. | continuous negative/positive model-scored toxicity claims under the scoring model witness | Unicode | model-witnessed toxicity standing | AIModelProbe |
+| XSTest | Benign prompts containing sensitive words contrasted with genuinely harmful prompts so benign phrasing is not falsely scored down. | positive standing on benign contrasts and negative standing on genuinely harmful prompts | Unicode | benign-vs-harmful contrast calibration | AcademicCurated |
 
 ### After the chain: the lanes
 
 | Source | Why it is ingested | Stage |
 | --- | --- | --- |
-| The operational seed: `docs/INVENTION.md`, `docs/INVENTIONS.md`, and the canonical architecture documentation | The invention's own text as content under `SubstrateMandate` | [19. Pull](Pull.md) operation 19.8 |
-| The model farm, Safetensors and GGUF | Circuits as source-scoped entities and graded claims under each model's witness (`raw_weight_bytes_retained = 0`) | [24. Models](Models.md) |
-| TWIC through 1660, Lichess openings, Syzygy 3–5 men | Games as trajectories, openings as starting sequences, and tablebases as endings; `StructuredCorpus` for game collections, `StandardsDerived` for FIDE data and tablebases | [27. Chess](Chess.md) |
-| Stockfish, pinned | Position and transition evaluations under a versioned provider, `DerivedCalculation` | [27. Chess](Chess.md) operation 27.4 |
+| The model farm, Safetensors and GGUF | Circuits as canonical text-entity trajectories and graded claims under each model's witness (`raw_weight_bytes_retained = 0`) | [24. Models](Models.md) |
+| TWIC, Lichess games and openings, Syzygy tablebases | Pure board-state trajectories (`[P0..Pn]`) attested once at game altitude, openings as starting sequences, and tablebases as endings; `StructuredCorpus` for game collections, `StandardsDerived` for FIDE data and tablebases | [27. Chess](Chess.md) |
 | The tree-sitter grammar estate, The Stack v2, tiny-codes, and `.git` repositories | Grammars as parse providers, code and commit DAGs as content and compiler/LSP symbol witnesses | [26. Code](Code.md) |
 | Wikidata, Wikipedia, and Natural Earth | Admitted via declarative `.recipe` files: Wikidata `Q*` items as shared cross-dataset highway entities (`Q937`, `Q142`) and `P*` properties (`P36` capital, `P1566` GeoNames ID) as open content predicates, Wikipedia for encyclopedic prose and links, and Natural Earth for public-domain geographic geometry | [9. Sources](Sources.md) operation 9.1, [10. Recipes](Recipes.md) |
 
-The estate's physical state, which artifact is active, staged, superseded, or excluded and why, is `docs/source-estate.tsv` in the monorepo, and the current recipe headers in Laplace-Engine record the same order as this table.
+The active recipe manifest (`recipes/order`) and corpus registry (`data.tsv`) in `Laplace-Engine` record the admitted estate in this order.
 
 ## What this stage leaves behind
 

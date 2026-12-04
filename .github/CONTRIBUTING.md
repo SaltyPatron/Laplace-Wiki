@@ -2,7 +2,7 @@
 
 Everyone who takes part follows the [Code of Conduct](CODE_OF_CONDUCT.md), which is enforced strictly.
 
-Laplace-Wiki is written by the inventor of Laplace. Every page holds only the inventor's words, so pull requests that add or rewrite page text are not accepted.
+Laplace-Wiki documents the Laplace invention and its active modular implementation. Verbatim inventor ground truth lives in [INVENTOR_RECORD.md](../Repositories/Laplace/docs/INVENTOR_RECORD.md); pull requests that introduce undocumented restrictions, status diaries, or contradictions with the inventor's record are not accepted.
 
 ## Reporting a problem
 

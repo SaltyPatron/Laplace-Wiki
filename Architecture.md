@@ -33,7 +33,7 @@ The Laplace substrate holds the four persistent tables (`entity`, `physicality`,
 | [Laplace-postgres](https://github.com/SaltyPatron/Laplace-postgres) | 4D expansion of PostgreSQL 18 + PostGIS (`CREATE EXTENSION laplace`) with in-place `laplace.reconcile.sql` upgrades. |
 | [Laplace-Engine](https://github.com/SaltyPatron/Laplace-Engine) | `laplace` CLI, `LaplaceEngine` (`reader.h`), generic Tree-sitter + `.recipe` ingest VM, Forward/Firmware/Gödel pass, and model assimilation/synthesis. |
 | [Laplace-MCP](https://github.com/SaltyPatron/Laplace-MCP) | Native HTTP (`Laplace::http`) + MCP server (`lpm`) and IIS host. |
-| [Laplace](https://github.com/SaltyPatron/Laplace) | Product application (`/v1/*` OpenAI API, Web/Glome, Chess Lab, Foundry, Code player, Knowledge Arena, `app.*` billing/royalties). |
+| [Laplace](https://github.com/SaltyPatron/Laplace) | Product application (`/v1/*` OpenAI API, Web/Glome, Chess Lab, Foundry, Code player, `app.*` billing/royalties). |
 | [Laplace-UCI](https://github.com/SaltyPatron/Laplace-UCI) | UCI relay and Lichess connector. |
 | [Laplace-Operations](https://github.com/SaltyPatron/Laplace-Operations) | Host provisioning, `components.lock.tsv`, `data.tsv`, `laplace-ops`, and canonical `agents/` instructions. |
 

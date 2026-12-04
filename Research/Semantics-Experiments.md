@@ -131,7 +131,7 @@ Three earlier runs scored lower, each for a measured reason:
 - Without the part-of-speech filter, a verb instance of *run* is scored against the noun senses too.
 - WordNet's frequency file writes every lemma in lower case, while its data files and the claims keep `Einstein` as written; matching the counts back to the written form, and adding Open English WordNet, raised coverage from 6,404 to 6,613 instances and standing alone from 50.1 to 61.5.
 - The pull through relation claims does not yet add to the prior. The pull through WordNet's connecting nodes above, which also used definition words and supersenses, added 0.7.
-- Scoring took about 1 ms per word in single-threaded Python, including the two-hop neighborhoods of every other word in the sentence; the claims were read once from the database.
+- Scoring in this early prototype script took about 1 ms per word in single-threaded Python (benchmark harness only; production Laplace executes natively in C/SQL).
 
 With the context intersected with each sense's record set and every shared record weighted by role trust, the same four sets score 66.2; see [Trust](Trust.md#role-trust-in-word-sense-disambiguation).
 
@@ -156,7 +156,7 @@ Post-2019 papers score ALL without SemEval-2007, as done here, which moves the m
 
 Across the 8,515 pairs of witnessed claims, *k* = 0 and *k* = 2 select the same order. The witnessed deviations sit in a band, about 105 to 252, median 214, and the ratings are far enough apart that two deviations do not reorder them. The first reorder of any witnessed pair is at *k* = 5.76, and it is the top two, which are already 0.003 apart.
 
-What *k* does change on this set is the untouched stock. Read at the rating, each of them tugs at 0.500. Read two deviations down, a deviation of 250 tugs at 0.053 and a deviation of 350 tugs at 0.018. The weakest witnessed claim still tugs at 0.732 with *k* = 0 and at 0.132 with *k* = 2, so the stock does not enter the head of this list either way. It does change a search that walks through them: at *k* = 0 an unattested claim is a coin flip, and at *k* = 2 it is almost a refusal to cross.
+What a pessimistic `k = 2` penalty does change on this set is the untouched stock. Read at the rating (`k = 0`), each unwitnessed stock entry tugs at 0.500. Penalized two deviations down (`k = 2`), a deviation of 250 drops to 0.053 and a deviation of 350 drops to 0.018. In Laplace, hardcoding `k = 2` as a global clamp is **not** a normative rule—turning unseen or thinly witnessed paths into an automatic refusal to cross contradicts Gödel exploration and open-world reasoning ([INVENTOR_RECORD](../Repositories/Laplace/docs/INVENTOR_RECORD.md): *"We havent seen it before" is no excuse for a substrate that replaces AI*). Instead, uncertainty (`RD`) informs detached `.firmware` weighting without blocking traversal.
 
 At *k* = 2 the head of `dog`, always taking the top, is:
 

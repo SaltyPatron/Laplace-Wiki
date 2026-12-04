@@ -12,13 +12,13 @@ Every byte layout Laplace writes or reads: the 128-bit ID, the 64-byte tier-0 re
 | a composition of *n* ≥ 2 children | the children's 16-byte IDs, contiguous, in order, repeats included: `16 n` bytes | `lp_id_compose` |
 | a composition of one child | no hash: the child's ID | `lp_id_compose`, `lp_ref_compose` |
 | a UTF-8 string as one composition of its codepoints | the codepoint IDs in order | `lp_id_codepoints_utf8` |
-| a file's bytes | never: a file is named by its trunk, the composition of its metadata and content | `file_close` |
+| a file's content | the Merkle composition of its content tree (never salted with mutable OS `stx_mtime` or `pathname` so identical content collides identically across paths and timestamps; filesystem provenance attaches separately as metadata/witness records) | `file_close` |
 
 Text form: 32 lowercase hexadecimal digits, byte 0 first (`id_text`, `blake3_out`). Golden values: `A` is `32684bfa28c0c84d6f210511aace0efc`; the word `Holmes`, `[H,o,l,m,e,s]`, is `5b7e40e9a23ae55eaccd45646934977d`.
 
 ## The tier-0 record
 
-`lp_tier0_record`, 64 bytes, `_Static_assert`ed; the file is `LP_NCP` = 1,114,112 records indexed by codepoint, 71,303,168 bytes, at `$LAPLACE_TIER0`:
+`lp_tier0_record`, 64 bytes, `_Static_assert`ed; the file is `LP_NCP` = 1,114,112 records **sorted strictly in ascending 16-byte `id` order (`memcmp`)**, 71,303,168 bytes, at `$LAPLACE_TIER0` (`lp_tier0_map` validates strict ID order and builds an $O(1)$ `codepoint -> slot` index in memory for `lp_tier0_at`, plus an ID index for `lp_tier0_find`):
 
 | Offset | Size | Field | Content |
 | --- | --- | --- | --- |
@@ -42,12 +42,12 @@ The layout file, the flags path plus `.layout`, is tab-separated, one field per 
 
 - **Centroid** (`lp_coord_centroid`, `lp_ref_compose`): `s[d] = Σ m_i[d]` in `__int128`; `out[d] = s[d] / n` with C's division, which truncates toward zero. Golden: `[2, −2, 0, 0]` from children summing to `[5, −5, 0, 0]` over 2; no overflow at `INT64_MAX / 2`.
 - **The wall** (`lp_coord_inside`): `Σ m[d]²` in `unsigned __int128`, inside when `≤ 2^106`. The edge is inside; one more is outside.
-- **Tier-0 nudge** (`laplace tier0`): `m = rint(x · 2^53)`; while `Σ m² > 2^106`, the largest `|m[j]|` moves one unit toward zero. 624,971 units moved on the reference generation.
+- **Tier-0 nudge** (`laplace tier0`): rounds `x · 2^53` under explicit round-to-nearest-even (`FE_TONEAREST`, never relying on ambient FPU rounding mode, with deterministic total-order tie-breaking on placement sort); while `Σ m² > 2^106`, the largest `|m[j]|` moves one unit toward zero. 624,971 units moved on the reference generation.
 - **A real point as geometry**: `lp_ewkb_point4` writes a POINT ZM of 37 bytes, `x[d] = m[d] / 2^53`, M carrying the fourth axis. The database column `entity.coord` is `geometry(PointZM)`.
 
 ## The Hilbert value
 
-`lp_hilbert4`: the grid is `g[d] = floor((x + 1) / 2 · 65536)`, `x = m / 2^53`, clamped to `[0, 65535]`, computed in IEEE double without contraction so the bits are the same on every CPU. Skilling's axes-to-transpose over 4 axes of 16 bits, branchless (`hilbert_transpose`), then the interleave: bit *b* of axis *i* goes to bit `4b + (3 − i)` of the 64-bit value; `pdep` on x86-64-v3, scalar otherwise, same result. Stored in `entity.hilbert` as `bigint` with the top bit flipped, `h ^ 0x8000000000000000`, so `bigint` order equals Hilbert order (`physicality` carries no separate `hilbert` column; bulk loads inherit `entity.hilbert` in memory for Hilbert-ordered insertion).
+`lp_hilbert4`: maps each exact fixed-point coordinate `m[d] ∈ [−2^53, 2^53]` directly to its 16-bit grid coordinate `g[d] ∈ [0, 65535]` via exact integer shift (`(m[d] + 2^53) >> 38`, clamped to `[0, 65535]`, avoiding dynamic FPU-mode float conversions). Skilling's axes-to-transpose over 4 axes of 16 bits, branchless (`hilbert_transpose`), then the interleave: bit *b* of axis *i* goes to bit `4b + (3 − i)` of the 64-bit value; `pdep` on x86-64-v3, scalar otherwise, same result. Stored in `entity.hilbert` as `bigint` with the top bit flipped, `h ^ 0x8000000000000000`, so `bigint` order equals Hilbert order (`physicality` carries no separate `hilbert` column; bulk loads inherit `entity.hilbert` in memory for Hilbert-ordered insertion).
 
 ## The packed path vertex
 
@@ -75,7 +75,7 @@ Paths move only as EWKB and binary COPY; WKT at default precision changed 93.5% 
 
 | Table | Fields |
 | --- | --- |
-| `entity` / `stage.lp_entity_*` | `id` 16 B; `tier` int16; `coord` EWKB POINT ZM 37 B; `hilbert` int64, top bit flipped; `mask` `bigint` (8 B big-endian int64, bit *b* = `1ULL << b`) |
+| `entity` / `stage.lp_entity_*` | `id` 16 B; `coord` EWKB POINT ZM 37 B; `hilbert` int64, top bit flipped; `mask` `bigint` (8 B big-endian int64) *(note: current deployed DDL also carries `tier` int16 as a known schema defect being eliminated)* |
 | `physicality` / `stage.lp_physicality_*` | `entity` 16 B; `tier` int16; `path` EWKB; `mask` `bigint` (8 B big-endian int64, bit *b* = `1ULL << b`) |
 | `attestation` | `claim` 16 B; `witness` 16 B; `lineage` 16 B or NULL; `games` int64; `tokens` int64; `score` float8; `position` int32 or NULL; `trust` float8 |
 | `consensus` | `claim` 16 B; `rating`, `deviation`, `volatility` float8; `matches` int64 (`bigint`) |
@@ -96,7 +96,7 @@ In memory during an ingest (`table.c`): one flat table of slots shared by every 
 | `layout` | tab-separated descriptor rows: `records N`; `edges-count N`; `list NAME TITLE FIRST COUNT`; `edges A B FIRST COUNT`; `bank NAME LIST GROUP CARRIER WIDTH OFFSET ENCODING`, copied from `banks.tsv` |
 | `keys` & `identifiers` | `LIST KEY SLOT` local keys and cross-list pointer resolutions (such as release-local WordNet offsets resolved to canonical targets and recorded nowhere in the DAG), plus ordered UTF-8 identifier components per slot. Every highway node is the canonical Tier-0 composition of its own shared identifier (`i46360`, `eng`, `abandon.01`, `give-13.1`, `va:0001f`, `NOUN`), deterministic from `tier0.bin` alone without sidecar files |
 
-Laplace-Native's manifest keeps what must not move between builds: `manifest/banks.tsv` (`bank list group carrier width offset encoding`), `manifest/slots/LIST.tsv` (`slot id status key`, `status` `live` or `retired`), and `manifest/maps/*.tsv` (cross-list slot edges), written back by `laplace highway` and never by hand.
+Laplace-Native's manifest defines the canonical banks, lists, and crosswalk maps: `manifest/banks.tsv` (`bank list group carrier width offset encoding`), `manifest/slots/LIST.tsv` (`slot id status key`), and `manifest/maps/*.tsv` (cross-list slot edges). `laplace highway` reads `manifest/` and `tier0.bin` to emit the rebuildable `highway.bin` ROM artifact without mutating tracked git manifest files in place.
 
 ## The recipe, firmware, and layout text files
 

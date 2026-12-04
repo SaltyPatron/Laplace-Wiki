@@ -54,7 +54,7 @@ Ingesting the same files again took 0.1 s: one query over the files' BLAKE3-256 
 
 ### Vocabularies
 
-Every tokenizer in a farm of 33 models was ingested as content: each token decomposed like any text, each byte token written as its notation (`<0xAB>`), and each vocabulary recorded as the path of its tokens in index order.
+Every tokenizer in a farm of 33 models was ingested in an early prototype run: each token decomposed as text and each vocabulary recorded as the path of its tokens in index order (the prototype's `<0xAB>` byte-string workaround is superseded in production; see [Tokenizers](../Corpora/Tokenizers.md)).
 
 - 24 tokenizer files and 2,700,090 tokens deduplicated to 240,450 compositions in 5.1 s, and loaded in 19.5 s.
 - The 24 files held 11 distinct vocabularies. Files with the same token list became the same trunk, and vocabularies that share their tokens but add or order some differently stayed distinct, like Qwen2.5's and Qwen3's.
@@ -62,14 +62,16 @@ Every tokenizer in a farm of 33 models was ingested as content: each token decom
 
 ## Server settings
 
-| Setting | Measured | Chosen |
-| --- | --- | --- |
-| `io_method` | io_uring on Linux 5.15 failed 1 of 12 cold parallel index builds ("could not read blocks: Operation canceled"). `worker` failed none and ran 5–10% faster. | `worker` |
-| Statistics on path geometry | `ANALYZE` of the paths took 332 s: PostGIS built 4D histograms over packed IDs. | none; `ANALYZE` takes 2.5 s |
-| Cost of the GIN key function | At low costs the planner scanned the partition of whole books and decoded every book on every lookup: 90 ms of a 111 ms query. | 10,000 |
-| Parallel workers for container lookups | Starting workers took about 15 ms, against a lookup that takes 1 ms. | no parallel scans of paths, no parallel append |
+Historical 52-partition prototype test-bench settings (NOT normative production rules):
 
-PostgreSQL and PostGIS assume geometry coordinates are positions and index functions are cheap. Laplace's paths hold packed IDs, and its index key decodes a whole trajectory, so the defaults misjudge both.
+| Setting | Measured on 52-partition prototype | Prototype note (NOT normative production rules) |
+| --- | --- | --- |
+| `io_method` | io_uring on Linux 5.15 failed 1 of 12 cold parallel index builds ("could not read blocks: Operation canceled"). `worker` failed none and ran 5–10% faster. | `worker` on kernels with unstable io_uring |
+| Statistics on path geometry | Default PostGIS `ANALYZE` built 4D histograms over packed IDs in 332 s. | Prototype set `STATISTICS 0` as a workaround; proper operator selectivity (`contsel`/`contjoinsel`) replaces `STATISTICS 0` hacks |
+| Cost of the GIN key function | At low default costs the prototype planner scanned whole-book partitions (90 ms of 111 ms). | Prototype set magic `COST 10000`; proper selectivity estimation replaces hardcoded `COST 10000` workarounds |
+| Parallel workers / parallel append | Single-row lookups saw ~15 ms worker launch overhead on tiny 1 ms prototype queries. | Prototype disabled `parallel_workers = 0` and `enable_parallel_append = off` — **retired anti-patterns**; disabling `enable_parallel_append` database-wide causes a 6.6× slowdown (`3,780 ms` vs. `573 ms`) on multi-partition scans and kneecaps PostgreSQL 18 parallel execution |
+
+PostgreSQL and PostGIS assume geometry coordinates are spatial positions, whereas Laplace's `physicality.path` carries bit-packed IDs and metadata; solving this properly uses custom selectivity estimators and accurate operator costing rather than cluster-wide planner kneecapping (`STATISTICS 0`, `COST 10000`, `parallel_workers = 0`, `enable_parallel_append = off`).
 
 ## Partitions
 
@@ -99,7 +101,7 @@ By the fourth chunk, 74% of word segments were already recorded, but 99% of sent
 | ID indexes (entity and physicality) | 91 |
 | Hilbert index | 29 |
 
-The same 1.68 million Gutenberg sentence paths stored as `uuid[]` with run lengths took 1,310 MB, against 1,785 MB as geometry ZM, with the same GIN size and the same query times: containers 0.28 against 0.32 ms, continuations 25.1 against 25.3 ms, and every container of the fan-limited node `the` (864,949) 309 against 376 ms.
+For storage-overhead comparison, the same 1.68 million Gutenberg sentence paths were tested in a flat `uuid[]` column (1,310 MB vs. 1,785 MB for `geometry ZM`, with matching GIN size and query times: containers 0.28 vs. 0.32 ms, continuations 25.1 vs. 25.3 ms, and all 864,949 containers of high-frequency token `the` in 309 vs. 376 ms). Flat `uuid[]` arrays lack the bit-packed `M` vertex metadata (`run30 / said3 / outcome2 / pos18`) and unified PostGIS `geometry ZM` carrier specified by Laplace ([INVENTOR_RECORD](../Repositories/Laplace/docs/INVENTOR_RECORD.md)), and high-frequency words like `the` are weighted by continuous salience (`laplace_salience`) rather than a binary hub cutoff.
 
 ## Consensus writes
 

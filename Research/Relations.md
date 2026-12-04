@@ -29,7 +29,7 @@ Glickman's rating systems ([The Glicko system](http://www.glicko.net/glicko/glic
 | Rating deviation `RD` | The uncertainty of `r`, a standard deviation; a 95% interval is `r ± 1.96·RD` (Glicko-2's note uses `r ± 2·RD`). "Game outcomes always decrease a player's RD, and time passing without competing … always increases a player's RD." |
 | Volatility `σ` (Glicko-2 only) | The expected fluctuation of the rating: high after erratic results, low for consistent performance. |
 
-All games in a rating period are treated as simultaneous, and the update happens at the end of the period. Glicko-2 works best with at least 10–15 games per player per period. Rating changes are not zero-sum: a win against a player with a very uncertain rating teaches little. Glickman advises a floor on `RD` (for example 30) so that a very active player's rating can still move.
+In classic tournament Glicko-2, games within a rating period are grouped and updated at the end of the period (working best with 10–15 games per player per period). Rating changes are not zero-sum: a win against a player with a very uncertain rating teaches little. Glickman advises a floor on `RD` (for example 30) so that a very active player's rating can still move. *(In Laplace, consensus is never delayed to batch rating periods; each witness's series folds inline via `laplace_attest_series`, as stated in the note above.)*
 
 The theory is a state-space model for paired comparisons with approximate Bayesian filtering ([Glickman 1999](http://www.glicko.net/research/glicko.pdf); [Glickman 2001](http://www.glicko.net/research/dpcmsv.pdf)).
 
@@ -63,10 +63,10 @@ Convert:     r' = 173.7178 μ' + 1500,   RD' = 173.7178 φ'
 | Outcome of 0, ½, or 1, with both outcomes possible | An attestation counts as a win | Weak: texts rarely state that "X does not cause Y", so evidence is overwhelmingly positive |
 | Games are independent | Attestations | Violated by copying and syndication (see [Truth discovery](#truth-discovery)) |
 | Skill drifts over time | Facts can change (Pluto was reclassified in 2006) | Good for volatile facts; less so for stable ones, which should not grow uncertain because nobody repeated them in a period |
-| 10–15 games per period | Attestations per ingest epoch | Most relations are long-tail, with one or two attestations |
+| 10–15 games per period | Tournament period assumption (not used in Laplace; live inline `lp_attest_series` folds per witness without batch epochs) | Most relations are long-tail, with one or two attestations |
 | The order of periods matters | Content-addressed, re-ingestable data | In tension (see [Order dependence](#order-dependence)) |
 
-The vocabulary maps directly: rating as consensus strength, `RD` as how well witnessed a relation is, `σ` as how contested or volatile it is, and the rating period as an ingest epoch.
+The vocabulary maps directly: rating as consensus strength, `RD` as how well witnessed a relation is, and `σ` as how contested or volatile it is. (Laplace does not use delayed batch "ingest epochs".)
 
 ### Order dependence
 
@@ -84,7 +84,7 @@ The maximum-likelihood logit of the win rate corresponds to `r = 1933.9` (measur
 - The equilibrium `RD` depends on the period length, because `σ²` is added once per period.
 - Ingesting the same corpus in a different order or in different chunks therefore gives different ratings.
 
-The research suggests one way to keep Glicko-2's vocabulary while making the result independent of ingestion order (suggestion): store per-relation evidence counts, which add, merge, and deduplicate regardless of order, and derive `(μ, φ)` from them on the same log-odds scale, with a `σ`-like inflation per epoch if decay over time is wanted. For a Beta posterior with counts `α` and `β`, `E[logit p] ≈ ψ(α) − ψ(β)` and `φ ≈ sqrt(ψ₁(α) + ψ₁(β))`, where `ψ` and `ψ₁` are the digamma and trigamma functions.
+In the statistics literature, a Beta-Bernoulli count model (`E[logit p] ≈ ψ(α) − ψ(β)`, `φ ≈ sqrt(ψ₁(α) + ψ₁(β))`) is an order-invariant alternative to periodic updates, listed here strictly as background literature—Laplace retains Glicko-2 consensus (`lp_attest_series` / `lp_series`), not a Beta-Bernoulli replacement.
 
 ### Other rating models
 
@@ -100,7 +100,7 @@ The research suggests one way to keep Glicko-2's vocabulary while making the res
 
 ### Ratings and model weights
 
-Neural-network weights are distributed, learned parameters that are not attached to any single fact. A relation's rating is an explicit, counted statistic per edge. Ratings have precedent as replacements for knowledge-graph edge weights, such as ConceptNet's `weight` or Knowledge Vault's confidence. Scoring unseen combinations is a separate problem: [Knowledge Vault](https://www.cs.ubc.ca/~murphyk/Papers/kv-kdd14.pdf) used learned priors for it (path ranking and a neural link predictor), which alone reached an AUC of 0.884 and 0.882, and 0.911 fused, against 0.927 for the fused extractors; priors and extractors together did better still.
+Neural-network weights are opaque, distributed learned parameters detached from provenance. A Laplace consensus standing is an explicit, witness-attributed statistic per claim. In conventional knowledge-graph literature, [Knowledge Vault](https://www.cs.ubc.ca/~murphyk/Papers/kv-kdd14.pdf) supplemented extractors with a neural link predictor (AUC 0.882 alone, 0.911 fused with path ranking vs. 0.927 for extractors). Laplace does **not** require a neural link predictor to generalize to unseen combinations: it generalizes through compositional Merkle DAG structure, multi-hop Highway A* traversal, 4D Fréchet/DTW/Hausdorff trajectory matching, and Gödel/OODA consequence discovery.
 
 ## Evidence counts
 
@@ -126,7 +126,7 @@ ConceptNet 5.7, held locally, has these edges from `smoking` (measured):
 Glicko needs an opponent. The research considered three (suggestions):
 
 - **A null anchor.** The relation is the player; the opponent is a fixed anchor at 1500 with `RD` 30, standing for "no better than chance" or a base rate. Each independent witness asserting the relation is a win; each contradicting witness, such as a `NotCauses` edge, is a loss. Because `μ` is log-odds, `σ(μ − μ_anchor)` reads directly as a confidence.
-- **Competing alternatives.** The players are the candidates for one slot, such as the relation types between smoking and cancer (`Causes`, `UsedFor`, `CapableOf`). A source asserting A where it could have asserted B is a win for A. This ranks outgoing edges, which is what search and top-k expansion need. For relations that are not exclusive (smoking causes cancer and heart disease), treating "A asserted, B not asserted" as a loss for B confuses absence with negation; Knowledge Vault's local closed-world assumption is the standard compromise.
+- **Competing alternatives (open-world warning).** The players are the candidates for one slot, such as the relation types between smoking and cancer (`Causes`, `UsedFor`, `CapableOf`). Treating "A asserted, B not asserted" as a **LOSS** for B (closed-world assumption) is **invalid in Laplace**: absence of testimony is unobserved uncertainty (`RD`), NEVER negative evidence. Only explicit contradiction or negatively scored testimony (`NotCauses`, negative datasets, compiler/game losses) counts as a loss.
 - **The source as the opponent.** This rates sources rather than claims, which the joint source-and-claim models of [truth discovery](#truth-discovery) express directly.
 
 Results of the null-anchor framing for one rating period (measured):
@@ -153,7 +153,7 @@ A* orders its search by `f(n) = g(n) + h(n)`: the cost so far plus an estimate o
 
 ### Edge cost
 
-A cost from ratings (suggestion):
+A literature illustration of risk-averse edge cost (background only—not a hardcoded `k = 2` refusal-to-cross clamp in Laplace):
 
 ```text
 p(e) = σ(μ_e − μ_anchor − k·φ_e)       k = 2 gives roughly a 97.7% lower bound
@@ -206,7 +206,7 @@ In [CATD](https://www.vldb.org/pvldb/vol8/p425-li.pdf), most sources make only o
 
 - Fusion uses, per extractor, the square root of the number of sources that yielded the triple, and the mean extraction score. Its footnote: "we perform de-duplication of sources before running the extraction pipelines". Results were similar with `log(1+n)`.
 - Probabilities are calibrated by Platt scaling.
-- Labels use the local closed-world assumption: a triple absent from Freebase is false if Freebase has other objects for the same subject and predicate, and is excluded otherwise.
+- Knowledge Vault labeled training data using a local closed-world assumption (treating triples absent from Freebase as false whenever Freebase listed other objects for the same subject and predicate). That closed-world absence-as-false rule is **invalid in Laplace**, where absence of a record means unobserved (`RD`), never a `LOSS`.
 
 [Knowledge-Based Trust](https://arxiv.org/pdf/1502.03519) (VLDB 2015) estimates the accuracy of web sources from the correctness of their facts (2.8B triples, 119M pages, 5.6M sites) rather than from links.
 

@@ -34,7 +34,7 @@ Nothing. This is the start of the chain.
 ### 1.4 Read the normalization data
 
 - **In:** `UnicodeData.txt`, or the `dm` and `ccc` attributes of the XML.
-- **Do:** read every canonical decomposition mapping and combining class. These are needed in [4. Projection](Projection.md) to decompose Hangul syllables to jamo and to break ties at the identical level, and in [11. Content](Content.md) to record each source's normalization form as a filter.
+- **Do:** read every canonical decomposition mapping and combining class. These are needed in [4. Projection](Projection.md) to decompose Hangul syllables to jamo and to break ties at the identical level; ingested text is always stored byte-for-byte without normalization or a normalization-form filter column.
 - **Out:** the NFD of every codepoint.
 - **From:** [Research: Unicode: How every codepoint gets weights](../Research/Unicode.md#how-every-codepoint-gets-weights).
 
@@ -64,7 +64,7 @@ Nothing. This is the start of the chain.
 - **In:** the files of 1.2 to 1.7.
 - **Do:** the Unicode release is the first source generation of [9. Sources](Sources.md): authority Unicode, this release, the exact artifact graph of the files above with a disposition for each, the UAX #42 streaming reader as its provider, the UCD recipe as its semantic recipe, and its source trunk `[source record, its files' trunks in path order]` as the witness at trust class `StandardsDerived`, 0.95. The same decomposer that populates the database's tier 0 emits the tier-0 perf-cache, so the two are bit-identical.
 - **Out:** the generation every later stage is fingerprinted against.
-- **From:** `docs/plan/ASSIMILATION_ROADMAP.md` laws 1 and 8; [Atoms: Generation](../Storage/Atoms.md#generation).
+- **From:** [Atoms: Generation](../Storage/Atoms.md#generation), [9. Sources](Sources.md).
 
 ## What this stage leaves behind
 

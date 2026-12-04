@@ -46,23 +46,13 @@ Every domain has its own natural tier ladder, and those tier ladders **nest recu
 2. **Document / Literary ladder:** sentences compose into `paragraphs` → `sections / scenes` → `chapters / articles` → `book / body`.
 3. **File / Container ladder:** the document body sits alongside format-specific `headers`, `metadata`, `tags`, or `records` (XML elements, JSON objects, TSV rows, CoNLL-U blocks, PGN games, ELF/PE sections) under a `File Trunk`, which itself sits under a `Directory / Repository / Corpus Trunk`.
 
-Because `entity.tier = max(child.tier) + 1`, tier is **structural altitude in the Merkle DAG**, not a fixed semantic label. A long sequence is held in content-defined blocks of up to 4096 parts, each cut where a part's own ID bits say to cut, so an edit moves only the blocks around it (Laplace-Engine `src/record_stream.c`, `src/file.c`); those blocks are structural balance helpers, and top-down (`Trunk → Leaf`) database deduplication probes logical domain children directly so shared subtrees are amputated immediately.
+Because `tier` is never part of `entity` identity or ID calculation (`[2,5,5]` is one canonical `entity` handle regardless of whether it serves as an IPv4 octet, pixel intensity, telemetry value, or text, taking structural/modal form strictly through its `physicality` trajectory), tier is **structural altitude in the Merkle DAG trajectory**, not an identity key or fixed semantic label. There is no synthetic fixed-size chunker (`MaxLines`, sliding windows, or artificial 4,096-part splitting): content decomposes strictly along its natural domain boundaries (sentences, paragraphs, sections, statements, functions, records, files), and top-down (`Trunk → Leaf`) database deduplication probes those logical domain children directly so shared subtrees are amputated immediately.
 
 ## Repeats
 
-Repeats are not recorded one by one. An all-white image does not record a billion white pixels: the white pixel is one entity, and repeats are run-length encoded. Pixels, patches, and regions are finite in space, while large, and deduplicate heavily.
+Repeats are not recorded one by one. An all-white image does not record a billion white pixels: the white pixel is one entity, and adjacent identical repeats are run-length encoded directly in the vertex metadata `M` (`run` bits `0..29`, e.g., `aaaa` stored as a single vertex `[a]` with `run = 4`). Pixels, patches, and regions are finite in space, while large, and deduplicate heavily.
 
-A repeated block is factored the same way a repeated constituent is run-length encoded. Within a composition, a block of two or more constituents that repeats adjacently is its own composition, content-addressed like any other, one tier above its highest constituent, and it stands in the sequence once per repeat, so the path carries it as a run. The factoring reads the content alone: leftmost first, the shortest period, and the block itself factored the same way, so the same content always factors the same way. Every UAX #29 composition (grapheme, word segment, sentence, paragraph, text) passes its constituents through it (Laplace-Native `lp_factor`, `src/compose.c`, called from `src/text.c`):
-
-| Content | Composition |
-| --- | --- |
-| `aaaa` | `[a]`×4: a run of one constituent, not a block |
-| `banana` | `b [an]×2 a` |
-| `abababab` | `[ab]×4`, the shortest period, not `[abab]×2` |
-| `abcabcx` | `[abc]×2 x` |
-| `mississippi` | `m [iss]×2 i p p i`, leftmost |
-| `cababcabab` | `[c [ab]×2]×2`, the block factored the same way |
-| `ha ha ha` | `[[ha] ' ']×2 [ha]`: segments factor as codepoints do |
+Run-length encoding applies strictly to adjacent identical constituents without breaking natural word or constituent containment into synthetic sub-word fragments: `"banana"` stays `[b,a,n,a,n,a]` so direct constituent and subsequence queries (`[b,a,n]`) collide without distortion.
 
 ## Segmentation
 

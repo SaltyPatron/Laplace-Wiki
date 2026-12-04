@@ -9,7 +9,7 @@ PostgreSQL's defaults suit small general-purpose servers; Laplace tunes memory, 
 | Setting | Rule | Example |
 | --- | --- | --- |
 | `shared_buffers` | about a quarter of RAM, sized to fit the reserved huge pages; *restart* | 31 GB on 16,744 huge pages of 2 MB |
-| `huge_pages` | `try`, then check `huge_pages_status` is `on`. Another process using huge pages can take them, and the server silently falls back. | |
+| `huge_pages` | `on`, failing fast if reserved huge pages are unavailable rather than silently falling back; verify `huge_pages_status` is `on` | |
 | `effective_cache_size` | the memory the page cache can use | 88 GB |
 | `work_mem` | generous: Laplace runs few, heavy sessions | 256 MB |
 | `maintenance_work_mem` | large: GIN index builds use it all | 8 GB |
@@ -35,15 +35,13 @@ The stress test drops the operating system's page cache and PostgreSQL's buffers
 | `max_wal_size` / `min_wal_size` | three eighths of the log's volume, read from the volume (setup.sh): the log runs past it under load while a checkpoint catches up, and a checkpoint a whole cycle late still leaves a quarter free. At 64 GB on a 64 GB volume it filled the volume and stopped the server. `max_slot_wal_keep_size` is held to the same bound | 24 GB / 4 GB |
 | `wal_buffers` | large enough that a bulk load's backends do not fill it; *restart* | 256 MB |
 | `wal_compression` | `zstd`: a load's log is mostly full-page images of random-key indexes. **Measured** on 23,450 of ConceptNet's B-tree images: 3,781 bytes a page against lz4's 4,711 (-20%), at 57 µs a page against 17, about a quarter of one core at 6,500 images a second | |
-| `checkpoint_timeout` | 60 min | |
+| `checkpoint_timeout` | 15–30 min (bounded crash-recovery window; keep WAL volume bounded through batched set merges rather than stretching checkpoints to an hour) | 20 min |
 | `checkpoint_completion_target` | 0.9 | |
 | `bgwriter_lru_maxpages` | high, so the background writer cleans buffers before backends must | 1000 |
 
-Every page a checkpoint has not yet seen modified goes into the log whole the first time it changes (a full-page image), and each is compressed by the backend that writes it. **Measured** over the first four hours of a full ingest at 32 GB, 30 min and `zstd`: 273 GB of log, 999,307,239 records, 47,175,989 full-page images (about 377 GB before compression), and the log's buffers full 2,616,329 times; client backends wrote 10,051,406 relation pages themselves. Fewer checkpoints mean fewer full-page images, and larger buffers keep backends from writing the log themselves. That run used `max_wal_size` 32 GB and a 30-minute `checkpoint_timeout`; the settings are now the table's.
+Every page a checkpoint has not yet seen modified goes into the log whole the first time it changes (a full-page image), and each is compressed by the backend that writes it. Keep standard durable ACID WAL settings (`wal_level = replica`, `synchronous_commit = on`) so point-in-time recovery and replication remain intact; bound WAL write amplification through Hilbert-ordered batched merges and properly sized `wal_buffers` / `max_wal_size` rather than disabling durability or stretching checkpoints to an hour.
 
-Bulk ingestion sessions set `synchronous_commit = off` under `wal_level = minimal` (`max_wal_senders = 0` on the substrate profile).
-
-Each batch streams novel entities and paths via binary `COPY` into per-run, per-lane `UNLOGGED` `stage.lp_*` tables (`stage.lp_entity_*`, `stage.lp_physicality_*`) and merges them set-wise in Hilbert order into the partitioned `public.*` tables (`laplace_merge_stage`, `laplace_enrich_stage`), while per-witness `(claim, games, score)` series fold into `public.attestation` and `public.consensus` through `laplace_attest_series` once the source trunk is written. Two-phase commit (`PREPARE TRANSACTION`) across per-partition connections is retired:
+Each batch streams novel entities and paths via binary `COPY` into `UNLOGGED` `stage.lp_*` tables (`stage.lp_entity_*`, `stage.lp_physicality_*`) and merges them set-wise in Hilbert order into the partitioned `public.*` tables (`laplace_merge_stage`, `laplace_enrich_stage`), folding per-witness `(claim, games, score)` series into `public.attestation` and `public.consensus` through `laplace_attest_series` incrementally per batch rather than deferring consensus until source end. Two-phase commit (`PREPARE TRANSACTION`) across per-partition connections is retired:
 
 | Setting | Rule | Example |
 | --- | --- | --- |
@@ -57,10 +55,10 @@ PostgreSQL and PostGIS assume that a geometry's coordinates are positions and th
 | --- | --- | --- |
 | Cost of `laplace_vertex_ids` | 10,000 | At lower costs the planner scans the partition of whole books and decodes every one on every lookup. |
 | Statistics on `physicality.path` | 0 | Histograms of packed IDs mean nothing: `ANALYZE` took 332 s with them and 2.5 s without. |
-| `enable_parallel_append` in the `laplace` database | `off` (database default set by `laplace deploy`) | Single-key and small-set lookups take ~1 ms, whereas starting parallel workers costs ~15 ms. Server-level `tune-pg.sh` leaves `enable_parallel_append = on` for general cluster defaults, and large analytical scans across parent partitions can opt in locally (`SET LOCAL enable_parallel_append = on`; **measured** on `laplace_containers` of Sherlock Holmes, 101 rows: 3780 ms off, 573 ms on). |
-| `parallel_workers` on physicality partitions | 0 | A statement that names one leaf does not start workers. |
-| `gin_pending_list_limit` on the container index (each partition) | 32 MB | A search reads the pending list. At the default 4 MB the list spilled every few thousand paths and the container index was 45% of a load's full-page images. At 256 MB one containment read 4,731 buffers and took 22.8 ms; emptied, 9 buffers and 0.17 ms. 32 MB spills around a batch on one partition. |
-| `jit` | off | Compiling a short lookup costs more than it saves. |
+| `enable_parallel_append` | `on` (PostgreSQL default) | Cross-partition scans benefit heavily from parallel append (**measured** on `laplace_containers` of Sherlock Holmes, 101 rows: 573 ms with `on` vs. 3,780 ms with `off` — a 6.6× speedup), while selective single-key lookups already skip worker launch via normal planner cost thresholds. |
+| `parallel_workers` on physicality partitions | default (planner-chosen) | Let PostgreSQL decide parallel workers per partition from relation size and query cost instead of hardcoding `0`. |
+| `gin_pending_list_limit` on the container index (each partition) | 32 MB | A search reads the pending list. At the default 4 MB the list spilled every few thousand paths; at 256 MB one containment read 4,731 buffers and took 22.8 ms versus 9 buffers and 0.17 ms when drained. Keep pending lists small and drained continuously during ingest via `laplace_clean_stage` and responsive autovacuum. |
+| `jit` | `on` (with PostgreSQL's `jit_above_cost` threshold) | Short indexed lookups already stay below `jit_above_cost` and skip JIT automatically, while large analytical scans keep JIT compilation available. |
 | `max_parallel_maintenance_workers` | about half the cores | Index builds, including GIN, run in parallel. |
 | `max_worker_processes`, `max_parallel_workers`, `max_parallel_workers_per_gather` | the cores and four; the cores; half the cores | |
 | `temp_tablespaces` | `pgtemp`, on its own volume | |
@@ -103,4 +101,4 @@ PostgreSQL's autovacuum defaults do not drain a GIN pending list during a load. 
 | `laplace` and `postgres` from `$LAPLACE_LAN` | scram-sha-256 over TLS only |
 | anything else without TLS | rejected |
 
-The role `laplace` is made `LOGIN SUPERUSER`; its password is kept in `/etc/laplace/pgpass` and copied into each operator's `~/.pgpass`, and set again on a cluster made again after `drop`. The firewall allows the port from `$LAPLACE_LAN`.
+The runtime role `laplace` is `LOGIN NOSUPERUSER` with ownership/privileges scoped to the `laplace` database and extension maintenance functions (cluster-wide superuser operations remain restricted to `postgres` during privileged host setup). Its password is kept in `/etc/laplace/pgpass` and copied into each operator's `~/.pgpass`. The firewall allows the port from `$LAPLACE_LAN`.

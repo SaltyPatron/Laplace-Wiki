@@ -117,7 +117,7 @@ Therefore `c` also lies in `B^d`.
 
 By induction on finite composition depth, every centroid-composed entity remains inside or on the same fixed bounded ball.
 
-The centroid rule lives in `engine/core/src/hash_composer.c` and `engine/core/src/math4d.c`.
+The centroid rule lives in `Laplace-Native/src/coord.c`.
 
 ### Realized curves remain bounded too
 
@@ -125,7 +125,7 @@ A realized trajectory resolves each packed constituent identity to the constitue
 
 So for every finite composition admitted under this placement law, both its parent coordinate and the piecewise-linear realized constituent curve remain inside the same fixed bounded domain.
 
-The packed trajectory itself is serialization, not this realized spatial line. Packing is in `engine/core/src/trajectory.c` and `engine/core/src/mantissa.c`; curve realization is in `extension/laplace_substrate/sql/functions/structural/entity_curve.sql.in`.
+The packed trajectory itself is serialization, not this realized spatial line. Packing lives in `Laplace-Native/src/geometry.c`; curve realization resolves child `entity.coord` positions in `Laplace-postgres` and `Laplace-Native`.
 
 ### The theorem is radix-independent
 
@@ -170,7 +170,7 @@ A recipe decides how content decomposes into a tree, so the same bytes under a d
 
 Hashes are never faked. A hash of a made-up string (`substrate/source/WordNetDecomposer/v1`, `language:eng`, `operation/what_is/v1`) is a fake identifier, and a blob hash of a string's raw bytes gives the same text a second identity. Such a string is decomposed content, a referenced trunk, or a recorded attestation.
 
-Native composition lives in `engine/core/src/hash_composer.c`.
+Native composition lives in `Laplace-Native/src/compose.c`.
 
 ### Tier is altitude, not semantic identity
 
@@ -313,22 +313,21 @@ A physicality gives a typed realization, including a coordinate. A content traje
 
 ### Why four binary64 components
 
-Each binary64 component contributes 53 reversible carrier bits when the exponent is fixed and the sign plus 52-bit mantissa are used as payload.
-
-One GeometryZM vertex therefore carries exactly:
+Each GeometryZM vertex carries four IEEE-754 binary64 values (`X, Y, Z, M`) encoded in binary EWKB:
 
 ```text
-4 x 53 = 212 bits
+X, Y, Z (biased exponent 1021, values in [0.25, 0.5)):
+  43 + 43 + 42 = 128 bits  complete constituent entity lp_id
+   9 +  9 + 10 =  28 bits  spare metadata (4-bit tag + 24-bit payload)
 
-128 bits  complete constituent entity id
- 16 bits  packed ordinal field
- 16 bits  run-length field
- 52 bits  flags / typed metadata
---------
-212 bits
+M (exact 53-bit integer-valued binary64):
+  30 bits  run-length count
+   3 bits  said role (CLAIM / RECORD / TUPLE / METADATA / HOLDS / VOICE / DEPENDENCE)
+   2 bits  outcome (WIN / DRAW / LOSS / SCORE)
+  18 bits  ordinal / position metadata
 ```
 
-`engine/core/src/mantissa.c` distributes and reconstructs this complete payload exactly.
+`Laplace-Native/src/geometry.c` distributes and reconstructs this complete payload exactly.
 
 This is why 4D is convenient; bounded recursive representation does not require exactly four dimensions.
 
@@ -379,7 +378,7 @@ A claim is an n-ary composition of content identities with referential integrity
 
 Consensus folds evidence about one proposition into standing. The intended standing state includes strength, uncertainty, volatility and witness breadth rather than one opaque confidence scalar.
 
-Glicko-2 is used because it provides a strength estimate plus uncertainty and surprise/volatility behavior. A claim is a game series: games plus a score in [0,1], where a draw is 0.5. Source semantics and the claim composition are inputs to that fold. If WordNet says a dog is a noun 30 times, that is one attestation with 30 games: a witness that asserts one claim n times gives one attestation of n games with a score. The client folds a source's repeats before the database sees anything, so the database takes one update per claim per witness. The client solves that series as one update: it finds the rating where the claim's prior standing and the series' score agree (the log posterior is concave, so bisection on its slope always converges) and takes the deviation from the series' games, at a cost independent of n. It is not Glicko-2's single period step, one linearized move that assumes a period moves a rating only a little, fine for small moves and wrong for a long series: a 450 player against a 3400 player over 1000 games, 100 wins and 100 draws, is one series with score 0.15; played game by game Glicko-2 converges to 3100 with deviation 15, where an expected score of 0.15 against 3400 sits (3097); solved as one update it gives 3092 with deviation 16; the single period step from 450 gives 105,823. As built, the Engine (`db.c`) plays one `lp_attest` for a claim the first time a lineage attests it, ever, and every later occurrence only adds to `games` and averages the score, so an attestation's games are counted and never played. Trust bounds a vote. Each game's outcome is pulled toward a draw by the witness's trust, s_eff = 0.5 + t(s - 0.5), so no repetition takes a source past its trust's ceiling, symmetrically for affirmation and refutation and monotone in trust, and one witness alone can give a claim only bounded certainty (a per-witness deviation floor). Count is never independence: witnesses sharing a dependence root or a trust class count as one root, capped, wherever low-trust voices do attest (explicit feedback, model outputs, Laplace's own responses). Prompts are observations and give no semantic attestation merely by being said; Laplace records that people say a thing, a fact about discourse, without its standing moving. A witness's own trust is its own rating, starting at its trust class's default and earned only through agreement or disagreement with independent witnesses and verified outcomes, never by repeating itself. The test: user prompts screaming that the earth is flat must not drown out GPS, photographs, mathematics, reports and NASA. Computed with a series solver, round-earth evidence alone stands at 2000 (p 0.947); a million flat-earth prompts as a million independent witnesses drown it (1393, p 0.351) even with a per-witness cap; as one capped root they dent it (1765, p 0.821); as observations only it stands (2027, p 0.954). As built, Laplace-Native's `lp_attest` plays every witness as a fixed 1500 opponent whose trust sets only its deviation (`lp_trust_deviation`, g = trust), and a claim enters at the witness's deviation, which inverts the rule: an affirming series of 1000 games leaves a claim at 3235, deviation 55, from trust 0.2 and at 1884, deviation 30, from trust 0.9. Run length is content structure only, identical consecutive children in a path: a prompt pasted n times is a run in its content, an observation that attests nothing. Packaging is not the source asserting again: a cross-product table layout or an automatic tagger's per-token output repeating one fact is not the source saying it again. The same claim from different users and witnesses is separate witnesses, independent only as far as their dependence roots are. A number the source states, such as a usage count or sense order, is an observation. A derived witness records its lineage, so copies count once.
+Glicko-2 is used because it provides a strength estimate plus uncertainty and surprise/volatility behavior. A claim is a game series: games plus a score in [0,1], where a draw is 0.5. Source semantics and the claim composition are inputs to that fold. If WordNet says a dog is a noun 30 times, that is one attestation with 30 games: a witness that asserts one claim n times gives one attestation of n games with a score. The client folds a source's repeats before the database sees anything, so the database takes one update per claim per witness. The client solves that series as one update: it finds the rating where the claim's prior standing and the series' score agree (the log posterior is concave, so bisection on its slope always converges) and takes the deviation from the series' games, at a cost independent of n. It is not Glicko-2's single period step, one linearized move that assumes a period moves a rating only a little, fine for small moves and wrong for a long series: a 450 player against a 3400 player over 1000 games, 100 wins and 100 draws, is one series with score 0.15; played game by game Glicko-2 converges to 3100 with deviation 15, where an expected score of 0.15 against 3400 sits (3097); solved as one update it gives 3092 with deviation 16; the single period step from 450 gives 105,823. A witness's own trust starts at its trust class's prior and moves through agreement or disagreement with independent witnesses and verified outcomes, never by repeating itself. Trust bounds a vote: each game's outcome is pulled toward a draw by the witness's trust, `s_eff = 0.5 + t(s - 0.5)`, so no self-repetition takes a single witness past its trust ceiling, symmetrically for affirmation and refutation and monotone in trust. Dependence capping applies strictly to shared causal `lineage` (derived copies, forks, re-exports, or Sybil accounts sharing a root)—never across an entire trust class, so independent curated lexicons (`WordNet`, `UD`, `FrameNet`, `VerbNet`) and independently trained models (`Llama`, `Qwen`, `DeepSeek`) genuinely corroborate one another at the round table. Run length is content structure only, identical consecutive children in a path: a prompt pasted `n` times is a run in its content and does not multiply witness authority. Packaging is not the source asserting again: a cross-product table layout repeating one fact is not the source saying it again. A derived witness records its lineage, so copies count once.
 
 The important separation is:
 
@@ -569,7 +568,7 @@ The work is shaped by the admitted frontier and indexed lookup cost, not by an o
 
 A*, Dijkstra, strongest-first traversal, trajectory continuation, containment ascent/descent, relation-specific scans and geometry are operators inside this program. None alone is the cognition architecture.
 
-Routing is trip planning over road classes. The road classes are the identifier systems (words per language, a wordnet's synsets, the ILI, ISO 639 languages, FrameNet frames, frame elements and lexical units, VerbNet classes, PropBank rolesets, VerbAtlas frames, UPOS, deprels, lexicographer files); the interchanges are the mapping claims where a route changes class (lexicalizations, CILI's maps, SemLink, the Predicate Matrix, MapNet, WordFrameNet). A* plans a trip that changes class at interchanges: a road's speed is confidence (cost −ln p), each hop pays a turn penalty, the fan is how many lanes are considered at a node, and a node holding more claims than the fan (NOUN, `eng`) is a fan-limited node, reached and not crossed. The geometric heuristic is close to zero for content-derived coordinates, so landmarks, the highway nodes, give the heuristic, and the highway ROM (type lists plus mapping edges) is the precomputed freeway network. `dog` → its synset → `i46360` → `[犬, jpn]` is one such trip.
+Routing is trip planning over road classes. The road classes are the identifier systems (words per language, a wordnet's synsets, the ILI, ISO 639 languages, FrameNet frames, frame elements and lexical units, VerbNet classes, PropBank rolesets, VerbAtlas frames, UPOS, deprels, lexicographer files); the interchanges are the mapping claims where a route changes class (lexicalizations, CILI's maps, SemLink, the Predicate Matrix, MapNet, WordFrameNet). A* plans a trip that changes class at interchanges: a road's speed is confidence (cost −ln p), each hop pays a turn penalty, and high-degree structural nodes (`NOUN`, `eng`) act as indexed mask/crosswalk filters while high-degree content hubs (`Paris`, `France`, `dog`, `i46360`) are crossed via salience-weighted, top-standing indexed scans rather than hard binary hub cliffs. Landmarks, the highway nodes, give the heuristic, and the highway ROM (type lists plus mapping edges) is the precomputed freeway network. `dog` → its synset → `i46360` → `[犬, jpn]` is one such trip.
 
 After a semantic act or emitted constituent changes the active trajectory, the response field/frontier is updated and the process repeats.
 
@@ -612,7 +611,7 @@ The performance objective has two factors:
 less work selected  x  less overhead per selected unit
 ```
 
-The operation ISA (`docs/specs/37_Substrate_Operation_ISA.md`) and the native extension sources under `extension/laplace_substrate/src/` carry this law.
+The native extension sources in `Laplace-Native` and `Laplace-postgres` carry this law.
 
 ---
 
@@ -805,8 +804,6 @@ This permits explicit receipted dispositions such as allow, deny, abstain or req
 
 Standing and permission are distinct. Consensus estimates support/uncertainty for propositions; authority decides whether an operation is allowed. A permission decision is not a popularity vote and must not be smuggled into canonical identity.
 
-Red Spear / Blue Shield / White Judge are security roles over this same model: adversarial boundary exploration, runtime enforcement, and explicit policy/authority adjudication with receipts rather than a hidden judge model.
-
 ## 17. Invariants
 
 ### 17.1 Mathematics
@@ -819,7 +816,7 @@ Neither depends on hash width, Unicode size, radix, CPU ISA or database row coun
 
 ### 17.2 Tier-0 placement
 
-Tier-0 placement is the open Super-Fibonacci law `t = radicalInverse(rank), r = sqrt(t), cap = sqrt(1 - t)`, implemented in `engine/core/src/super_fibonacci.c`. Every point is on the unit glome, placement is injective, and a realized prefix never moves when the prefix grows. The codepoint perfcache stores UCA/DUCET order explicitly and carries exactly the native open-placement coordinates; the loader accepts only that format.
+Tier-0 placement places all 1,114,112 Unicode scalar values deterministically on the unit 3-sphere $S^3$ (`Laplace-Native/src/tier0.c`). Every point lies on or inside the unit glome, placement is injective, and the codepoint perfcache stores UCA/DUCET order explicitly and carries exact fixed-point coordinates; the loader accepts only that fingerprinted format.
 
 ### 17.3 Carrier and trajectory
 

@@ -22,7 +22,7 @@ A Laplace [composition](../Storage/Compositions.md) is a rule of that kind, n-ar
 | Set of start symbols over shared rules | The whole corpus, one DAG |
 | Grammar tree: the parse tree pruned at the first mention of each nonterminal | Storage: one record per distinct node, by [identity](../Storage/Identity.md) |
 
-One difference is in how the rules are chosen. Grammar-compression algorithms such as RePair, LZ-derived schemes, and locally consistent parsing choose rules to minimise the grammar size. Laplace's rules are fixed by [segmentation](../Storage/Compositions.md#segmentation), so a repeat becomes a shared node when it aligns with a segment: a whole word, sentence, or document. A phrase such as "breast cancer" is not a node; it is the run `[breast, ' ', cancer]` inside a sentence node. Whole-document and whole-sentence duplication is the dominant kind in web-scale corpora (see [Duplication in large corpora](#duplication-in-large-corpora)).
+One difference is in how the rules are chosen. Grammar-compression algorithms such as RePair, LZ-derived schemes, and locally consistent parsing choose rules to minimise the grammar size. Laplace's rules follow canonical modality segmentation ([Compositions](../Storage/Compositions.md#segmentation)) alongside curated lexical and structural compositions: a multi-word phrase such as `"breast cancer"` is a first-class content-addressed node whenever it is composed (e.g., as a WordNet/Wiktionary/ConceptNet entry, title, or attested phrase) AND also matches as the contiguous run `[breast, ' ', cancer]` inside any sentence trajectory that contains those words. Whole-document and whole-sentence duplication is the dominant kind in web-scale corpora (see [Duplication in large corpora](#duplication-in-large-corpora)).
 
 ## Occurrence counting
 
@@ -37,7 +37,7 @@ A word used twice in one sentence contributes twice, because each child position
 
 The grammar-index literature uses the same quantity. Every occurrence of a nonterminal `A` triggers the same fixed number of secondary occurrences, so indexes store a count `c(A)` per rule ([Navarro, document listing](https://arxiv.org/pdf/1707.06374); [Navarro & Pacheco](https://arxiv.org/pdf/2406.00221)).
 
-In a general SLP, path counts can grow exponentially in the grammar size: `g` rules can derive a string of length `2^g`. Laplace's depth is bounded by its tiers, so `occ(v)` is at most the corpus length and fits in 64 bits.
+In a pathological synthetic SLP, path counts can grow exponentially in the grammar size: `g` rules can derive a string of length `2^g`. In Laplace, tiers are dynamic and modality-specific ([INVENTOR_RECORD](../Repositories/Laplace/docs/INVENTOR_RECORD.md)), and every ingested corpus has finite length, so `occ(v)` is bounded by the actual corpus token count and fits in 64 bits.
 
 Maintenance under ingestion (estimate, not from a source): ingesting a document `D` adds `occ_D(v)` to every node reachable from `D`'s trunk. `occ_D` is the same pass restricted to `D`'s sub-DAG, which costs at most `O(|D|)`. This holds even when `D` reuses an existing sentence, because that sentence's descendants are exactly the nodes that gain counts. Removal is the same pass with subtraction.
 
@@ -87,7 +87,7 @@ The structures below are how other systems answer phrase and substring queries. 
 | Grammar index | Child boundaries of each rule | `O(m log n + m log^{2+ε} g)` for general grammars; `O(m log^{2+ε} n)` in `O(g_rl)` space for run-length grammars | `O(g)` | [Christiansen et al.](https://arxiv.org/pdf/1811.12779); [Navarro & Pacheco](https://arxiv.org/pdf/2406.00221) |
 | CDAWG over a grammar-compressed string | Grammar plus CDAWG | `O(ra(m) + occ)`, where `ra` is grammar random-access time | — | [Cleary et al.](https://arxiv.org/pdf/2407.08826) |
 
-A pattern that spans two containers, such as the end of one sentence and the start of the next, or a substring that does not align with word nodes, is a cross-boundary pattern. The grammar indexes above handle that case; the containers of a single node do not.
+A pattern that spans two sentences sits inside their shared parent paragraph or document container (`[sent_k, sent_{k+1}]`), while a sub-word substring sits inside the word node's grapheme and Tier-0 codepoint trajectory: traversing up one parent container handles cross-sentence boundaries, and descending to constituent trajectories handles sub-word spans cleanly across the Merkle DAG.
 
 ## Exact n-gram engines
 
@@ -160,7 +160,7 @@ What this means for exact counts in Laplace:
 
 - Sentence-level co-occurrence is `count(a, b) = Σ occ(S)` over the distinct sentences `S` that contain both `a` and `b`. The marginals are `occ(a)`, `occ(b)`, and the corpus total. Exact PMI and positive PMI are therefore available without sampling or hashing.
 - The trajectory gives structural windows (same sentence, same paragraph, same document) as well as positional ones. Baroni et al. found the window size matters (2 against 5 words).
-- Exact counts give attribution and provenance. By themselves they do not generalise to unseen combinations: the ∞-gram reaches 47% next-token accuracy but needs neural interpolation for perplexity. The published comparisons evaluate similarity against reweighted and reduced count baselines (shifted positive PMI, SVD), not raw counts.
+- Exact counts give attribution and provenance. In conventional n-gram literature (such as ∞-gram alone), raw counts without semantic structure are paired with neural interpolation for perplexity. In Laplace, exact trajectory counts are only one signal: generalization to unseen combinations comes from the full compositional Merkle DAG, 4D Fréchet/DTW/Hausdorff curve matching, attested semantic webs and highway hops, Glicko-2 consensus, and Gödel/OODA discovery—requiring zero neural interpolation.
 
 ## Sources
 

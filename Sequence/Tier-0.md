@@ -34,7 +34,7 @@ Codepoints are tier 0, the absolute floor: every Unicode codepoint has a determi
 ### 5.4 Record the Hilbert value
 
 - **In:** the Hilbert value of each point from [4. Projection](Projection.md) operation 4.5.
-- **Do:** record it beside the coordinate. The Hilbert value is for locality, partitioning, and ordering, to optimize performance and reduce random thrashing. It maps to coordinates deterministically and mathematically, so it can be used for indexing, filtering, and querying; it is derived from the coordinate and never part of an ID.
+- **Do:** record it beside the coordinate. The Hilbert value is for locality, ordering, and spatial range pruning (never table partitioning), to optimize performance and reduce random thrashing. It maps to coordinates deterministically and mathematically, so it can be used for indexing, filtering, and querying; it is derived from the coordinate and never part of an ID.
 - **Out:** one Hilbert value per codepoint.
 - **From:** [Atoms: Placement](../Storage/Atoms.md#placement), [Physicality: Real coordinates](../Storage/Physicality.md#real-coordinates).
 

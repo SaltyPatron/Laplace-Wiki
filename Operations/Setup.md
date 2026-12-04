@@ -11,7 +11,7 @@ Laplace runs on x86-64 CPUs, uses every SIMD level the CPU has, never requires a
   - AVX-512 VNNI.
 
   A CPU without a level runs the next level down, with the same results. Some consumer CPUs have AVX-VNNI but not AVX-512 (Intel's hybrid cores), while server CPUs and AMD Zen 4 and later have AVX-512. Intel's Software Development Emulator (SDE) runs AVX-512 paths on a CPU that lacks them.
-- **GPU:** Laplace never requires one. Third-party tools that produce input for Laplace, such as a neural dependency parser used as a witness, may use one. As an example, that parser ran ten times faster on a GTX 1080 Ti than on six CPU threads.
+- **GPU:** Laplace never requires a GPU for ingestion, consensus, inference, or model synthesis. Commodity x86-64 CPUs with SIMD (`AVX2`/`AVX-VNNI`/`AVX-512`) run the complete stack end to end.
 - **Memory:** enough for PostgreSQL's shared buffers (about a quarter of RAM) on huge pages, plus the operating system's page cache.
 
 ## Storage
@@ -34,17 +34,19 @@ All repositories, Laplace's and its dependencies' alike, live under one source r
 | --- | --- |
 | Laplace-Native | the shared native library, its tools, and its benchmarks |
 | Laplace-postgres | the PostgreSQL extension, the content schema, and the query benchmark |
-| Laplace-Engine | the engine |
-| Laplace-Operations | the machine, the build, the deployment, the repair and the agents: `laplace.env`, `setup.sh`, `build.sh`, `deploy.sh`, `ingest.sh`, `agents.sh`, and the workflows `laplace.yml` and `ingest.yml` |
-| Laplace-Prototype | the test bench the implementation is checked against |
+| Laplace-Engine | the engine (`laplace` CLI, `LaplaceEngine`, `.recipe` ingest VM, `.firmware` Forward/OODA pass, model assimilation/synthesis, chess) |
+| Laplace-MCP | the native MCP and HTTP service (`lpm`, `Laplace::http`) |
+| Laplace-UCI | the native UCI chess interface |
+| Laplace | the thin C# product host (`/v1/*`, auth, billing/royalties, unified `Laplace/web` UI) |
+| Laplace-Operations | the machine, the build, the deployment, the repair and the agents: `laplace.env`, `setup.sh`, `build.sh`, `deploy.sh`, `ingest.sh`, `agents.sh`, `laplace.ps1`, and the workflows `laplace.yml` and `ingest.yml` |
 | Laplace-Wiki | this documentation |
-| GEOS, PROJ, GDAL, Spectra (headers), PostgreSQL, PostGIS, BLAKE3, CORE-MATH, tree-sitter | dependencies, built from source by `setup.sh` (`deps`); Eigen is the distribution's `libeigen3-dev`, and ICU 78 is unpacked by hand into `$LAPLACE_ICU_DIR` |
+| GEOS, PROJ, GDAL, Spectra (headers), PostgreSQL, PostGIS, BLAKE3, CORE-MATH, tree-sitter, Eigen, ICU 78 | dependencies provisioned reproducibly by `setup.sh` / host package setup into `$LAPLACE_PREFIX` and `$LAPLACE_ICU_DIR` |
 
 ## Toolchain
 
 | Tool | Requirement | Use |
 | --- | --- | --- |
-| Intel oneAPI: `icx`, `icpx`, MKL, TBB, IPP | 2025 or newer, installed by hand; `setup.sh` reports it missing | the primary compilers and libraries |
+| Intel oneAPI: `icx`, `icpx`, MKL, TBB, IPP | 2025 or newer, provisioned via the official Intel oneAPI package repository; `setup.sh` verifies presence | the primary compilers and libraries |
 | gcc | any current | a second compiler, to check that results do not depend on the compiler |
 | CMake | 3.24 or newer; 4.x for `icx` 2026; `setup.sh` installs Kitware's release under `$LAPLACE_PREFIX` when the distribution's is older | Laplace builds |
 | Ninja | any current | Laplace's builds; PostgreSQL is built with its `configure` |

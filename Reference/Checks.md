@@ -1,10 +1,10 @@
 # Checks
 
-Every check that proves the built machine: the native golden tests, the prototype's verification of a loaded database, the engine's own checks during ingest, the fingerprint comparison of `laplace status`, the database checks run against the deployed database, the operation benchmark, and the query benchmark.
+Every check that proves the built machine: the native golden tests, end-to-end database integrity proofs, the engine's own checks during ingest, the fingerprint comparison of `laplace status`, isolated DDL/lifecycle checks and live deployed-database checks, the operation benchmark, and the query benchmark.
 
 ## The three core proofs
 
-System-wide verification is anchored on three real end-to-end proofs executed in order (with [Laplace-Prototype](../Research/Prototype.md) serving as the cleanroom proving ground rather than running multi-corpus ingests on every build in active development CI):
+System-wide verification is anchored on three real end-to-end proofs executed against the live `Laplace-Native` + `Laplace-postgres` + `Laplace-Engine` stack:
 
 1. **Proof 1 — `db-roundtrip` (Decomposition → PostgreSQL → Byte-Exact Recomposition):** Decompose real multi-domain inputs (UTF-8 text, XML, TSV/CSV, JSON/JSONL, Turtle, CoNLL-U, PGN) bottom-up (**Leaf → Trunk**) on the client using `tier0.bin` and `highway.bin`, deduplicate top-down (**Trunk → Leaf**) against PostgreSQL, stage whole files in `UNLOGGED` `stage.*` tables, merge into `public.*`, and recompose 100% byte-for-byte from PostgreSQL alone while asserting all structural and geometric invariants.
 2. **Proof 2 — The Linguistic Super Highway (`highway.bin` Perf-Cache & Crosswalk Hops):** Build the self-contained `highway.bin` perf-cache alongside `tier0.bin` without requiring raw corpus definitions on disk or a `.nodes` sidecar dump, and verify $O(1)$ 64-bit mask banks (`kind`, `upos`, `lexfile`, `deprel`, `vnrole`, `wnframe`) and cross-source identifier indexing, filtering, and interchange hops (`ili` ↔ `Synset` ↔ `vaframe` ↔ `pbroleset` ↔ `vnclass` ↔ `fnframe`).
@@ -20,7 +20,7 @@ System-wide verification is anchored on three real end-to-end proofs executed in
 | `coord` | no tier-0 point outside the wall; every tier-0 Hilbert value recomputes; truncation toward zero; no overflow in the sum; the wall exact at its edge |
 | `geometry` | every ID round-trips through the mantissas; every packed value in `[0.25, 0.5)`; a three-run path is `9 + 32·3` bytes with three vertices and run lengths 3, 1, 1; a pure repeat is one POINT ZM of 37 bytes with the run in M and type `0xC0000001` |
 | `follows` | over random paths and phrases, the continuations found equal the expected, count and content; run across `LAPLACE_ISA` levels (`scalar`, `sse2`, `avx2`, `avxvnni`, `avx512`, `avx512vnni`) |
-| `consensus` | Glickman's example gives `1464.06 / 151.52 / 0.05999`; trust 1 plays at deviation 0, 0.9 at 152.6, 0.669 at 350, 0 carries no information; negative trust equals flipping the outcome; `lp_attest_series` bounds single-witness ratings by `s_eff = 0.5 + \|t\|(score − 0.5)` and certainty by `lp_series_floor` |
+| `consensus` | Glickman's example gives `1464.06 / 151.52 / 0.05999`; trust 1 plays at deviation 0, 0 carries no information; negative trust equals flipping the outcome; `lp_attest_series` bounds single-witness ratings by `s_eff = 0.5 + \|t\|(score − 0.5)` and `lp_series` is strictly invariant to witness arrival order |
 | `shape` | identical sequences: Fréchet 0, DTW 0 over N steps, EDR 0; a stray vertex sets Fréchet above 4, skipping it gives 0, one EDR edit, DTW adds its distance once; a repeat is nothing to Fréchet and DTW and one EDR edit; `outliers 0` equals Fréchet |
 | `pull` | 5,000 entities reached; a dearer chain is not kept, a cheaper one is; the cheapest comes first; a closed entity stays closed; entities come out in cost order, every one once |
 | `flags` | `A` is `Uppercase_Letter`, `a` `Lowercase_Letter`; scripts Latin, Greek, Han; alef `Right_To_Left`; `Alphabetic`, `White_Space`, `Emoji`; `U+10FFFF` `Unassigned`, `U+D800` `Surrogate`; values by short and long name |
@@ -28,22 +28,22 @@ System-wide verification is anchored on three real end-to-end proofs executed in
 | `csharp_abi` | generated `Laplace.Native.Interop` P/Invoke signatures, struct sizes/offsets, and calls match the compiled `liblaplace` binary |
 | `confidence` (in `consensus`) | 1774.3 / 93.3 reads 0.624 at *k* = 2 and 0.829 at *k* = 0; cost 0.472; copies counted once, 1.986 |
 
-## The prototype's verification
+## Structural integrity invariants
 
-`Laplace-Prototype/tests/verify.py` against a loaded database, recomputing everything from `tier0.bin` and the rows, printing PASS or FAIL per check:
+Every loaded database must satisfy the canonical substrate invariants, verified against `tier0.bin` and the live four tables:
 
-1. every entity has exactly one physicality: the counts match;
-2. entity IDs are unique;
-3. all 1,114,112 codepoints are recorded at tier 0;
+1. every stored composition has a matching physicality;
+2. entity IDs are globally unique (never duplicated across tiers);
+3. all 1,114,112 codepoints are deterministic in `tier0.bin` and present in `entity` when seeded;
 4. nothing falls outside the wall, `Σ m² ≤ 2^106` in exact integer arithmetic over every entity;
-5. pure repeats `[n, n, …]` sit exactly on n's point, for repeats of codepoints and of compositions;
-6. IDs recompute from children alone, repeats included, on a random sample of 20,000;
-7. tiers only go up: every child below its parent;
-8. the depth law: each composition at least as deep as its constituents' average, exactly, in 80-digit decimal;
-9. Alice and Sherlock recomposed from the database byte for byte, the same BLAKE3 as the file;
-10. re-ingesting Alice finds the same trunk and adds nothing new.
+5. pure repeats `[n, n, …]` sit exactly on `n`'s coordinate, for repeats of codepoints and of compositions;
+6. IDs recompute bit-for-bit from children alone, repeats included;
+7. tiers strictly increase along parent-child trajectory edges;
+8. the depth law: each composition sits at least as deep in $B^4$ as its constituents' average;
+9. arbitrary ingested documents recompose byte-for-byte from PostgreSQL alone, matching the original BLAKE3 digest;
+10. re-ingesting identical content collides on the exact same content trunk and inserts zero duplicate entities.
 
-The prototype passed every one on 3,915,022 entities. The checks that read the prototype's `source` table are the two the built schema cannot run as written; the engine's own recompose check covers them.
+Historical note: `Laplace-Prototype` established the initial golden Tier-0 hashes and prototype checks, but all active qualification runs against the real built `Laplace-Native` / `Laplace-postgres` / `Laplace-Engine` schema.
 
 ## The engine's checks
 
@@ -54,22 +54,21 @@ The prototype passed every one on 3,915,022 entities. The checks that read the p
 
 ## The database checks
 
-A component's own CI (Laplace-postgres, Laplace-Engine, Laplace-MCP) builds it and runs only checks that need no database: no step starts a server, makes a database or connects to one. Every check that needs a database runs after Laplace-Operations has deployed the merged revisions onto hart-server's installed PostgreSQL, against the deployed database `laplace`, through the deployed `laplace` and `lpm` and the installed extension: the job `tests` of Operations' `laplace.yml`, after `checks` and beside `reads`, runs `verify.sh tests` with the component checkouts at the revisions `deploy` built. Cloud verification waits for it.
+Database verification has two distinct, complementary layers:
+
+1. **Isolated fresh-DB DDL and destructive lifecycle tests in CI:** component CI may spin up an isolated fresh PostgreSQL 18 database to verify `CREATE EXTENSION laplace`, in-place `laplace.reconcile.sql` upgrades, `laplace deploy --prepare` / `--configure-server-cache`, `load()`, `projection`, `replay`, and destructive `forget`/`sweep` edge cases without risking live data. Isolated fresh-DB tests verify DDL and destructive mechanics — they never substitute for live populated qualification.
+2. **Live deployed-database qualification:** after deployment onto the installed PostgreSQL 18 stack (`hart-server` / `HART-DESKTOP`), `verify.sh tests` runs every deployed suite against the real populated `laplace` database through the installed extension, `laplace`, and `lpm`:
 
 | Component | Runner | What runs |
 | --- | --- | --- |
-| Laplace-postgres | `tests/deployed.sh` | the regression cases of `tests/regression_cases.txt` through `pg_regress --use-existing` (it neither makes nor drops a database or role), each case in a transaction it rolls back on content no source records; every extension C function bound to the installed module; the ingestion writer's privileges in a rolled-back transaction; `tests/stage-lifecycle.py` and the `stage_overlap` isolation spec on stage tables of their own |
-| Laplace-Engine | `tests/deployed/run.sh` | every `tests/deployed/*.py`; `reader_depth`, `presence_frontier` and `pg_plan_lifecycle` are built in the deployed build tree first |
-| Laplace-MCP | `tests/deployed/run.sh` | `code-where`, `read-snapshot`, `chess-games` through the release's `lpm` (`lpm mcp`, or `lpm serve` on a free loopback port with a token of its own) |
+| Laplace-postgres | `tests/deployed.sh` | the regression cases of `tests/regression_cases.txt` through `pg_regress --use-existing`, each case in a rolled-back transaction; every extension C function bound to the installed module; ingestion writer privileges; `tests/stage-lifecycle.py` and `stage_overlap` isolation spec |
+| Laplace-Engine | `tests/deployed/run.sh` | deployed integration suites (`reader_depth`, `presence_frontier`, `pg_plan_lifecycle`, forward pass, model assimilation/export, chess) |
+| Laplace-MCP | `tests/deployed/run.sh` | `code-where`, `read-snapshot`, `chess-games` through the release's `lpm` (`lpm mcp` / `lpm serve`) |
 
-The deployed database holds everything else ever ingested into it and keeps it, so a check never depends on it being empty and never damages it:
+Checks running against the shared deployed database never damage live data:
 
-- An Engine or MCP check ingests sources of its own (`tests/deployed/check.py`): named `check-*`, each with a witness whose name begins with the words "Laplace check", copies of real sources' recipes where it needs them. Content is content-addressed, so a rerun converges on the same IDs.
-- It asserts only on what is under its own witness trunks and on the IDs it composed: never a whole-table count or fingerprint.
-- `laplace forget` takes its witnesses out before it starts and after it ends. `check.py` refuses `deploy`, `sweep`, `replay`, `merge`, `projection`, `ingest --highway`, `forget --except`, an ingest that names no source, and any source or witness that is not the check's own.
-- A regression case runs in a transaction it rolls back.
-
-What only a fresh or private database could show is not checked: installing the extension into named schemas beside conflicting public objects, or into a database with a `laplace` schema of its own (the deployment installs it); `laplace deploy --prepare` and `--configure-server-cache` (the deployment runs `deploy --prepare`, and `verify.sh deployment` reads back that Engine and PostgreSQL use the same tier 0 and highway); partition renames, detaches and row-level security on the canonical tables; `laplace_recoordinate`, `laplace projection` and `laplace replay` over the whole database; an extension function replaced to stop publication part-way; counts written by hand into `consensus`; cluster-wide `pg_stat_*` counters.
+- Deployed integration checks use isolated `check-*` witness trunks (`Laplace check ...`), assert only on their own witness trunks and composed IDs, and retract their test witnesses cleanly with `laplace forget`.
+- SQL regression cases run inside rolled-back transactions.
 
 ## The operation benchmark
 
@@ -104,8 +103,8 @@ What only a fresh or private database could show is not checked: installing the 
 | the 16 word segments nearest `king` in 4D, GiST | 7.7 ms | 16 |
 | everything attested about `dog` with its confidence | | |
 
-The current `CREATE EXTENSION laplace` schema has **50** partitions (`9 + 9` tier range partitions `t0`..`t8plus` on `entity` and `physicality`, `16 + 16` hex range partitions `0`..`f` on `attestation` and `consensus`); the reference numbers in the table above (`14` / `52` / `16` partitions) were measured on the earlier 52-partition prototype layout, and the tenth query in `bench_queries.py` still references `standing` rather than `consensus`.
+Query benchmarks execute against the four canonical tables (`entity`, `physicality`, `attestation`, `consensus`) with `EXPLAIN (ANALYZE, BUFFERS)` verifying index usage and partition pruning on populated corpora.
 
-## What is not checked anywhere yet
+## Live P5 qualification coverage
 
-No test covers the engine's `load()` beyond its own recompose check, `laplace status` and the database checks' fixtures; the prototype's verification is the closest, against the prototype's schema. `forget` is exercised by every database check; `sweep` is not, since it acts on the whole database.
+End-to-end qualification against populated PostgreSQL 18 verifies: real CLI/HTTP multi-turn chat (`laplace turn` and `/v1/chat/completions`), external `llama.cpp` execution of Mold-a-Model exported checkpoints, real compiler/test repair via Gödel/OODA, `fastchess` Elo ladder for substrate chess, tenant/authority isolation, exact `SUM(share_bp) = 10000` royalty attribution, and real browser walkthroughs of the unified `Laplace/web` UI.

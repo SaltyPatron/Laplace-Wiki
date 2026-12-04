@@ -20,11 +20,11 @@ The shape in that comparison is the tree, not the centroid of a short word. `cat
 
 Plain Fréchet will not find them when a timestamp or a request id is one vertex of the tree. Favoring the outlier-tolerant measure, or tolerating that jitter, is what keeps the pattern. Favoring the plain maximum throws it out. The logs do not change. The favor does.
 
-The tree is Laplace's probability. A conventional step reduces a set to a scalar, by a dot product or a cosine, and samples one token. Laplace keeps the set, and a step may return any segment of any branch, or a combination of segments. The basis is the observation, the attestations on that observation, and the whole composition across tiers: a tier-0 branch under a word, a run of a tier-3 sentence, a container above that sentence. On "the cat", 599 observed paths continue most often into a space, 409 times, and the tier-3 sentence "The cat sat on the mat" holds `sat on the mat` as a later segment of the same branch. Emitting the space is one token. Taking the later segment, or taking `cat` together with an attestation of it, is the tree.
+The tree is Laplace's probability. A conventional step reduces a set to a scalar, by a dot product or a cosine, and samples one token. Laplace keeps the set, and a step may return any segment of any branch, or a combination of segments. The basis is the observation, the attestations on that observation, and the whole composition across tiers: a tier-0 branch under a word, a run of a tier-2 sentence, a container above that sentence. On "the cat", 599 observed paths continue most often into a space, 409 times, and the tier-2 sentence "The cat sat on the mat" holds `sat on the mat` as a later segment of the same branch. Emitting the space is one token. Taking the later segment, or taking `cat` together with an attestation of it, is the tree.
 
 The tree is the muscle memory of what this human being does with that set: which relation to follow, which shape measure to favor, which segment to lift out of which tier, where to hop, how far to fan out, what to refuse, and what to combine. That sequence of decisions is the firmware. It is not a weight stored in the records.
 
-One branch returns a single member as a fact. It fires when that member was curated by a high-trust witness, a mandate or a result of that class, rather than merely observed. The return is one fact, not a draw from the rest of the set. The confidence sort does not fire this branch. Returning the fact is a decision of the tree, made because of the witness's trust, and the observations stay in the set for a firmware that asks for them.
+One branch selects a direct authoritative member as a fact when that member was curated by a high-trust witness — a mandate or a result of that class — rather than merely observed. Returning that fact is a decision of the firmware, made from witness trust and standing; competing witnesses and observations remain intact in the substrate and inspectable under any firmware that asks for them.
 
 ## How a standing is read
 
@@ -58,7 +58,7 @@ A restriction is the same kind of decision, applied before the sort. A firmware 
 
 $\lambda$ decides whether a longer, stronger chain beats a shorter, weaker one. Two hops at confidence 0.90 cost $0.211 + 2\lambda$. One hop at 0.70 costs $0.357 + \lambda$. They cross at $\lambda = 0.146$. Below that, the search walks the two strong hops. Above it, the search takes the single weaker hop and stops. The records of the three claims are the same either way.
 
-Fanout is the other limit. A hop reads every claim that holds the entity, orders them by confidence, ties by ID, and keeps 4,096. A degrees search reads at most 512 a step, walks at most 8 hops, and pays $\lambda = 0.05$. An entity that holds more claims than the fan — a part of speech, a language — is reached and not crossed, and a search's origin that does is read whole and its 512 hardest-pulling claims crossed. Past the fan the set is never whatever the index returned first, which differs between two installs of the same content ([30. Conflicts](../Sequence/Conflicts.md) R2).
+Expansion budget and continuous salience form the other bound. Rather than imposing a binary hub cliff where high-degree entities (`NOUN`, `eng`) are arbitrarily dropped or "reached and not crossed", Laplace weights every candidate continuously by trajectory salience — intrinsic self-information $I(e)$ from GIN posting cardinality, joint span contraction, and outcome contrast — and orders candidates deterministically by standing and salience (breaking ties by ID) within the active firmware's configured hop depth, expansion budget, and hop cost $\lambda$. Ordering is strictly deterministic across installs of the same content, never dependent on raw index scan order ([30. Conflicts](../Sequence/Conflicts.md) R2).
 
 ## Weights that are not standings
 
@@ -74,17 +74,17 @@ The selection a pull makes is this list, and each entry can differ per human bei
 - Which segment of which branch to pull, at which tier, and which of those segments to combine. A step is not required to emit one token.
 - *k*, how far below the rating a standing must still hold.
 - $\lambda$, the tax on another hop.
-- The fan, and which entities are fan-limited nodes, reached and not crossed.
+- The expansion budget and continuous salience attenuation for high-degree entities (no binary drop cliffs).
 - How many hops a chain may run.
 - Which kinds of strand are refused before they are scored: layout, punctuation, a part of speech, a witness, a language.
 - The role weights, when a context word is doing the pulling.
 - Whether the top of the resulting set is taken every time, and the temperature of that choice.
 - Which relation of the trajectory to follow: precedes, contains, co-occurrence.
 - Which shape of the tree to favor: angular separation, Fréchet, Fréchet with outliers skipped, DTW, or EDR, and how many variable vertices (a timestamp, a request id) the match may skip.
-- Whether a high-trust curation in the set is returned as one fact, the rest of the set held back.
+- Whether a high-trust curation in the set is selected directly as a fact, while keeping competing witnesses and observations intact for inspection.
 - On an open claim, whether the witness's own order is taken before the standing. The program does that for a translation and for a claim with a part left open, and it does not do it for a hop on one entity.
 
-The program carries one of these: *k* = 2, always the top, fan 4,096 on a hop and 512 on a search, 8 hops, $\lambda$ = 0.05. That is one way through the records. It is not the knowledge, and it is not every human being's way.
+Concrete values for *k*, $\lambda$, expansion budget, hop depth, and salience weighting live strictly as configurable parameters inside each `.firmware` profile — never as fixed substrate laws. A profile is one way through the records; it is not the knowledge, and it is not every human being's way.
 
 ## Instruction sets
 

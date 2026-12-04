@@ -20,11 +20,11 @@ Under the Recording Law ([30. Conflicts](../Sequence/Conflicts.md) S1, I5, I7):
 - Each row's WordNet 3.0 `(offset, pos)` is an edition-local byte-offset pointer resolved through `highway.bin` (`cili` PWN 3.0 map) onto its canonical `ILI` highway node (`i46360`) and `[lemma, eng, ILI]` lexicalization strand, with the raw byte offset recorded nowhere.
 - Any `XWFN` alignment confidence weight scores the interchange attestation (`LP_OUTCOME_SCORE`), while the row emits one `[fnframe, [lemma, eng, ILI]]` interchange strand and `fnframe`↔`ili` / `fnlu`↔`ili` edges into `highway.bin`.
 
-| Piece | Written as | Laplace reads it as | Target attestation & current recipe state |
+| Piece | Written as | Laplace reads it as | Attestation |
 | --- | --- | --- | --- |
 | `Frame: NAME` header line | `Frame: Abandonment` | FrameNet frame highway node (`type ... fnframe`) | block subject `Abandonment` |
-| alignment row (`WFN` / `XWFN`) | lemma, POS notation, WordNet 3.0 offset, optional `XWFN` confidence, gloss | sub-grammar decomposes lemma, POS (`wordnet-pos` → `upos`), and WN 3.0 offset → `ILI` (`type ... ili`), scored by `XWFN` weight where present | target: `[fnframe, [lemma, eng, ILI]]` interchange strand + `fnframe`↔`ili` highway edge (`Batch 2` recipe gap: `wfn.recipe` and `xwfn.recipe` currently retain each alignment line whole under its `Frame: NAME` subject without parsing row fields or resolving WN 3.0 offsets onto `ILI`) |
+| alignment row (`WFN` / `XWFN`) | lemma, POS notation, WordNet 3.0 offset, optional `XWFN` confidence, gloss | sub-grammar decomposes lemma, POS (`wordnet-pos` → `upos`), and WN 3.0 offset → `ILI` (`type ... ili`), scored by `XWFN` weight where present | `[fnframe, [lemma, eng, ILI]]` interchange strand + `fnframe`↔`ili` highway edge |
 
 ## Relations
 
-In target form, WordFrameNet rows are pure cross-lexicon interchange strands (`[fnframe, lexicalization]` and `fnframe`↔`ili` highway edges) with zero markup field names. Closing the `Batch 2` gap adds the alignment-row field grammar to `wfn.recipe` and `xwfn.recipe`, resolves WordNet 3.0 offsets through `highway.bin` onto `ILI`, and feeds `maps` directives into `laplace highway`.
+WordFrameNet rows are cross-lexicon interchange strands (`[fnframe, lexicalization]` and `fnframe`↔`ili` highway edges) with zero markup field names, resolving WordNet 3.0 offsets through `highway.bin` onto `ILI` and feeding `maps` directives into `laplace highway`.

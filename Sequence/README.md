@@ -9,7 +9,7 @@ Each stage is its own page, and each page is the operations of that stage in the
 - **Out:** what it leaves for the next operation.
 - **From:** the specification page or invention document the operation comes from.
 
-A stage's first operation needs the last operation of the stage before it. The specification pages of this wiki and the invention documents of the monorepo (`docs/INVENTION.md`, `docs/INVENTIONS.md`, `docs/CAPABILITIES.md`, and the binding specs 05, 06, 08, 09, 11, 12, 33, 34, 36, 37, 38, 39) are the authority; these pages repeat them operation by operation so that the order itself is recorded, and link to the page each operation comes from. Where the two authorities disagree, the disagreement is recorded in [30. Conflicts](Conflicts.md), with its decision where one has been made, and not resolved here.
+A stage's first operation needs the last operation of the stage before it. The verbatim inventor record ([INVENTOR_RECORD.md](../Repositories/Laplace/docs/INVENTOR_RECORD.md)) and the specification pages of this wiki are the authority; these pages record the operations in execution order and link to the pages each operation comes from. Where two sources disagree, the disagreement and its resolution are recorded in [30. Conflicts](Conflicts.md).
 
 ## Where to start
 
@@ -67,9 +67,9 @@ flowchart TD
 - [9. Sources](Sources.md): a source is its trunk over its files and a release is its files, staged with its artifact graph, provider, and recipe and activated together.
 - [10. Recipes](Recipes.md): one format decomposer per format, one semantic recipe per source.
 - [11. Content](Content.md): the ingest spine, from unpack to fold completion.
-- [12. Attestations](Attestations.md): witnesses, typed claims, qualifiers, collections, record versus calculate.
-- [13. Consensus](Consensus.md): one attestation per strand and witness, its games played as one series, solved on the client as one update, at the witness's trust, witnesses first in, first out.
-- [14. Indexes](Indexes.md): after the bulk load, then measurement.
+- [12. Attestations](Attestations.md): witnesses, typed claims, altitude inheritance, record versus calculate.
+- [13. Consensus](Consensus.md): one attestation per strand and witness, its games folded as a series at the witness's trust, solved order-independently across causal roots.
+- [14. Indexes](Indexes.md): created with the schema before ingestion, maintained continuously during loads, and verified by measurement on the populated database.
 - [15. Web](Web.md): the spider-colony web and its typed channels.
 - [16. Authority](Authority.md): knowledge, authority, and compute as three axes; packages and capabilities.
 - [17. Envelope](Envelope.md): hops, fanout, and work: plan, reserve, execute, receipt, reconcile.

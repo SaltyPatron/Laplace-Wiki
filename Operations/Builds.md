@@ -1,16 +1,16 @@
 # Builds
 
-PostgreSQL, Laplace-Native, and Laplace-postgres are built from source with Intel's compilers, with floating-point settings that give the same bits on every CPU.
+Laplace-Native, Laplace-postgres, and Laplace-Engine are built with CMake and Intel's compilers alongside PostgreSQL 18, with explicit floating-point determinism at content-identity and geometry boundaries.
 
 ## PostgreSQL
 
-PostgreSQL is built with `icx` so that the server and the extensions share one compiler, into its own prefix such as `/usr/local/pgsql`:
+PostgreSQL 18 runs with ICU, OpenSSL, LZ4, zstd, and `liburing` enabled (either from standard distribution/PGDG packages or built from source under `$LAPLACE_PG_DIR`). Because `Laplace-postgres` builds with **CMake** against `pg_config` headers rather than PGXS, PostgreSQL itself does not need to be compiled with `icx`.
 
-`setup.sh` (part `deps`) builds it as root, from `REL_18_STABLE` under `$LAPLACE_DEPSRC`, in `$LAPLACE_WORK/postgresql`:
+When building PostgreSQL 18 from source (`setup.sh` part `deps`, from `REL_18_STABLE` under `$LAPLACE_DEPSRC`, in `$LAPLACE_WORK/postgresql`):
 
 ```sh
 $LAPLACE_DEPSRC/postgresql/configure --prefix=$LAPLACE_PG_DIR --with-icu --with-ssl=openssl --with-lz4 --with-zstd \
-    --with-liburing CC=icx CXX=icpx ICU_CFLAGS=-I$LAPLACE_ICU_DIR/include \
+    --with-liburing ICU_CFLAGS=-I$LAPLACE_ICU_DIR/include \
     ICU_LIBS="-L$LAPLACE_ICU_DIR/lib -licui18n -licuuc -licudata"
 make -j$(nproc) && make install
 ```
@@ -18,7 +18,6 @@ make -j$(nproc) && make install
 - The contrib modules Laplace uses are installed one by one, each when its library is missing: `pg_stat_statements` and `auto_explain` (preloaded by the settings), `pg_buffercache`, and `pg_walinspect` (read by `ingest.sh` while it loads).
 - `psql` and `pg_config` are linked into `$LAPLACE_PREFIX/bin`.
 - The Autoconf build does not track header dependencies unless it is configured with `--enable-depend`. After changing configure options, run `make clean` first, or the new options never reach the binary.
-- Extensions built with PGXS take their flags from the compiler PostgreSQL was built with. A gcc-built server hands `icx` flags it rejects, which is one reason to build the server with `icx` too.
 
 ## Laplace-Native
 
@@ -30,9 +29,8 @@ cmake --preset gcc-release && cmake --build --preset gcc-release
 
 - **Outputs:** `liblaplace` (static and shared, linked with `Laplace::math` over CORE-MATH), `laplace_text` (needs ICU), `laplace_model` (needs MKL and OpenMP), `laplace_linalg` (needs Eigen and Spectra headers), `Laplace.Native.Interop` (generated C# bindings from the public headers' AST), `laplace-tier0`, and the tests. `Laplace-Native` installs the `LaplaceNative` CMake package (`native-package.sh`), which `Laplace-postgres`, `Laplace-Engine`, and `Laplace-MCP` consume via `find_package(LaplaceNative CONFIG REQUIRED)` rather than `add_subdirectory`.
 - **Determinism:**
-  - `icx` defaults to fast floating-point math, and its `-fp-model=precise` still fuses multiplies and adds into FMAs, which round once where two operations round twice. The build turns fusing off (`-ffp-contract=off -fno-fast-math`) and never uses black-box compiler auto-dispatch (`-ax…` or `-xHost`).
-  - Every summation has one fixed order in every code path, so scalar and SIMD kernels agree bit for bit.
-  - IDs and coordinates are exact integers or fixed point.
+  - `icx` defaults to fast floating-point math, and its `-fp-model=precise` still fuses multiplies and adds into FMAs, which round once where two operations round twice. Deterministic identity, Tier-0 $S^3$ placement, and geometry kernels compile with `-fp-model=precise -ffp-contract=off -fno-fast-math` and explicit `cpuid` dispatch (never black-box `-ax…` or `-xHost`).
+  - Content IDs (`BLAKE3-128`), `entity.coord` centroids (`__int128` fixed-point), and Hilbert keys are exact integer computations. Dense linear-algebra libraries (`Eigen`, `Spectra`, Intel `MKL`) are allowed full hardware vectorization (AVX2/AVX-512) and multi-threading rather than being globally crippled to single-threaded scalar or AVX2-only execution.
 - **ISA levels:** the baseline is `x86-64-v2`. Explicit per-ISA translation units are compiled under `icx -fp-model=precise -ffp-contract=off` (`x86-64-v3` AVX2/BMI2, `avxvnni`, `x86-64-v4` AVX-512, `avx512vnni`) and `Laplace-Native/src/cpu.c` dispatches bit-identical kernels at run time, so one binary runs everywhere and uses everything. `LAPLACE_ISA=scalar|sse2|avx2|avxvnni|avx512|avx512vnni` lowers the active level to compare kernels.
 - **Model kernels:** `laplace_model` and its `lp_rowsig` kernel need MKL and OpenMP; a build without MKL's headers on its path (a gcc build outside the oneAPI environment) fails there. The core library and the PostgreSQL extension do not depend on them.
 - **The two compilers:** the `icx` and `gcc` builds must agree on every golden value, such as the tier-0 IDs and Hilbert values, bit for bit.

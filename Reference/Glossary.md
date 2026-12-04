@@ -6,7 +6,7 @@ Every term the documentation uses, defined once, with the page that owns it.
 | --- | --- | --- |
 | atom | a codepoint, an entity of tier 0; its physicality is a POINT ZM holding its own ID | [Atoms](../Storage/Atoms.md) |
 | attestation | a link between IDs: a strand and the witness that pulls on it, with the outcome and the games played; as built, a row of `attestation` per claim, witness and lineage (games, tokens, score, position, trust); where the claim's content came from is found by a walk up the container index | [Attestations](../Semantics/Attestations.md#strands) |
-| bank | the mask of one semantic group (a part of speech, a dependency relation, a kind), its bits the frozen slots of one list | [Types](Types.md#masks) |
+| bank | one disjoint field in the 64-bit carrier mask (`manifest/banks.tsv`): flag banks (`kind` 8@0, `upos` 17@8) store OR-combinable bits, and enum banks (`lexfile` 6@25, `deprel` 6@31, `vnrole` 6@37, `wnframe` 6@43) store discrete `slot + 1` values | [Types](Types.md#masks) |
 | claim | a tuple of entities with referential integrity, a composition whose path relates them; the address of a standing | [Claims](../Semantics/Claims.md) |
 | composition | an entity of tier 1 or above: an ordered sequence of constituents, its ID the hash of theirs, its coordinate their exact average | [Compositions](../Storage/Compositions.md) |
 | consensus, standing | a claim's Glicko-2 rating, deviation, volatility, and match count, updated in place | [Consensus](../Semantics/Consensus.md) |
@@ -15,7 +15,7 @@ Every term the documentation uses, defined once, with the page that owns it.
 | coordinate, real | an entity's point in the 4-ball, fixed point `m / 2^53`, stored as POINT ZM | [Physicality](../Storage/Physicality.md) |
 | DAG, Merkle | the graph of compositions over their constituents, acyclic by tier, each node named by the hash of its children | [Storage](../Storage/README.md) |
 | deduplication, trunk to leaf | the O(tier) check that a trunk found recorded has its whole subtree recorded | [Ingestion](../Storage/Ingestion.md) |
-| entity | anything with an ID: an atom, a composition, a claim, a record, a file, a witness | [Physicality](../Storage/Physicality.md) |
+| entity | a canonical, tier-independent content handle uniquely keyed by `id` (`[2,5,5]` is one `entity` whether used as an IPv4 octet, pixel intensity, telemetry value, or word; structural/modal form lives in `physicality` trajectories) | [Physicality](../Storage/Physicality.md) |
 | fan | how many claims that hold an entity a hop reads | [Personality firmware](../Semantics/Firmware.md) |
 | fingerprint | the BLAKE3-256 of a tier-0 table; two installs with one fingerprint give the same content the same coordinates | [Atoms](../Storage/Atoms.md) |
 | firmware | one human being's decisions for a pull, a file never a record | [Personality firmware](../Semantics/Firmware.md) |
@@ -26,7 +26,7 @@ Every term the documentation uses, defined once, with the page that owns it.
 | ID | BLAKE3-128 of pure content | [Identity](../Storage/Identity.md) |
 | lineage | the witness a witness derives from; copies of one lineage play one matchup | [Attestations](../Semantics/Attestations.md) |
 | matchup | one Glicko-2 update of a standing by one attestation, the witness playing at the deviation its trust gives | [Consensus](../Semantics/Consensus.md) |
-| metadata | of a file: what is said of it that is not its content, beginning with its name | [Compositions](../Storage/Compositions.md) |
+| metadata | provenance or external attributes attached to a file or source (such as `pathname` or timestamps) without salting or altering content identity | [Compositions](../Storage/Compositions.md) |
 | node table | the engine's in-memory lock-free open-addressed CAS table of every composition of a batch | [Ingest](Ingest.md) |
 | observation | what a trajectory gives without anyone attesting: precedes, contains, co-occurrence | [Attestations](../Semantics/Attestations.md) |
 | path, trajectory, physicality | the geometry that records an entity's constituents in order, one vertex per run, the ID and 28 spare bits packed in X, Y, Z and the run, role, outcome, and position in M | [Physicality](../Storage/Physicality.md) |
@@ -39,9 +39,9 @@ Every term the documentation uses, defined once, with the page that owns it.
 | segment | a UAX #29 word segment (tier 1 when its graphemes are single codepoints); also a contiguous run of one trajectory | [Compositions](../Storage/Compositions.md) |
 | source | a body of content with one identity, however many files it comes in; the witness when it attests | [Recipes](Recipes.md) |
 | strand | a claim: a composition of the entities it connects, its path any geometry ZM | [Attestations](../Semantics/Attestations.md#strands) |
-| tier | an entity's level of composition: atoms 0, and a composition one above its highest constituent; never part of an ID | [Compositions](../Storage/Compositions.md) |
-| tier 0 | the perf-cache of every codepoint's ID, coordinate, Hilbert value, and rank | [Atoms](../Storage/Atoms.md) |
-| trunk | the top of a file's DAG, `[metadata, content]`; also the composition of a prompt | [Compositions](../Storage/Compositions.md) |
+| tier | structural composition level of a `physicality` trajectory (atoms 0; compositions above their constituents); never part of `lp_id` and not an attribute of `entity` | [Compositions](../Storage/Compositions.md) |
+| tier 0 | the perf-cache of every codepoint's ID, coordinate, Hilbert value, and rank, stored sorted by 16-byte ID | [Atoms](../Storage/Atoms.md) |
+| trunk | the top Merkle root of a file's content tree (pure content, never salted with mutable OS `stx_mtime` or `pathname`), or a source/prompt root | [Compositions](../Storage/Compositions.md) |
 | trust | how far a witness is believed, −1 to 1: its own rating, from its class's default, earned through independent agreement and verified outcomes; it pulls each game's outcome toward a draw, bounding the vote | [Consensus](../Semantics/Consensus.md) |
 | tuple | a path of things that together name one thing; not text, not a claim | [Claims](../Semantics/Claims.md) |
 | wall | the surface of the 4-ball, `Σ m² = 2^106`, which no coordinate crosses | [Space](../Storage/Space.md) |

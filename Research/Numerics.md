@@ -120,30 +120,11 @@ Laplace uses Scheme B's exponent with Scheme A's 43 / 43 / 42 payload, keeping 2
 
 The same applies to PostGIS transforms, `ST_SnapToGrid`, and text output with fewer than 17 significant digits.
 
-## Collision economics
+## Collision bounds for 128-bit content IDs
 
-Truncating a hash to λ bits gives λ/2 bits of collision strength (NIST SP 800-107r1 §5.1): 64 bits at 128, 78 at 156, 79.5 at 159. The full 256-bit BLAKE3 output gives 128 bits.
+Truncating BLAKE3 to 128 bits gives a 64-bit birthday collision bound (`√(π/2 · 2¹²⁸)`) and 128-bit preimage resistance (NIST SP 800-107r1 §5.1). NIST SP 800-57's 112-bit/224-bit threshold targets adversarial public-key digital signatures over untrusted certificates, whereas Laplace's 128-bit `lp_id` is a compact content-addressing and deduplication key engineered to fit inside three IEEE-754 double mantissas (`43 + 43 + 42` bits + `28` spare bits).
 
-Generic collision search takes √(π/2 · 2ⁿ) hash evaluations. The van Oorschot–Wiener parallel search needs negligible memory, speeds up linearly with processors, and finds collisions between two chosen families of variants for about twice the work.
-
-Inputs to the cost estimate:
-
-- The Bitcoin network runs at about 926 EH/s (9.26 × 10²⁰ SHA-256d per second, 25 September 2026), or 2⁹⁴·⁶ hashes a year.
-- hashcat on eight RTX 4090s reaches 172.1 GH/s for SHA2-256 and 100.6 GH/s for BLAKE2b. From that, about 2 × 10¹⁰ short-input BLAKE3 hashes per second per GPU is **assumed**, not measured.
-- A GPU hour is **assumed** to cost $0.40.
-
-**Computed** by `exp3_collision_economics.py`:
-
-| ID bits | log₂ work | Bitcoin-network time | 1,000 GPUs | Cost at $0.40 per GPU hour |
-| --- | --- | --- | --- | --- |
-| 128 | 64.3 | 0.025 s | 13 days | about $130k |
-| 156 | 78.3 | 6.8 min | 600 years | about $2B |
-| 159 | 79.8 | 19 min | 1,700 years | about $6B |
-| 256 | 128.3 | 1.5 × 10¹⁰ years | — | — |
-
-Published attacks at a similar scale: SHAttered (SHA-1, 2017) took about 2⁶³·¹ SHA-1 computations, and SHA-1 is a Shambles (2020) reports a chosen-prefix collision for about US$45k of GPU rental. NIST SP 800-57 Part 1 Rev. 5 sets 112 bits as its minimum security strength, which corresponds to at least 224 bits of hash output.
-
-Accidental collisions, from the same script:
+Accidental collision probabilities across massive corpus sizes, computed by `exp3_collision_economics.py`:
 
 | Stored nodes | 128 bits | 156 bits | 256 bits |
 | --- | --- | --- | --- |
@@ -151,7 +132,7 @@ Accidental collisions, from the same script:
 | 10¹² | 1.47 × 10⁻¹⁵ | 5.47 × 10⁻²⁴ | 4.32 × 10⁻⁵⁴ |
 | 10¹⁵ | 1.47 × 10⁻⁹ | 5.47 × 10⁻¹⁸ | 4.32 × 10⁻⁴⁸ |
 
-In a content-addressed store, one ID names one content. If two different contents share an ID, whichever was recorded first is the one every later reference resolves to, and the parent hashes above it still verify.
+Even at one trillion (`10¹²`) distinct nodes, accidental collision probability is `1.47 × 10⁻¹⁵`; where cryptographic file authentication against an active adversary is required, full 256-bit BLAKE3 digests are available on file/envelope boundaries without inflating internal trajectory vertices. In a content-addressed store, one ID names one content. If two different contents ever shared an ID, whichever was recorded first is the one every later reference resolves to.
 
 ## Trajectory measures
 
@@ -201,7 +182,7 @@ Observations:
 | The heirs sentence | 0.2025 | 0.1073 | 0 | 0.3098 | 2 |
 | Itself, `twenty` replaced by the coordinate of `xylophone` | 0.0904 | 0 | 0 | 0.0904 | 0 |
 
-The discrete Fréchet 0.2025 is the chord from `twenty` to `no`. Skipping that vertex leaves the chord from `children` to `heirs`, 0.1073. Skipping both leaves 0. EDR at ε = 0.1 counts those two edits. It counts none for the `xylophone` substitution, because that chord is 0.0904. "become king or queen" holds both words on a different tree: against the twenty sentence the discrete Fréchet is 0.2480, and skipping two vertices leaves 0.2480. There are 393 tier-3 observations that hold both words, from 7 constituents to 2,353. The only attested claims that hold both are three unwitnessed stock tuples, `[queen, conj, king]`, `[queen, conj:and, king]`, and `[queen, nsubj, king]`, each read at 0.0175 from rating 1500 and deviation 350. They are not this shape. The two constituents that differ in the heirs sentence are content words, not a timestamp. Whether a match may skip them is the [firmware](../Semantics/Firmware.md).
+The discrete Fréchet 0.2025 is the chord from `twenty` to `no`. Skipping that vertex leaves the chord from `children` to `heirs`, 0.1073. Skipping both leaves 0. EDR at ε = 0.1 counts those two edits. It counts none for the `xylophone` substitution, because that chord is 0.0904. "become king or queen" holds both words on a different tree: against the twenty sentence the discrete Fréchet is 0.2480, and skipping two vertices leaves 0.2480. There are 393 tier-3 observations that hold both words, from 7 constituents to 2,353. The only attested claims that hold both in that early snapshot are three unwitnessed stock tuples, `[queen, conj, king]`, `[queen, conj:and, king]`, and `[queen, nsubj, king]`, sitting at the unrated stock prior (rating 1500, deviation 350). They are not this shape. The two constituents that differ in the heirs sentence are content words, not a timestamp. Whether a match may skip them is the [firmware](../Semantics/Firmware.md).
 
 [Geometry](Geometry.md) covers Fréchet in 4D and in PostGIS.
 

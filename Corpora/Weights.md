@@ -13,11 +13,11 @@ Whether a checkpoint comes from a dense transformer, Mixture-of-Experts (MoE), e
 3. **Transient spectral/significance contraction (`raw_weight_bytes_retained = 0`):** Native CPU kernels project embedding/unembedding couplings, `Q`/`K` interaction and `V`/`O` value-routing circuits, and MLP feature activations over the canonical text vocabulary, detecting each operator's intrinsic noise/Lottery-Ticket significance floor rather than applying an arbitrary fixed top-`k` cutoff. Significant couplings emit ordered circuit trajectories (`physicality`) and calibrated game-series claims (`attestation` → Glicko-2 `consensus`) under the model's witness trunk; raw floating-point/quantized weight arrays are discarded once reduced (`raw_weight_bytes_retained = 0`).
 4. **Round-table consensus & CPU Mold-a-Model export:** Multiple assimilated checkpoints meet curatorial corpora on the **same** 4 tables without a separate judge (`round-table` consensus), and CPU Mold-a-Model synthesis ([25. Export](../Sequence/Export.md)) exports clean `laplace-blake3-v1` `Safetensors` and `GGUF` checkpoints from attested standing and trajectories without gradient descent, preserving exact Fisher `SUM(share_bp) = 10000` witness attribution.
 
-## Current Engine state vs. `Batch 3` (`Laplace#1719`)
+## Supported checkpoint artifacts
 
-| Artifact | Target specification | Current `Laplace-Engine` state & `Batch 3` closure |
-| --- | --- | --- |
-| `*.safetensors` + `config.json` + `tokenizer.json` | Shape-driven assimilation of embeddings, `Q`/`K`/`V`/`O` heads, MLP/MoE circuits, and norms into `entity`, `physicality`, `attestation`, and `consensus` (`raw_weight_bytes_retained = 0`) | `src/model.c` (`laplace model`) maps `Safetensors` + vocabulary and runs native MKL/SVD operator analysis; full database stage/merge assimilation and CPU Mold-a-Model synthesis close in `Batch 3` (`Laplace#1719`) |
-| `*.gguf` checkpoints | Native `GGUF` header/KV + dequantized block reader feeding the identical shape-driven assimilation pipeline; clean `laplace-blake3-v1` `GGUF` / `Safetensors` export validated in `llama.cpp` | Native `GGUF` assimilation + `laplace-blake3-v1` export proven end-to-end in `llama.cpp` with `share_bp = 10000` attribution in `Batch 3` (`Laplace#1719`) |
+| Artifact | Assimilation & export contract |
+| --- | --- |
+| `*.safetensors` + `config.json` + `tokenizer.json` | Shape-driven assimilation of embeddings, `Q`/`K`/`V`/`O` heads, MLP/MoE circuits, and norms into `entity`, `physicality`, `attestation`, and `consensus` (`raw_weight_bytes_retained = 0`), plus CPU Mold-a-Model `laplace-blake3-v1` `Safetensors` export |
+| `*.gguf` checkpoints | Native `GGUF` header/KV + dequantized block reader feeding the identical shape-driven assimilation pipeline, plus clean `laplace-blake3-v1` `GGUF` export executable in `llama.cpp` with `SUM(share_bp) = 10000` witness attribution |
 
 Existing local checkpoints under `$LAPLACE_MODELS` (`E:\Data\Ingest` / `/vault/models`) are used for verification; `HART-DESKTOP` never bulk-downloads checkpoints over metered links.

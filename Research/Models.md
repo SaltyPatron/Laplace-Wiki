@@ -1,6 +1,6 @@
 # Model Ingestion
 
-First measurements of AI models as sources: a farm of 33 models surveyed from metadata alone, every tokenizer ingested as content, three models' embeddings recorded as witnessed testimony, and one model interviewed with templates taken from the corpus, all graded against the attested web.
+First measurements of AI models as sources: a farm of 33 models surveyed from metadata alone, vocabularies decomposed as text content, three models' weight matrices contracted into witnessed testimony, and an early CPU prompting baseline contrasted against ETL weight extraction.
 
 Every number on this page was measured on the local model farm with prototype tools. The reference machine, database, and tools are described in [Engine Measurements](Engine.md).
 
@@ -18,38 +18,40 @@ A scan of 33 model directories read each one's configuration, tokenizer, declare
 
 Each tokenizer's tokens were decomposed like any text.
 
-- **Markers:** SentencePiece's `▁` and byte-level BPE's `Ġ` became the spaces they stand for.
-- **Byte tokens:** each one became its notation, `<0xAB>`. A token that is part of a character became the composition of its bytes' notations.
+- **Markers:** SentencePiece's `▁` and byte-level BPE's `Ġ` decode to the spaces they stand for, preserving leading spaces (`" King" != "King"` under `same content = same hash`).
+- **Prototype byte-token limitation (superseded):** The early prototype wrote raw byte tokens as literal `<0xAB>` strings; that notation is **superseded** because fabricating `<0xAB>` ASCII text collides with literal strings and violates `same content = same hash`. Production assimilation decodes valid UTF-8 tokens to canonical text entities without stripping spaces and keeps incomplete UTF-8 byte fragments explicitly separate as sub-codepoint byte metadata ([Tokenizers](../Corpora/Tokenizers.md)).
 - **The vocabulary:** each became the path of its tokens in index order.
 
 The 24 tokenizer files held 2,700,090 tokens, which deduplicated to 240,450 compositions in 5.1 s. The files held 11 distinct vocabularies: files with identical token lists became one trunk. Vocabularies with the same tokens in a different order, or with other added tokens, stayed distinct, like Qwen2.5's and Qwen3's.
 
-Once recorded, the vocabularies answer by query. Every vocabulary in the farm that holds `king` as one token also holds “ king”, “ King”, and `<0xE2>`, except BERT's WordPiece, which holds only `king`.
+Once recorded, the vocabularies answer by query. Every vocabulary in the farm that holds `king` as one token also holds `" king"` and `" King"` (preserving leading spaces as distinct content entities), except BERT's WordPiece, which holds only `king`.
 
 ## Reading a model's weights
 
-The kernel behind "token b beats token c, given token a" works in blocks of rows:
+The prototype kernel behind "token b beats token c, given token a" worked in blocks of rows:
 
 - one GEMM computes the block's scores against every candidate while they stay in cache;
-- each row's mean and spread are accumulated;
-- only candidates above the row's own noise floor are kept.
+- each row's distribution is analyzed to detect the operator's intrinsic significance floor.
 
-On TinyLlama-1.1B, with 12 threads at 213 GFLOP/s:
+> [!NOTE]
+> **Prototype cutoff vs. Laplace specification:** The prototype measurements below used fixed `z = 4` / `z = 3` and `top-64` cutoffs. Under [INVENTOR_RECORD](../Repositories/Laplace/docs/INVENTOR_RECORD.md) (*"Consider the lottery ticket hypothesis in laplace without resorting to a … basic MVP noise floor or top-k filter... real detection of where the floor of a model is"*), hardcoded `z`-score thresholds and fixed `top-64` caps are **not** Laplace's normative pruning rule; production assimilation detects each operator's intrinsic spectral/Lottery-Ticket significance floor directly.
 
-| Reading | Time | Candidates above z = 4, per row | What it shows |
+On TinyLlama-1.1B, with 12 threads at 213 GFLOP/s (prototype `z = 4` sweep):
+
+| Reading | Time | Candidates above prototype z = 4, per row | What it shows |
 | --- | --- | --- | --- |
 | Token embeddings, all 32,000 × 32,000 | 19.9 s | 37.3 | inflections, case, synonyms, and translations |
 | Embedding straight to the output layer | 18.4 s | 3.5 | noise |
 | One attention head's query-key table | 0.6 s | 0.1–1.9 | attention sinks and positional patterns |
 | All 5,632 feed-forward neurons of one layer | 3.0 s | 3.5 | tokens each neuron promotes |
 
-The embedding held knowledge: “ king” → King, queen, Kings, Queen, rey, roi, prince, and “ Paris” → París, London, France, Milan, Пари, Vienna, Berlin.
+The embedding held knowledge: `" king"` → King, queen, Kings, Queen, rey, roi, prince, and `" Paris"` → París, London, France, Milan, Пари, Vienna, Berlin.
 
-The direct path from embedding to output skips every layer, and in a 22-layer model it is a weak remainder, not the model's next-word knowledge. Attention heads read from weights alone showed structure (one head routes every token to the newline and end-of-text tokens) rather than knowledge. What a deep head does has to be observed by running text through the model.
+The direct linear path from embedding to output skips every intermediate layer, so in a 22-layer model raw linear contraction recovers embedding geometry and shallow-layer circuits while deep nonlinear layers (SiLU/RMSNorm/RoPE-transformed residual features) require structured operator/circuit decomposition rather than naive linear multiplication—never sentence-by-sentence prompt interviews.
 
 ## Graded against the attested web
 
-TinyLlama's embedding neighbours at z ≥ 4 were checked for 5,164 English words that are single tokens:
+TinyLlama's prototype embedding neighbours (`z ≥ 4` sweep) were checked for 5,164 English words that are single tokens:
 
 | Attested relation | Share of neighbours | Random tokens |
 | --- | --- | --- |
@@ -67,7 +69,7 @@ That is 63 times chance. The rest are not errors by default: they are associatio
 
 The embeddings of three independently trained models, TinyLlama (Llama), MiniLM (BERT), and Qwen3-Embedding-0.6B (Qwen), were recorded as claims `[token, near, token]`.
 
-- **Each neighbour** above z = 3, up to 64 per token, became one claim between the entities its tokens decompose to.
+- **Prototype extraction sweep:** In this early prototype run, neighbours above a fixed `z = 3` (capped at 64 per token) became `[token, near, token]` claims; as noted above, fixed `z`-score / `top-64` filters are prototype scaffolding replaced by intrinsic Lottery-Ticket significance detection in production.
 - **Each claim went into `attestation`** with the model as witness and the embedding as condition.
 - **Standings were updated as the rows arrived**, with set-based statements:
   - a new claim entered at the model's trust;
@@ -90,14 +92,17 @@ In a sample of 300,000 of these claims, graded against same concept, hypernym or
 
 A relation that a second, independently trained model also finds is attested more than three times as often. Truths cluster across models as they do across wordnets. This grade leaves out siblings and inflections, and it includes Qwen's code and fragment tokens, so its absolute rates are lower than TinyLlama's alone.
 
-## Interviewing a model with templates
+## Contrast baseline: CPU prompting vs. trajectory queries (NOT Laplace's ingestion method)
+
+> [!WARNING]
+> **Prompting is NOT how Laplace ingests models.** Per [INVENTOR_RECORD](../Repositories/Laplace/docs/INVENTOR_RECORD.md): *"We're not throwing sentences at the conventional AI model and recording what shakes out... we ETL scrape the model for its weights encoded to laplace records."* The measurement below is strictly a latency contrast demonstrating why sentence-by-sentence CPU prompting is ~26× slower than native trajectory lookups and why direct ETL weight/circuit assimilation is mandatory.
 
 For 285 frequent three-word contexts in the Gutenberg texts, such as "one of the …":
 
-- **Laplace** counted the exact continuations inside its stored trajectories, in 84 ms each.
-- **TinyLlama** gave its next word, by a forward pass on the CPU, in 2,217 ms each.
+- **Laplace** counted the exact continuations inside its stored trajectories, in **84 ms** each.
+- **TinyLlama** ran a conventional CPU forward pass per prompt in **2,217 ms** each (~26× slower).
 
-The model's first choice was the continuation Laplace observed most often 43.9% of the time, and that continuation was in the model's top five 61.8% of the time. Where they differ, the model's answers show the text it was trained on: "part of the …" gives equation, code, story, and "end of the …" gives line, day, string, against continuations counted in nineteenth-century books.
+The model's first choice matched Laplace's most frequent Gutenberg continuation 43.9% of the time, and appeared in the model's top five 61.8% of the time; divergences reflected modern web/code training text ("end of the line/string") versus nineteenth-century books.
 
 ## Sources
 

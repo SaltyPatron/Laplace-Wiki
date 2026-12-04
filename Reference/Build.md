@@ -8,7 +8,7 @@ Every Laplace build uses one compiler, one set of floating-point flags, and one 
 
 | Compiler | Flags | Why |
 | --- | --- | --- |
-| `icx` | `-fp-model=precise -ffp-contract=off -fno-fast-math -march=x86-64-v2 -Wno-overriding-option -O3` | `icx` defaults to `-fp-model=fast`; `precise` alone still fuses multiplies and adds into FMAs, which round once where two operations round twice, so contraction is turned off explicitly and compiler auto-dispatch (`-ax…`, `-xHost`) is never used |
+| `icx` | `-fp-model=precise -ffp-contract=off -fno-fast-math -march=x86-64-v2 -Wno-overriding-option -O3` | applied to deterministic identity, Tier-0 $S^3$ placement, and geometry kernels so `icx` does not fuse multiplies/adds or auto-dispatch (`-ax…`, `-xHost`); dense linear algebra (`Eigen`, `Spectra`, `MKL`) uses full hardware vectorization and multi-threading |
 | `gcc` | `-ffp-contract=off -fno-fast-math -march=x86-64-v2 -O3` | the cross-compiler determinism check |
 | per-ISA translation units | `-march=x86-64-v3` for `isa/scan_avx2.c`, `isa/row_avx2.c`, `isa/s3_avx2.c`, `isa/hilbert_bmi2.c`, `isa/dot_avx2.c`; `+ -mavxvnni` for `isa/dot_avxvnni.c`; `-march=x86-64-v4` for `isa/scan_avx512.c`, `isa/row_avx512.c`, `isa/dot_avx512.c`; `+ -mavx512vnni` for `isa/dot_avx512vnni.c` | explicit kernels compiled per ISA level in their own units and dispatched at run time by `lp_cpu_active()` (`cpu.c`) |
 
@@ -30,18 +30,21 @@ Generator: Ninja. Test presets `icx-release` and `gcc-release` run `ctest` with 
 
 | Repository | Target | Sources | Links | Needs |
 | --- | --- | --- | --- | --- |
-| Laplace-Native | `Laplace::laplace_static` (`liblaplace.a`), `Laplace::laplace` (`liblaplace.so` / `laplace.dll`) | `platform.c mem.c map.c wire.c mapped.c path.c cpu.c flags.c utf8.c identity.c sequence.c dag.c coord.c compose.c geometry.c follows.c consensus.c tier0.c tier0_map.c geom4d.c s3.c pull.c highway.c perfcache.c trust.c dot.c realize.c bench.c json.c` + `isa/*` | `BLAKE3::blake3`, `Laplace::math`, `m pthread` | |
-| Laplace-Native | `Laplace::text` (`laplace_text`) | `text.c ids.c` | `laplace_static`, ICU | ICU 78 at `$LAPLACE_ICU_DIR` |
-| Laplace-Native | `Laplace::model` (`laplace_model`) | `rowsig.c knn.c` | `MKL::MKL`, `OpenMP::OpenMP_C` | oneAPI MKL + OpenMP |
-| Laplace-Native | `Laplace::linalg` (`laplace_linalg`) | `linalg.cpp` | scalar fixed-blocking Eigen + Spectra | `$LAPLACE_EIGEN_DIR`, `$LAPLACE_SPECTRA_DIR` |
+| Laplace-Native | `Laplace::laplace_static` (`liblaplace.a`), `Laplace::laplace` (`liblaplace.so` / `laplace.dll`) | `src/core/*.c`, `src/codecs/*.c`, `src/consensus/*.c`, `src/geom/*.c`, `src/os/*.c`, `src/text/{flags,highway}.c`, `src/isa/*.c` | `BLAKE3::blake3`, `Laplace::math`, `m pthread` | |
+| Laplace-Native | `Laplace::text` (`laplace_text`) | `src/text/{text,ids,utf8,decimal}.c` | `laplace_static`, ICU | ICU 78 at `$LAPLACE_ICU_DIR` |
+| Laplace-Native | `Laplace::model` (`laplace_model`) | `src/linalg/{rowsig,knn}.c` | `MKL::MKL`, `OpenMP::OpenMP_C` | oneAPI MKL + OpenMP |
+| Laplace-Native | `Laplace::linalg` (`laplace_linalg`) | `src/linalg/linalg.cpp` | vectorized, multi-threaded Eigen + Spectra | `$LAPLACE_EIGEN_DIR`, `$LAPLACE_SPECTRA_DIR` |
 | Laplace-Native | `Laplace::math` (`lp_crmath` alias) | CORE-MATH binary64 functions under libm names | | `$LAPLACE_COREMATH` + `Laplace-Operations/math` |
 | Laplace-Native | `blake3` | BLAKE3 C and SSE2/SSE4.1/AVX2/AVX-512 assembly | | `$LAPLACE_BLAKE3_DIR` |
 | Laplace-Native | `csharp_bindings`, `csharp_package` | AST-generated `LaplaceNative.g.cs` + `Laplace.Native.Interop` NuGet (`win-x64` / `linux-x64`) | `laplace` | `node`, `dotnet` |
 | Laplace-postgres | `laplace_pg` (`laplace.so` / `laplace.dll`) | `src/*.c` + `sql/laplace.sql.in`, `api.sql`, `operations.sql`, `path_set_match.sql` | `find_package(LaplaceNative CONFIG REQUIRED)` (`Laplace::laplace_static`, `Laplace::text`) | `pg_config` of the target server; emits install SQL and `laplace.reconcile.sql` |
-| Laplace-Engine | `laplace_engine` (`laplace`) | `src/*.c` | `find_package(LaplaceNative CONFIG REQUIRED)` (`Laplace::text`, `Laplace::laplace_static`, `Laplace::math`, `Laplace::model`), `BLAKE3::blake3`, `ts_runtime`, `pq`, `OpenMP::OpenMP_C`, `z dl m pthread` | libpq at `$LAPLACE_PG_DIR`, tree-sitter runtime at `$LAPLACE_TREESITTER` |
-| Laplace-MCP | `lpm`, `Laplace.Modular.Web` | `native/*.c`, `web/` | `find_package(LaplaceNative CONFIG REQUIRED)`, libpq, .NET | `laplace` CLI, `tier0.bin`, `highway.bin` |
+| Laplace-Engine | `laplace_engine` (`laplace`) | `src/{chess,codecs,core,db,forward,ingest,model}/*.c` | `find_package(LaplaceNative CONFIG REQUIRED)` (`Laplace::text`, `Laplace::laplace_static`, `Laplace::math`, `Laplace::model`), `BLAKE3::blake3`, `ts_runtime`, `pq`, `OpenMP::OpenMP_C`, `z dl m pthread` | libpq at `$LAPLACE_PG_DIR`, tree-sitter runtime at `$LAPLACE_TREESITTER` |
+| Laplace-MCP | `lpm`, `Laplace::http` | `native/*.c` | `find_package(LaplaceNative CONFIG REQUIRED)`, libpq | `laplace` CLI, `tier0.bin`, `highway.bin` |
+| Laplace | `app/Laplace.slnx`, `web/` | .NET thin host (`/v1/*`, auth, billing/royalties) + unified product Web UI (`Laplace/web`) | `Laplace.Native.Interop`, `LaplaceEngine` | PostgreSQL 18 + `laplace` extension |
 
 ## Commands
+
+Linux (`hart-server`, `/repos/src` → `/repos/build/<repo>/icx-release`):
 
 ```sh
 source /repos/src/Laplace-Operations/laplace.env
@@ -58,6 +61,14 @@ cd $LAPLACE_SRC/Laplace-Operations
 
 # the grammars the recipes read
 tools/build_grammars.sh [/vault/Data/TreeSitter] [$LAPLACE_GRAMMARS]
+```
+
+Windows (`HART-DESKTOP`, `E:\Repositories\Laplace` → `D:\Libraries\build\Laplace\<repo>\icx-release`):
+
+```powershell
+pwsh Laplace-Operations/laplace.ps1 components -Target desktop
+pwsh Laplace-Operations/laplace.ps1 deploy -Target desktop
+pwsh Laplace-Operations/laplace.ps1 verify -Target desktop -Installed
 ```
 
 `build_grammars.sh` finds every `src/parser.c` under the grammar root, reads the grammar's name from its `tree_sitter_<name>` symbol, compiles it with `$CC` (default `icx`) at `-O2 -fPIC -shared` together with `src/scanner.c` when present, into `libtree-sitter-<name>.so`, and skips a grammar whose library and inputs match its stamp. A grammar that fails to compile is reported and its library removed.
@@ -92,4 +103,4 @@ It takes a lock per database in `$LAPLACE_LOCKS` and leaves with exit 3 while an
 
 `ctest` in Laplace-Native runs, each against the tier 0 at `LAPLACE_TIER0`: `identity`, `geometry`, `coord`, `follows`, `consensus`, `shape`, `pull`, `flags`, then `follows_scalar`, `follows_sse2`, `follows_avx2` with `LAPLACE_ISA` set to each level, and `text` when ICU is present. What each checks is in [Checks](Checks.md#the-native-tests). The `icx` and `gcc` builds must both pass; both reproduce the prototype's tier-0 IDs and Hilbert values.
 
-The extension's, the Engine's and the MCP's own CI build them and run only checks that need no database. Their database checks run after the deployment, against the deployed database: [Checks](Checks.md#the-database-checks).
+Component CI runs native unit tests, contract gates, and isolated fresh-DB DDL/install checks; live deployment qualification runs after deployment against the populated `laplace` database: [Checks](Checks.md#the-database-checks).

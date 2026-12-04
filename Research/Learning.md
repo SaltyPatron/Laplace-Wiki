@@ -6,8 +6,8 @@ Numbers marked measured come from a local script; everything else is from the so
 
 ## Rating one matchup at a time
 
-- Glickman's Glicko paper says a rating period "could be as short as one minute", with ratings then "updated on a game-by-game basis", and recommends a deviation floor of about 30 for frequent competitors. The Glicko-2 paper leaves period length to the administrator.
-- Lichess updates Glicko-2 after every game, treating each game as its own rating period, and grows deviation with elapsed time instead (0.21436 periods per day, so deviation rises from 60 to 110 over a year of inactivity). It clamps deviation to [45, 500], caps volatility at 0.1, and uses τ = 0.75.
+- Glickman's Glicko paper says a rating period "could be as short as one minute", with ratings then "updated on a game-by-game basis", and recommends a deviation floor of about 30 for frequent competitors. In Laplace, witness series fold **inline** (`lp_attest_series`) rather than delaying consensus updates to offline batch rating periods.
+- For comparison, Lichess updates player Glicko-2 after every chess game, growing player deviation with calendar idle time (0.21436 periods per day, clamping deviation to [45, 500], capping volatility at 0.1, τ = 0.75). That calendar-time decay models human chess-player skill drift—it is distinct from Laplace's factual claim `consensus`, where attested facts do not decay simply because calendar days pass.
 - Measured, with a reimplementation that reproduces Glickman's worked example:
   - Replaying the same 2,000-game log gave bit-identical ratings: per-matchup updates are deterministic for a given order.
   - Order matters, and recent results weigh most: ten games against a 1500-rated opponent end at 1452 in the order WWWWWLLLLL and at 1548 in the order LLLLLWWWWW.

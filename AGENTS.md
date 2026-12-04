@@ -1,6 +1,6 @@
 # Laplace-Wiki
 
-Laplace documentation lives in this repository. Start at [README.md](README.md). Global agent operational rules and the active 4-Batch finish program live in `Laplace-Operations/agents/AGENTS.md`.
+Laplace documentation lives in this repository. Start at [README.md](README.md). Global agent operational rules live in `Laplace-Operations/agents/AGENTS.md`.
 
 > [!IMPORTANT]
 > **Truth order when reading this repository:**

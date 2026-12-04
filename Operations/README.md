@@ -23,19 +23,18 @@ Development builds and tests may run locally. CI uses the existing designated
 runner hosts; routine cleanup or deployment must not provision replacement
 runners on the desktop.
 
-No Linux CI job runs on a GitHub-hosted image. Each repository's Linux jobs run
-on its own runner on hart-server (`agents.sh`), as the unprivileged runner
-account: no root, no container runtime, tools from the host or the runner's tool
-cache, fixtures under the runner's temp directory. The jobs still on
-GitHub-hosted images are the ones no existing runner can take:
+Hardware-dependent and deployment-integrated Linux CI jobs run on self-hosted
+runners on `hart-server` (`agents.sh`) under the unprivileged runner account,
+using the installed toolchain and live staging environment. Standard Linux
+GitHub-hosted runners and container images remain available for isolated build,
+contract, and fresh-DDL/install checks that do not require the staging host.
+Windows jobs run on GitHub-hosted Windows runners until a self-hosted Windows
+runner is provisioned:
 
-- Windows jobs, until a self-hosted Windows runner exists: in `Laplace`,
-  `ci-contract.yml` (Windows native package integrity and the Windows leg of the
-  authenticated CLI transport) and `windows-operations.yml`; in
-  `Laplace-Operations`, the `windows-backup` job of `deployment-contracts.yml`.
-- `Laplace-UCI` `build.yml` (Linux and Windows legs): the repository has no
-  runner. A person declares it in `LAPLACE_REPOS` (`laplace.env`) and runs
-  `sudo ./agents.sh Laplace-UCI` on hart-server before its Linux leg can move.
+- In `Laplace`: `ci-contract.yml` (Windows native package integrity and the
+  Windows leg of the authenticated CLI transport) and `windows-operations.yml`.
+- In `Laplace-Operations`: the `windows-backup` job of `deployment-contracts.yml`.
+- In `Laplace-UCI`: `build.yml` (Linux and Windows legs).
 
 Setup owns privileged prerequisites, users, permissions, packages, IIS topology,
 service installation and host configuration. The existing setup scripts compare
@@ -45,11 +44,12 @@ components, updates installed IIS applications, services and endpoints, applies
 required migrations, and verifies the installed result. Ordinary redeployment
 must not require a new privileged physical-path or account change.
 
-Configured editor MCP clients use the deployed authenticated HTTP endpoints.
-Local CLI and stdio modes remain available for explicit local use and testing;
-they do not establish that the configured HTTP integration works. The native
-and monorepo MCP catalogs are separate surfaces; see the
-[native MCP client contract](https://github.com/SaltyPatron/Laplace-Wiki/blob/main/Repositories/Laplace-MCP/docs/API.md#deployed-clients).
+Configured editor MCP clients use the deployed authenticated HTTP endpoints
+backed by the single native substrate (`Laplace-Native` + `Laplace-postgres` +
+`Laplace-Engine`). Local CLI and stdio modes remain available for explicit local
+use and testing; they do not establish that the configured HTTP integration
+works. See [Laplace-MCP](../Reference/Laplace-MCP.md) for the MCP surface and
+client contract.
 
 ## Completion evidence
 

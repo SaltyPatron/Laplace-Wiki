@@ -1,8 +1,9 @@
 # Chess
 
-Glicko-2 ratings computed from observed chess games alone, one game at a time in the order the games were played, predicted over-the-board results better than the official ratings once each player entered at an attested rating. Fitted instead over each player's whole history by played date, with the stated ratings as observations, they predicted as well and came out the same in any order the games arrived in.
+Prototype measurements comparing per-game Glicko-2 and offline Whole-History Rating on historical PGN chess player ratings, kept strictly separate from Laplace's live Glicko-2 claim consensus over game-altitude board-state trajectories.
 
-Every number on this page was measured with a prototype script on the local chess corpus.
+> [!NOTE]
+> **Player ratings ≠ Laplace claim consensus ([INVENTOR_RECORD](../Repositories/Laplace/docs/INVENTOR_RECORD.md)):** Every measurement on this page comes from offline Python prototype scripts evaluating **human chess-player Elo/Glicko/WHR rating estimation** from PGN game headers. Per the inventor's law (*"the chess player ratings are not glicko-2 scores... conflation of Laplace Glicko-2 vs chess ELO"*), player ratings are player-bound observations—never conflated with Laplace's live inline Glicko-2 `consensus` (`lp_attest_series`) over game-altitude `[P0, P1, …, Pn]` board-state trajectories, and Laplace does not replace live series consensus with global offline Whole-History Rating (WHR) re-solves or Stockfish move distillation.
 
 ## The corpus
 
@@ -45,7 +46,7 @@ With each player entering at their first attested rating (the platform or FIDE r
 
 ## Order-free ratings
 
-The replay above depends on the order the games are rated in. Ingested in any other order, Glicko-2 gives other ratings, so a game that arrives late, whether it was played earlier or later than the games already rated, cannot simply be added. A second prototype rated the same players so that the order does not matter, with and without the ratings the games state.
+Offline Whole-History Rating (WHR) was tested in Python scripts as a player-rating experiment over historical PGN player pools (not as a replacement for Laplace's live claim `consensus`):
 
 ### Method
 
@@ -118,9 +119,9 @@ The 175,178 training games were rated in the order they were played, in three sh
 
 ### What this does not settle
 
-- Inferred, not measured: intrinsic estimates would carry weight only over many games a player. Regan and Haworth fitted thousands of turns per rating level; one game gave a median of 23 scored turns.
+- Inferred, not measured: intrinsic Stockfish move-error estimates carry high per-game variance (median 23 scored turns) and are not part of Laplace's substrate chess engine.
 - Inferred, not measured: the stated Elo being worth a deviation of 200 rather than 50 says the header is a lagging, monthly witness of a player's strength on the day, not that it is wrong.
-- Whether a player's rating over time is a quantity of its own, solved over a whole history, or the standing of a claim played first in, first out, is open: [30. Conflicts](../Sequence/Conflicts.md) R4.
+- **Architectural boundary ([30. Conflicts](../Sequence/Conflicts.md) R4, K1):** Human player Elo / FIDE ratings and engine-ladder Elo (`fastchess` + `Ordo`) are strictly separate from Laplace's live Glicko-2 `consensus` over game-altitude `[P0, P1, …, Pn]` trajectories; global offline WHR re-solves do not replace live inline series consensus.
 
 ## Sources
 

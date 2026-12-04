@@ -24,7 +24,7 @@ Compressed payloads (deflate in PNG and ZIP, LZW in GIF, Huffman coding in JPEG 
 | [preflate](https://github.com/deus-libri/preflate) | deflate (PNG, ZIP, gzip) | decoded data plus a diff of the encoder's choices | bit-exact reconstruction |
 | precomp | GIF, and deflate | decoded indices plus where codes differ | bit-exact reconstruction |
 
-Formats with Huffman or arithmetic coding re-encode exactly from their decoded symbols. LZ-family formats (deflate, LZW) need the stored diff. For lossy codecs, pixels or samples cannot rebuild the exact bytes; every tool keeps the quantized coefficients as the stored content, and decoded pixels are derived from them. No open bit-exact tool was found for AAC, H.264, or AV1.
+Formats with Huffman or arithmetic coding re-encode exactly from their decoded symbols. LZ-family formats (deflate, LZW) need the stored diff. For lossy codecs (JPEG, MP3), external recompression tools keep quantized coefficients solely to re-encode exact container bytes; in Laplace, those codec-specific coefficients are **packaging/reconstruction metadata only**—never canonical image content. Canonical image content always decomposes into universal compositional pixels (`[[2,5,5],[2,5,5],[2,5,5]]`, [INVENTOR_RECORD](../Repositories/Laplace/docs/INVENTOR_RECORD.md)) so a PNG and JPEG of the same image converge on identical content entities. No open bit-exact tool was found for AAC, H.264, or AV1.
 
 ## PNG, measured
 
@@ -40,29 +40,30 @@ A prototype PNG recipe decomposed each file into a metadata tree (every chunk, t
 
 Most images needed 8 to 200 bytes of reconstruction data; one large RGBA image needed 78,637 bytes, 21% of its compressed size. Plain zlib re-compression reproduced only 5 of the 26 files exactly.
 
-## Storage, measured
+## Storage experiments (prototype)
 
-The same 26 PNGs, stored as Laplace records instead of files, counting only unique compositions (pixel values come from the perf-cache and are never stored):
+The same 26 PNGs were measured under two prototype storage layouts:
 
 | Representation | Bytes | Relative to the PNG files |
 | --- | --- | --- |
 | The PNG files | 461,961 | 1× |
-| Rows of pixel references, 32 bytes per path vertex | 45,512,320 | 98.5× |
-| 2D quadtree (quadrants down to 8×8 patches) with pixel values packed 8 per vertex | 5,187,536 | 11.2× |
+| Rows of canonical 128-bit pixel references, 32 bytes per path vertex | 45,512,320 | 98.5× |
+| Non-canonical prototype experiment: 2D quadtree packing 8 raw pixel values per vertex in place of 128-bit IDs | 5,187,536 | 11.2× |
 
-Deduplicating two-dimensional structure at the highest tier, and storing perf-cache values in place of their 128-bit references, cut storage by 8.8 times. What remains is these images' unique content: gradients and noise that do not repeat, which deflate compresses statistically.
+> [!WARNING]
+> **Non-canonical prototype shortcuts (NOT Laplace's trajectory contract):** Packing raw pixel values directly into geometry vertices *in place of* 128-bit BLAKE3 child IDs violates the universal mantissa-packed trajectory contract (`physicality.path` vertices always carry 128-bit child `lp_id`s + `M` metadata so every modality shares identical GIN containment and Merkle DAG indexing). Likewise, storing raw quantized JPEG DCT coefficients below as canonical leaf content prevents PNG and JPEG versions of the same image from ever sharing content hashes; canonical images decompose to compositional pixel entities (`255 → ['2','5','5']`), keeping any codec-specific DCT/deflate sidecar strictly in file-packaging metadata.
 
-For natural photographs, the quantized DCT coefficients a byte-exact JPEG recipe stores were deduplicated across COCO 2017's validation set, as a per-component quadtree over 8×8 blocks:
+For comparison, quantized JPEG DCT coefficient block repetition was also measured across COCO 2017's validation set (packaging-layer measurement only, not canonical image content):
 
 | Measure | 200 photos | 5,000 photos |
 | --- | --- | --- |
 | JPEG bytes | 32 MB | 815 MB |
-| 8×8 blocks that are new | 84.8% | 78.8% |
+| 8×8 DCT blocks that are new | 84.8% | 78.8% |
 | 16-pixel regions that are new | 95.1% | 94.9% |
 | 1024-pixel regions that are new | 99.2% | 98.7% |
-| Stored as records, relative to the JPEG files | 12.2× | 11.7× |
+| Stored as DCT packaging records, relative to the JPEG files | 12.2× | 11.7× |
 
-The unique leaf coefficients for the 5,000 photos are 3,125 MB raw and 1,314 MB with LZ4. Sharing grows with the collection at the block level, where flat and simple blocks repeat after quantization; regions of 16 pixels and larger stay 95–99% unique. No exact duplicate files were found in the set.
+The unique DCT packaging blocks for the 5,000 photos are 3,125 MB raw and 1,314 MB with LZ4. Sharing grows with the collection at the block level, where flat and simple blocks repeat after quantization; regions of 16 pixels and larger stay 95–99% unique. No exact duplicate files were found in the set.
 
 ## Code, measured
 

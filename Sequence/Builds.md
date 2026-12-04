@@ -11,7 +11,7 @@ PostgreSQL, Laplace-Native, Laplace-postgres, and Laplace-Engine are built in th
 ### 3.1 Build PostgreSQL
 
 - **In:** the PostgreSQL 18 source, `icx`, ICU, OpenSSL, LZ4, zstd, liburing.
-- **Do:** configure with `--with-icu --with-ssl=openssl --with-lz4 --with-zstd --with-liburing CC=icx CXX=icpx` into its own prefix such as `/usr/local/pgsql`; build the server and contrib; install both. The contrib modules include `pg_stat_statements`, `auto_explain`, and `pg_buffercache`, which Laplace uses for observability. PostgreSQL is built with `icx` so that the server and the extensions share one compiler: extensions built with PGXS take their flags from the compiler PostgreSQL was built with, and a gcc-built server hands `icx` flags it rejects.
+- **Do:** install PostgreSQL 18 (built from source with `--with-icu --with-ssl=openssl --with-lz4 --with-zstd --with-liburing CC=icx CXX=icpx` into a dedicated prefix such as `/usr/local/pgsql`, or from matching system packages) along with contrib modules `pg_stat_statements`, `auto_explain`, and `pg_buffercache` for observability. `Laplace-postgres` builds with CMake against `pg_config` (not PGXS), so it compiles with `icx` directly regardless of how PostgreSQL was built.
 - **Out:** the server, its `pg_config`, and its library and extension directories.
 - **From:** [Builds: PostgreSQL](../Operations/Builds.md#postgresql).
 

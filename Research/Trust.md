@@ -132,7 +132,7 @@ Measured with the evaluation framework used on [Semantics Experiments](Semantics
 
 The sentence's context is intersected with that record set. Every shared record is weighted by the role trust of the context word, by its informativeness from Gutenberg container counts, and by its strand, and is added to the candidate's log prevalence.
 
-- The part of speech, dependency relation, and syntactic link of every word came from a UD parse of SemCor and the test sets by [Stanza](https://stanfordnlp.github.io/stanza/), an outside witness. It parsed 72 sentences per second on a GTX 1080 Ti, and 7 per second on six CPU threads.
+- In this one-off historical benchmark harness, part-of-speech and dependency tags were generated externally by Python's [Stanza](https://stanfordnlp.github.io/stanza/) parser (72 sentences/s on a GTX 1080 Ti, 7/s on six CPU threads). Stanza/Python/GPU parsing is **not** a Laplace runtime or ingestion dependency ([INVENTOR_RECORD](../Repositories/Laplace/docs/INVENTOR_RECORD.md): zero GPU and zero Python runtime requirement; Laplace reads and parses natively in C).
 - Weights were fitted by coordinate ascent on SemCor, split by document: prevalence and co-occurrence came from the even documents, and accuracy was measured on 36,410 instances from the odd ones.
 - The four test sets were then scored once, with prevalence from WordNet's counts and co-occurrence from all of SemCor.
 
@@ -156,7 +156,7 @@ The fitted weights, each divided by the largest in its group:
 | VERB, ADV, ADP, PART | 0.5 |
 | PRON, DET, CCONJ, PUNCT | 0.25 |
 | SCONJ | 0.05 |
-| AUX | 0 |
+| AUX *(overfitted benchmark artifact — do NOT mute to 0 in Laplace)* | 0 |
 
 | Syntactic link to the target word | Fitted role trust |
 | --- | --- |
@@ -164,7 +164,7 @@ The fitted weights, each divided by the largest in its group:
 | Another dependent of the same head | 0.5 |
 | Anywhere else in the sentence | 0.25 |
 
-- Function words pull a quarter as hard as content words, or not at all. Words attached to the target pull four times as hard as words elsewhere in the sentence.
+- In this single English WSD coordinate-ascent fit, content words pulled roughly 4× harder than function words and syntactically attached words pulled 4× harder than distant words. However, hardcoding UD-tag muting such as `AUX = 0` is an overfitted single-benchmark artifact—not a normative Laplace rule (just as noted above for `not`, hard-zeroing auxiliaries drops tense, modality, and negation; Laplace uses continuous trajectory salience `laplace_salience` and contextual trajectories across all attestations rather than hardcoding UD-tag zeroing, [INVENTOR_RECORD](../Repositories/Laplace/docs/INVENTOR_RECORD.md)).
 - With part of speech and link in place, per-relation and per-lexname weights scattered around their starting value and did not improve held-out accuracy.
 - Nearly all of the gain came from SemCor's co-occurrence observations. Definitions, members, and relations alone added 0.1.
 - Raw overlaps had to be normalized by the size of each record set, as cosine similarity normalizes a dot product. Unnormalized, a sense with more records shared something with every sentence: definition overlap at a weight of 0.001 lowered accuracy by 1.3 points. Co-occurrence had to count against a sense as well as for it, for every context word, rather than only for shared words.

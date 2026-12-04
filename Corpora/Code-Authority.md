@@ -1,10 +1,10 @@
 # Code authority
 
-The `cpython`, `docs`, `postgres`, and `runtime` upstream reference checkouts are queued for declarative `.recipe`, Tree-sitter AST, `.git` Merkle DAG, and compiler/LSP symbol-witness admission (`Batch 2`/`Batch 3`, `Laplace#894`), attesting authoritative language grammars, SQL command specifications, and standard-library API contracts over canonical AST declarations.
+The `cpython`, `docs`, `postgres`, and `runtime` upstream reference checkouts attest authoritative language grammars, SQL command specifications, and standard-library API contracts over canonical Tree-sitter AST declarations and `.git` Merkle DAG history.
 
-## Source & `Batch 3` admission queue
+## Source
 
-Upstream canonical source and specification checkouts—Python (`cpython`), .NET/C# language and API documentation (`docs`) plus runtime implementation (`runtime`), and PostgreSQL (`postgres`)—are queued for curated source admission alongside native `.git` commit-DAG and compiler/LSP symbol witnessing in `Batch 3` (`Laplace#894`, extending the grammar-and-declaration pipeline already active for [Code corpus](Code-Corpus.md)). Each upstream project forms its own corpus witness trunk (`class StandardsDerived` / `AcademicCurated`).
+Upstream canonical source and specification checkouts—Python (`cpython`), .NET/C# language and API documentation (`docs`) plus runtime implementation (`runtime`), and PostgreSQL (`postgres`)—are admitted through the same Tree-sitter AST, `.git` commit-DAG, and compiler/LSP symbol-witness pipeline active for [Code corpus](Code-Corpus.md). Each upstream project forms its own corpus witness trunk (`class StandardsDerived` / `AcademicCurated`).
 
 Under the Recording Law ([26. Code](../Sequence/Code.md)):
 
@@ -13,7 +13,7 @@ Under the Recording Law ([26. Code](../Sequence/Code.md)):
 
 ## Publisher record format
 
-| Artifact | Structure | Target Laplace semantics | Upstream reference |
+| Artifact | Structure | Laplace semantics | Upstream reference |
 | --- | --- | --- | --- |
 | Python & C# language reference (`cpython/Doc/reference/*.rst`, `docs/docs/csharp/language-reference/**`) | reStructuredText / Markdown + YAML frontmatter & EBNF grammar productions | Hierarchical section, grammar production, and normative prose trajectories under the language authority's trunk | [Python Language Reference](https://docs.python.org/3/reference/index.html); [C# Language Reference](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/) |
 | PostgreSQL command & catalog reference (`postgres/doc/src/sgml/ref/*.sgml`, `reference.sgml`) | DocBook `<refentry>` (`refentrytitle`, `manvolnum`, `refmiscinfo`, `refname`, `refpurpose`, `refsynopsisdiv`, `refsect1`) | Structured SQL command synopsis, parameter definitions, and behavioral guarantees linked to SQL AST constructs | [PostgreSQL SQL Commands](https://www.postgresql.org/docs/current/sql-commands.html) |

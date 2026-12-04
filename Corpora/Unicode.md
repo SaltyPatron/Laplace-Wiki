@@ -2,13 +2,13 @@
 
 The Unicode Character Database attests everything the standard says of a code point, the flat XML is the record of it, and the property files add only what the XML does not carry.
 
-Unicode is Tier 0, the floor of the entire Merkle DAG: [Atoms](../Storage/Atoms.md) places all 1,114,112 Unicode scalar values onto the $S^3$ shell (`tier0.bin`) and packs fixed deterministic character properties into the 256-bit `tier0.flags` ROM ([Research: Unicode](../Research/Unicode.md)). This page specifies what `unicode` attests during corpus ingestion: properties not already answered directly from `tier0.flags`, multi-codepoint decompositions and sequences, confusables, IDNA tables, and UTS #51 emoji names, versions, and palette hierarchies.
+Unicode is Tier 0, the floor of the entire Merkle DAG: [Atoms](../Storage/Atoms.md) places all 1,114,112 Unicode scalar values onto the $S^3$ shell (`tier0.bin`) and packs fixed deterministic character properties into the 256-bit `tier0.flags` ROM ([Research: Unicode](../Research/Unicode.md)). Per the inventor's law ([INVENTOR_RECORD](../Repositories/Laplace/docs/INVENTOR_RECORD.md): the same decomposer builds both the mmap'd perf-cache and the database records), hot-path execution reads `tier0.bin` / `tier0.flags` in $O(1)$ while the same decomposer records core Unicode properties (`[A, General_Category, Lu]`), multi-codepoint decompositions and sequences, confusables, IDNA tables, and UTS #51 emoji names, versions, and palette hierarchies in the database so UI, SQL, and graph walks see the complete Unicode record.
 
 ## Source
 
 | Source | Witness | Trust class | After | Root | Recipes |
 | --- | --- | --- | --- | --- | --- |
-| `unicode` | `Unicode Character Database` source trunk | class `StandardsDerived` (prior `0.95`) | nothing: first in [`recipes/order`](https://github.com/SaltyPatron/Laplace-Engine/blob/main/recipes/order) | `UCD/Public/UCD/latest` | [`recipes/unicode/`](https://github.com/SaltyPatron/Laplace-Engine/tree/main/recipes/unicode) |
+| `unicode` | `Unicode Character Database` source trunk | class `StandardsDerived` (normative Tier-0 standard; never capped below agent documentation) | nothing: first in [`recipes/order`](https://github.com/SaltyPatron/Laplace-Engine/blob/main/recipes/order) | `UCD/Public/UCD/latest` | [`recipes/unicode/`](https://github.com/SaltyPatron/Laplace-Engine/tree/main/recipes/unicode) |
 
 Every file shares the single `Unicode Character Database` witness trunk. Hexadecimal code points and sequences (`0041`, `231A..231B`, `1F468 200D 1F4BB`) resolve directly to the canonical Tier-0 atoms or multi-atom UTF-8 compositions they denote (`codepoints`, `range`), and empty property values attest nothing.
 
@@ -19,7 +19,7 @@ Every file shares the single `Unicode Character Database` witness trunk. Hexadec
 | Piece | Laplace reads it as | Attestation recorded | Specification |
 | --- | --- | --- | --- |
 | `<char cp="0041" ...>`, `<reserved>`, `<noncharacter>`, `<surrogate>` | Tier-0 atom (`cp`) or `[first-cp, last-cp]` range | subject | [UAX #42, §4.4.1](https://www.unicode.org/reports/tr42/) |
-| Properties materialized in `tier0.flags` (`gc`, `bc`, `ccc`, `dt`, `nt`, `sc`, `blk`, `age`, `ea`, `lb`, `GCB`, `WB`, `SB`, binary flags) | served in $O(1)$ from mmap'd `tier0.flags` (`perfcache`), not duplicated as rows | read directly from `tier0.flags` | [UAX #44](https://www.unicode.org/reports/tr44/) |
+| Core UCD properties (`gc`, `bc`, `ccc`, `dt`, `nt`, `sc`, `blk`, `age`, `ea`, `lb`, `GCB`, `WB`, `SB`, binary flags) | materialized in mmap'd `tier0.flags` for $O(1)$ hot-path execution **and** recorded in the database by the same decomposer so UI, SQL, and graph walks traverse them directly | `[A, General_Category, Lu]`, `[A, Script, Latn]`, etc. (aliased via `PropertyAliases.txt` and `PropertyValueAliases.txt`) | [UAX #44](https://www.unicode.org/reports/tr44/) |
 | Remaining attributes (`na`, `na1`, `nv`, `scx`, `JSN`, Unihan `k*` properties) | attested of the code point or range | `[A, Name, LATIN CAPITAL LETTER A]` (aliased via `PropertyAliases.txt`) | [UAX #44](https://www.unicode.org/reports/tr44/), [UAX #38](https://www.unicode.org/reports/tr38/) |
 | Code-point mapping attributes (`dm`, `lc`, `tc`, `uc`, `cf`, `scf`, `bmg`, `bpb`, `FC_NFKC`, `NFKC_CF`, `EqUIdeo`, ...; `#` = self) | decoded from hex to the target character/sequence entity | `[Å, Decomposition_Mapping, …]` | [UAX #42, §4.4.2](https://www.unicode.org/reports/tr42/) |
 | `<name-alias>`, `<named-sequence>`, `<standardized-variant>`, `<cjk-radical>`, `<block>` | character aliases, named/variant code-point sequences, CJK radicals, and named blocks | attested on the atom, sequence, radical, or block | [UAX #42, §4.4.3–4.4.8](https://www.unicode.org/reports/tr42/) |

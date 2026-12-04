@@ -172,7 +172,7 @@ Using a Hilbert key in PostgreSQL:
 
 1. Quantize each 4D coordinate to p bits: 4 × 16 bits fit a `bigint`, and 4 × 32 bits fit 128 bits.
 2. Compute the Hilbert index in C.
-3. Store it as a btree key, and `CLUSTER` or load in key order so that BRIN-4D and GiST pages are spatially coherent.
+3. Store it as a B-tree key and insert or load batches in Hilbert order so that BRIN-4D and GiST pages stay spatially coherent without blocking live traffic (never run PostgreSQL `CLUSTER` on live Laplace tables, as `CLUSTER` takes an `ACCESS EXCLUSIVE` offline lock and rewrites the entire heap).
 4. Answer a range query by decomposing the box into Hilbert intervals, then rechecking exactly.
 
 PostGIS already sorts geometry by a Hilbert key of the bounding-box centre (`gserialized_cmp`, `geometry_sortsupport`), in 2D only.

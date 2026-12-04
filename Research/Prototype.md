@@ -56,16 +56,19 @@ word segment = [grapheme | codepoint ...] ; grapheme = [codepoint ...] when it h
 
 Two of the 195 files, `moby_dick.txt` and `mobydick.txt`, are the same content, so they share one trunk. In total there are 2,800,910 compositions and 82,342,657 path vertices after run-length encoding.
 
-## Store
+## Store (early prototype layout — superseded)
 
-| Table | Rows |
+> [!NOTE]
+> **Prototype-only schema & load shortcuts:** The prototype below used two extra side lookup tables (`source`, `entity_stats`) and loaded into `UNLOGGED` tables before building keys/indexes and running `SET LOGGED`. Production Laplace strictly enforces the **4 persistent substrate tables** (`entity`, `physicality`, `attestation`, `consensus` — zero side lookup tables like `source` or `entity_stats`, [INVENTOR_RECORD](../Repositories/Laplace/docs/INVENTOR_RECORD.md)) and keeps tables `LOGGED` with live indexes throughout ingestion.
+
+| Prototype table | Rows |
 | --- | --- |
 | `entity`: ID, real coordinate (POINT ZM), tier, Hilbert value | 3,915,022 |
 | `physicality`: path geometry ZM, keyed to its entity | 3,915,022 |
-| `source`: trunk, origin, format, size, content hash | 195 |
-| `entity_stats`: containers and occurrences | 2,802,943 |
+| `source` *(prototype-only; retired in 4-table substrate)*: trunk, origin, format, size, content hash | 195 |
+| `entity_stats` *(prototype-only; retired in 4-table substrate)*: containers and occurrences | 2,802,943 |
 
-- Loading took 40 s. Building the keys and indexes took 4 minutes 47 seconds, including converting the tables to logged.
+- In this offline test bench, raw loading took 40 s and post-load key/index creation + `SET LOGGED` took 4 minutes 47 seconds (a one-shot scratch-bench shortcut, not how live ACID Laplace ingests).
 - The database is 4.0 GB: `entity` 951 MB and `physicality` 2.8 GB.
 - Indexes:
   - the primary keys and the physicality → entity foreign key;

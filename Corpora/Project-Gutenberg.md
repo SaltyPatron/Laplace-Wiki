@@ -8,7 +8,7 @@ Five sources in [`recipes/order`](https://github.com/SaltyPatron/Laplace-Engine/
 
 | Source | Witness | Trust class | After | Files | Recipes |
 | --- | --- | --- | --- | --- | --- |
-| `project-gutenberg` | Observed literary/prose works (edition metadata attested under Gutenberg wrapper recipe in `Batch 2`) | observed content (`StructuredCorpus` for bibliographic wrapper metadata) | `unicode` | `*.txt` and `*.epub` under `$LAPLACE_DATA/ProjectGutenberg` (excluding the four reference works below) | [`recipes/project-gutenberg/source`](https://github.com/SaltyPatron/Laplace-Engine/blob/main/recipes/project-gutenberg/source) (currently `reads text`; `.txt`/`.epub` wrapper-stripping & edition convergence in `Batch 2`, `Laplace#1134`) |
+| `project-gutenberg` | Observed literary/prose works (edition metadata attested under Gutenberg wrapper recipe) | observed content (`StructuredCorpus` for bibliographic wrapper metadata) | `unicode` | `*.txt` and `*.epub` under `$LAPLACE_DATA/ProjectGutenberg` (excluding the four reference works below) | [`recipes/project-gutenberg/source`](https://github.com/SaltyPatron/Laplace-Engine/blob/main/recipes/project-gutenberg/source) |
 | `webster-1913` | `Webster's Unabridged Dictionary (1913)` source trunk | class `AcademicCurated` | `unicode`, `iso-639` | `webster-unabridged-dictionary-1913.txt` (eBook #29765) | [`entries.recipe`](https://github.com/SaltyPatron/Laplace-Engine/blob/main/recipes/webster-1913/entries.recipe) (`format webster`) |
 | `roget-thesaurus` | `Roget's Thesaurus` source trunk | class `AcademicCurated` | `unicode`, `iso-639` | `rogets-thesaurus-of-english-words-and-phrases.txt` | [`thesaurus.recipe`](https://github.com/SaltyPatron/Laplace-Engine/blob/main/recipes/roget-thesaurus/thesaurus.recipe) |
 | `britannica-1911` | `Encyclopaedia Britannica (1911)` source trunk | class `AcademicCurated` | `unicode`, `iso-639` | `britannica-1911-*.txt` | [`articles.recipe`](https://github.com/SaltyPatron/Laplace-Engine/blob/main/recipes/britannica-1911/articles.recipe) (`format britannica`) |
@@ -18,15 +18,15 @@ Five sources in [`recipes/order`](https://github.com/SaltyPatron/Laplace-Engine/
 
 Every Project Gutenberg `.txt` release wraps the public-domain work between `*** START OF THE PROJECT GUTENBERG EBOOK ... ***` (preceded by `Title:`, `Author:`, `Release date:`, `Language:`, eBook `#N`) and `*** END OF THE PROJECT GUTENBERG EBOOK ... ***` (followed by full license prose), while `.epub` releases package OPF Dublin Core metadata (`dc:title`, `dc:creator`, `dc:language`, `dc:identifier`) alongside XHTML chapter documents inside a ZIP container.
 
-Under the Recording Law ([INVENTOR_RECORD](../Repositories/Laplace/docs/INVENTOR_RECORD.md), `Batch 2` `Laplace#1134`):
+Under the Recording Law ([INVENTOR_RECORD](../Repositories/Laplace/docs/INVENTOR_RECORD.md)):
 
 - **Wrapper metadata separation:** Header/OPF bibliographic fields (`Title`, `Author`, `Language` → ISO 639 node, eBook number) belong to the edition's metadata/bibliographic record, and Gutenberg license footers are packaging—never merged into the literary work's body paragraphs.
-- **Cross-edition body convergence:** Stripping Gutenberg's wrapper markers and unwrapping hard-wrapped 72-column plain-text lines inside paragraphs lets `.txt` and `.epub` editions of the same work decompose (`work → chapter → paragraph → sentence → word → grapheme → codepoint`) onto **identical chapter, paragraph, and sentence `lp_id`s** (`Batch 2` recipe gap: `project-gutenberg/source` currently runs stock `reads text` over whole `.txt` files including boilerplate headers/footers and does not yet unpack `.epub` containers).
+- **Cross-edition body convergence:** Stripping Gutenberg's wrapper markers and unwrapping hard-wrapped 72-column plain-text lines inside paragraphs lets `.txt` and `.epub` editions of the same work decompose (`work → chapter → paragraph → sentence → word → grapheme → codepoint`) onto **identical chapter, paragraph, and sentence `lp_id`s**.
 
-| Piece | Laplace reads it as | Target representation & current recipe state |
+| Piece | Laplace reads it as | Representation |
 | --- | --- | --- |
-| PG header / `.epub` OPF (`Title`, `Author`, `Language`, eBook `#`) | edition bibliographic metadata linked to the pure work body; license footer omitted from work body | target: separated in `Batch 2` (`Laplace#1134`); currently ingested inline as plain text under `reads text` |
-| Pure work body (`.txt` between `*** START` and `*** END`, `.epub` XHTML spine) | canonical `work → chapter → paragraph → sentence → word → grapheme → codepoint` trajectory | converges `.txt` and `.epub` onto identical sentence/paragraph `lp_id`s in `Batch 2` |
+| PG header / `.epub` OPF (`Title`, `Author`, `Language`, eBook `#`) | edition bibliographic metadata linked to the pure work body; license footer omitted from work body | separated bibliographic metadata record |
+| Pure work body (`.txt` between `*** START` and `*** END`, `.epub` XHTML spine) | canonical `work → chapter → paragraph → sentence → word → grapheme → codepoint` trajectory | converges `.txt` and `.epub` editions onto identical sentence/paragraph `lp_id`s |
 
 ## Curated Gutenberg lexicons & encyclopedias
 

@@ -22,7 +22,7 @@ The extension installs one type, `blake3`, its operators and operator classes, a
 | `laplace_compose(blake3[])` | `blake3` | the composition of the given IDs in order | `lp_id_compose` |
 | `laplace_id(text)` | `blake3` | the entity the engine records for the same text: `laplace_id('Sherlock Holmes')` is `[[S,h,e,r,l,o,c,k], ' ', [H,o,l,m,e,s]]` | `lp_text_decompose` over the mapped tier 0, composing without recording |
 | `laplace_tier(text)` | `smallint` | that entity's tier | the same |
-| `laplace_parts(text)` | `blake3[]` | its constituents in order, repeats included: the phrase to look for inside paths, `path @> laplace_parts('…')` | `lp_text_parts` |
+| `laplace_parts(text)` | `blake3[]` | its constituents in order, repeats included: candidate-set input for GIN filtering (`path @> laplace_parts('…')` filters unordered set containment; exact ordered phrase runs are verified by `laplace_follows` / SIMD vertex scan) | `lp_text_parts` |
 | `laplace_codepoint(blake3)` | `integer` | the codepoint an atom is, or NULL | `lp_tier0_codepoint` |
 
 ## Paths
@@ -40,9 +40,9 @@ The extension installs one type, `blake3`, its operators and operator classes, a
 
 | Object | Definition |
 | --- | --- |
-| `path @> blake3[]` | `laplace_path_contains`: the path holds every given ID; `COST 10000` outside the index; `RESTRICT = contsel, JOIN = contjoinsel` |
-| `path && blake3[]` | `laplace_path_overlaps`: the path holds any of them; the same cost and selectivity |
-| `laplace_path_ops` | GIN operator class for `geometry`, `STORAGE blake3`: strategy 3 `&&`, strategy 7 `@>`; support 1 `blake3_cmp`, 2 `laplace_gin_extract_value`, the sorted distinct IDs of the path, 3 `laplace_gin_extract_query`, the given IDs, an empty `@>` query searching all, 4 `laplace_gin_consistent`, every key present for `@>` and any for `&&`, with `recheck = false` because the keys are the exact IDs, 6 `laplace_gin_triconsistent` |
+| `path @> blake3[]` | `laplace_path_contains`: unordered set containment — whether the path contains every distinct ID in the given array (ignoring order and multiplicity); exact phrase order/repeats require a follow-up vertex scan (`laplace_follows` / `lp_follows`); `COST 10000` outside the index; `RESTRICT = laplace_path_sel, JOIN = laplace_path_joinsel` |
+| `path && blake3[]` | `laplace_path_overlaps`: whether the path holds any of the given IDs; the same cost and selectivity estimators |
+| `laplace_path_ops` | GIN operator class for `geometry`, `STORAGE bytea`: strategy 3 `&&`, strategy 7 `@>`, strategy 8 `^@`, strategy 9 `@^`; support 1 `byteacmp`, 2 `laplace_gin_extract_value` (the sorted distinct constituent IDs of the path), 3 `laplace_gin_extract_query`, 4 `laplace_gin_consistent` (exact for unordered set membership with `recheck = false` — callers needing exact sequence order or multiplicity must run `laplace_follows` / vertex verification), 6 `laplace_gin_triconsistent` |
 
 ## Geometry on real coordinates
 
@@ -72,7 +72,7 @@ Coordinates from the memory-mapped tier 0 at `laplace.tier0`, computed in the ba
 | --- | --- | --- | --- |
 | `laplace_text_coord_ewkb(text)` | `bytea` | the real coordinate of the text's word composition, as a POINT ZM | `lp_ref_compose` over atoms |
 | `laplace_text_coord(text)` | `geometry` | SQL: `ST_GeomFromEWKB(laplace_text_coord_ewkb($1))` | |
-| `laplace_text_hilbert(text)` | `bigint` | its Hilbert value | `lp_hilbert4` |
+| `laplace_text_hilbert(text)` | `bigint` | its sign-flipped Hilbert key (`h ^ 0x8000000000000000`, matching `laplace_hilbert4` and `entity.hilbert`) | `lp_hilbert_key(lp_hilbert4)` |
 | `laplace_cp_coord_ewkb(integer)` | `bytea` | a codepoint's coordinate | the tier-0 record |
 | `laplace_coord_ewkb(text)`, `laplace_coord(text)` | `bytea`, `geometry` | the real coordinate of the entity `laplace_id` names, by the one decomposition of text | `lp_text_decompose` |
 | `laplace_hilbert(text)` | `bigint` | its Hilbert value | |
@@ -98,7 +98,7 @@ Read from the memory-mapped flags at `laplace.flags` by the standard's own names
 
 | Function | Returns | Computes |
 | --- | --- | --- |
-| `laplace_forward(ids blake3[], fan bigint)` | `SETOF (i, j, paths, runs, next, times)` | for every contiguous segment `[i..j]` of at least two of the prompt's constituents (at most 256) that holds a composition, a segment of atoms alone, a space or a letter, passed over as saying nothing of the prompt: the observations holding all of its parts (claims left out, at most `fan`), how many hold it as a run, and what follows the run in each, counted, one row per continuation; a segment held by nothing, one row with `next` null. Every prefix and every segment at once; `STABLE`, kept plan |
+| `laplace_forward(ids blake3[], fan bigint)` | `SETOF (i, j, paths, runs, next, times)` | for contiguous segments `[i..j]` of the prompt's constituents (including single-codepoint words/morphemes in CJK, mathematics, and code, without arbitrary constituent caps): the observations holding its parts (claims left out), how many hold it as an ordered run, and what follows the run in each, counted, one row per continuation; a segment held by nothing returns one row with `next` null. `STABLE`, kept plan |
 | `laplace_containers(parts blake3[], bits smallint[])` | `SETOF (entity, path, tier, mask)` | every path holding all of the parts, above them, with the bits asked for; with no bits, the mask takes no part in the statement (any of no bits would send the mask index over every row) |
 
 ## The web
@@ -149,8 +149,8 @@ Zero-SPI Direct-AM C functions inspect partitioned `entity`, `physicality`, `att
 | `laplace_highway_fingerprint()` | `text` | the highway's fingerprint; `STABLE` |
 | `laplace_bank_bit(bank text, value text)` | `smallint` | a value's bit in a bank, its frozen slot; -1 when the bank does not hold it; an error for a bank that does not exist |
 | `laplace_bank_of(blake3)` | `(bank, grp, carrier, bit)` | the bank a type is a value of, and its bit; nulls for none |
-| `laplace_mask_has(bigint, smallint)`, `laplace_mask_has_all(bigint, smallint[])`, `laplace_mask_has_any(bigint, smallint[])` | `boolean` | the operators `?`, `?&` and `?\|` on a mask, with `contsel` as their selectivity |
-| `laplace_mask_ops` | GIN operator class for `bigint`, `STORAGE smallint` | strategies 1 `?`, 2 `?&`, 3 `?\|`: the keys are the positions of the set bits (extracted via `__builtin_ctzll`) |
+| `laplace_mask_has(bigint, smallint)`, `laplace_mask_has_all(bigint, smallint[])`, `laplace_mask_has_any(bigint, smallint[])` | `boolean` | the operators `?`, `?&` and `?\|` on flag-bank bits (`kind` 8@0, `upos` 17@8), with `laplace_mask_sel` / `laplace_mask_joinsel` selectivity; enum banks (`lexfile` 6@25, `deprel` 6@31, `vnrole` 6@37, `wnframe` 6@43) are matched as full discrete fields via `(mask & laplace_mask_field(bank)) = laplace_mask_slot(bank, value)` |
+| `laplace_mask_ops` | GIN operator class for `bigint`, `STORAGE smallint` | strategies 1 `?`, 2 `?&`, 3 `?\|`: indexes flag-bank bits (`kind`, `upos`) by bit position; enum banks (`lexfile`, `deprel`, `vnrole`, `wnframe`) store discrete `slot + 1` integers rather than one-hot flags and require discrete field/bank-tagged keys rather than raw `__builtin_ctzll` bit extraction (current `gin_mask.c` extracting all 64 bits via `__builtin_ctzll` is a known bug for enum banks) |
 
 ## Settings
 

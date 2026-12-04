@@ -2,9 +2,9 @@
 
 A source is a directory under `recipes/` holding a `source` file and a recipe for each kind of file the source comes in; a recipe is configuration, the layout or grammar that gives a file its tree and what each named part of that tree is, read by one decomposer; the file `order` lists the sources in the order they go in.
 
-There is one compiled structure reader (`Laplace-Engine/src/structure_compile.c`, `structure_records.c`, `structure_decode.c`) and one compiled statement VM (`recipe_compile.c`, `recipe_says.c`, `say.c`); no code names a format or a source. A line is one directive; `#` where a line begins or after a space begins a comment, outside a name written between double quotes; a name of several words is written between double quotes; `$NAME` in a path is read from the environment (`LAPLACE_DATA`, `LAPLACE_MODELS`, `LAPLACE_SRC`, and `$HOME` with `USERPROFILE` fallback on Windows); `*` in a root takes the newest of several. A recipe line the engine does not know stops the recipe's load and says which line.
+There is one compiled structure reader (`Laplace-Engine/src/ingest/structure_compile.c`, `structure_records.c`, `structure_decode.c`) and one compiled statement VM (`src/ingest/recipe_compile.c`, `recipe_says.c`, `say.c`); no code hardcodes a single source. A line is one directive; `#` where a line begins or after a space begins a comment, outside a name written between double quotes; a name of several words is written between double quotes; `$NAME` in a path is read from the environment (`LAPLACE_DATA`, `LAPLACE_MODELS`, `LAPLACE_SRC`, and `$HOME` with `USERPROFILE` fallback on Windows); `*` in a root takes the newest of several. A recipe line the engine does not know stops the recipe's load and says which line.
 
-For a curated source, reading is extraction: the recipe takes the raw product, the content and what the source states, out of the packaging, its formats, records and layout, which stay as provenance with their trunks. Every container format is parsed by its compiled Tree-sitter grammar (`tree-sitter-xml`, `tree-sitter-json`, `tree-sitter-turtle`, `tree-sitter-csv`/`tsv`/`psv`, `tree-sitter-conllu`, `tree-sitter-wndb`, `tree-sitter-pgn`, plus 300+ code grammars), chaining into child Tree-sitter grammars via `ts_parser_set_included_ranges` for fields with internal sub-syntax (`FEATS`, `DEPS`, `MISC`, `CxnElt`, `Functor`, embedded JSON, sense keys `drop%2:38:00::`, `mcr:ili-30-01976841-v`) down to UAX #29 text leaves and `tier0.bin` / `highway.bin`. `.format` and `.recipe` rules (including declarative `tier NAME by SEP` layouts compiled by `layout_compile_tiers` into `lp_records`, `lp_paragraphs`, `lp_conllu_records`, `lp_csv`/`lp_tsv`/`lp_psv`, or `wndb`) compile once at load time into $O(1)$ integer `TSSymbol`/`TSFieldId` jump tables and hash-indexed disposition programs; the intermediate `STree`/`SNode` heap DOM (`s_grammar_split` / `copy_around`), hand-rolled `tier_read` byte scanners, and per-node runtime string building (`child_path` / `records_of` heap churn) are retired. Content decomposes to codepoints for its identity; a claim attaches once, at the tier the source asserts it, never spread over the words below; an XML attribute is said of its element; a mapping row is one interchange strand, never a claim per column; and a default the format declares (`default FIELD VALUE`) attests nothing.
+For a curated source, reading is extraction: the recipe takes the raw product, the content and what the source states, out of the packaging, its formats, records and layout, which stay as provenance with their trunks. **Fast native scanners** handle flat line- and delimiter-based formats (`tsv`, `csv`, `psv`, `jsonl`, `conllu`, `wndb`, `pgn`, paragraphs) directly at memory bandwidth without GLR CST overhead, while **compiled Tree-sitter grammars** parse programming languages (300+ code grammars) and genuinely nested markup/graph formats (`tree-sitter-xml`, `tree-sitter-json`, `tree-sitter-turtle`, plus nested sub-grammars via `ts_parser_set_included_ranges` where needed) down to UAX #29 text leaves and `tier0.bin` / `highway.bin`. `.format` and `.recipe` rules compile once at load time into $O(1)$ jump tables and hash-indexed disposition programs. Content decomposes to codepoints for its identity; a claim attaches once, at the tier the source asserts it, never spread over the words below; an XML attribute is said of its element; a mapping row is one interchange strand, never a claim per column; and a default the format declares (`default FIELD VALUE`) attests nothing.
 
 ## The source file
 
@@ -13,14 +13,13 @@ For a curated source, reading is extraction: the recipe takes the raw product, t
 | `name NAME` | the source's name, the name `laplace ingest NAME` and `order` use |
 | `witness NAME...` | who testifies when this source attests, named as content inside the source record (`[record, file trunks]`); `{dir}`, `{name}`, `{first NAME}` expand per file when needed for sub-record voices |
 | `lineage NAME...` | the witness it derives from; copies of one lineage fold into one dependence root per claim while each witness trunk keeps its `attestation` row |
-| `class NAME` | the witness's trust class, one that `Laplace-Native/manifest/trust_classes.toml` declares; the class's prior is the trust its claims play at. A class the manifest does not declare, or a trust written as a number (`trust`, `deviation`), stops the load with status 2 |
+| `class NAME` / `trust N` | the witness's trust prior: either a named trust class from `Laplace-Native/manifest/trust_classes.toml` or an explicit numeric trust prior in `[−1, 1]` |
 | `held REASON` | a source not yet supplied on disk: `laplace ingest --plan` reports `REASON` without failing |
 | `root PATH` | where the source is kept; several may be given and the first that exists is the source |
 | `files PATTERN` | the files it is, when not everything under a root; several may be given |
 | `ignore NAME` | ignore-file name (`.gitignore`) respected in gitignore syntax under walked directories |
 | `except PATTERN...` | files under its root that are not the source |
 | `prefer NAME over NAME` | read a preferred sibling file when present, falling back otherwise |
-| `room N` | what it takes in the database, in times what its files hold, as measured; used by the room check |
 | `called NAME` | the source's record, where its witness is named file by file: the first part of its trunk |
 | `after SOURCE...` | the sources it comes after; `order` is the total order. A source asked for by name is run after every source it comes after, each its own run; one whose prerequisite did not go in is not begun |
 | `reads FORMAT...` | its files are ordinary content, read as these formats, the recipes that belong to no source |
@@ -66,7 +65,7 @@ Format files (`recipes/formats/NAME.format`, with `include OTHER`) and recipes m
 | `tree TIER ROW HEAD DEPREL` | composes the sentence's syntactic dependency tree over row ordinals and `DEPREL` slots |
 | `part PATH grammar SUBGRAMMAR` / `part PATH by SEP [is IS] [pieces N] [space CHAR]` | parses an embedded field (`CxnElt`, `Functor`, `fen`, `json`, `object`, or `lp_parts` separators) through its compiled child grammar |
 | `empty TEXT...` | sentinel token (`_` in CoNLL-U) denoting an absent field that attests nothing |
-| `tier NAME by SEP`, `names ...`, `header`, `skip N`, `note`, `comment`, `remark`, `quoted`, `padded`, `is SEP`, `continued`, `escaped CHAR` | declarative flat-file layout directives, compiled at recipe load by `layout_compile_tiers` into the matching compiled Tree-sitter packaging grammar (`lp_records`, `lp_paragraphs`, `lp_conllu_records`, `lp_csv`/`lp_tsv`/`lp_psv`, `wndb`) |
+| `tier NAME by SEP`, `names ...`, `header`, `skip N`, `note`, `comment`, `remark`, `quoted`, `padded`, `is SEP`, `continued`, `escaped CHAR` | declarative flat-file layout directives compiled at recipe load into fast native record/column scanners (`lp_records`, `lp_paragraphs`, `lp_conllu_records`, `lp_csv`/`lp_tsv`/`lp_psv`, `wndb`) |
 
 ### What each named part is
 
@@ -74,7 +73,7 @@ Format files (`recipes/formats/NAME.format`, with `include OTHER`) and recipes m
 | --- | --- |
 | `content NAME...` | the part is content, the text it is, the same entity wherever that text stands |
 | `key TIER NAME [within SCOPE]` | the part is the file's or record's internal pointer (`key row ID within record`): it resolves to the TIER's thing, preserving occurrence ordinals within `SCOPE`, and is written nowhere. A highway ID is never a `key`: it is content |
-| `refer NAME TIER [within] [TIER...]` | the part's text is a pointer to a TIER, here or in another recipe of the source: it is read as that thing; unresolved pointers say nothing and are counted |
+| `refer NAME TIER [within] [TIER...]` | the part's text is a pointer to a TIER, here or in another recipe of the source: it resolves to that thing; unresolved pointers are reported as explicit errors rather than silently dropped |
 | `index FIELD in LIST [matching PATTERN] [base 0\|1]` | resolves a record-local numeric index into a parsed list; invalid or out-of-range indices reject admission rather than fabricating content |
 | `type NAME LIST... [matching PATTERN] [as TEMPLATE...] [node]` | resolves the part through the highway's `LIST` (`lp_highway_resolve` / `lp_highway_key`); with `node`, the key is the canonical highway identifier text itself (`abandon.01`, `NOUN`, `nsubj`) |
 | `type NAME upos crosswalk TAGSET` / `vocabulary NAME` | maps a source tagset (`brown`, `ptb`, `wordnet-pos`, `webster-pos`, or `recipes/vocabularies/NAME.tsv`) to its highway slot and crosswalks it to `upos` |
@@ -136,30 +135,30 @@ A resource's recipe says which of its things are types and what it maps between 
 | `alias LIST TIER PATH [matching ...] to PATH [matching ...]` | an identifier that names the type another identifier names |
 | `maps TIER PATH LIST [matching ...] to PATH LIST [matching ...]` | an edge between the type one identifier names and the type another names |
 
-A pattern is POSIX extended; a template writes `\0` the whole match and `\1` to `\9` its parts; with no template, the first part, or the whole. What names no type of its list is left out and said, by lists, with an example.
+A pattern is POSIX extended; a template writes `\0` the whole match and `\1` to `\9` its parts; with no template, the first part, or the whole. Any reference that names no type in its list is reported as an explicit diagnostic/failure rather than silently dropped.
 
 ## How a file is recorded
 
-A file's trunk is `[metadata, content]`. The metadata tree is the OS's record of the file, its parts as the OS names them (`pathname`, a composition of its filenames; `filename`; and what `statx` returns, `stx_mode` to `stx_mtime`), each `[name, value]` and each disposed of by the file's recipe or, where that says nothing of it, by the stock recipe `file` (`metadata` or `omit`); then what the recipe says is said of the file itself. A part neither disposes of is said once and not recorded. The content tree is the file's own tree. A file a recipe records only by its grammar is its syntax tree, each node the composition of its children with the bytes between them kept as text, so it recomposes byte for byte; leaves are text, decomposed by UAX #29. A curated file's content is the whole of each of its outermost parts as its recipe reads them, in the file's order, each the claim it is where it is one; a few thousand are one path, and more are factored into blocks from the content alone: a block ends after a part whose own ID says so, never at a count or a position, and the blocks are composed the same way, level by level, until one holds them all. A file's tier is one above its highest constituent. The trunk is written last of everything the file is and attests, so a recorded trunk means all of it is recorded.
+A file's **content identity** is strictly the Merkle root of its content tree — mutable OS filesystem metadata (`stx_mtime`, `stx_atime`, `stx_ctime`, `pathname`) must **never** salt content identity, so moving or touching an identical file collides on the exact same content `lp_id`. Filesystem provenance (`pathname`, `filename`, timestamps) attaches separately as metadata/witness container records referencing the canonical content node. Unhandled metadata or recipe fields surface explicitly as obligations (`say_obligations`) rather than being silently dropped. A file recorded by its grammar decomposes into its lossless syntax tree with exact inter-token bytes preserved so it recomposes byte for byte; leaves are text, decomposed by UAX #29. A curated file's content is its outermost records in file order without synthetic chunking or arbitrary block-splitting boundaries. The file's provenance record is written last after its content and attestations commit.
 
 A source's trunk is `[record, content]`: the record is the witness its `source` file names, or its `called` line where the witness is named file by file; the content is its files' trunks in the order of their paths. It is written after the last of its files, in a load of its own, and found recorded like any other trunk, by its ID. This source trunk is the witness ID in `public.attestation` (`(claim, witness, lineage, games, tokens, score, "position", trust)`), while record-, file-, and voice-level provenance is containment (`LP_SAID_RECORD`, `LP_SAID_CLAIM`, `LP_SAID_HOLDS`, `LP_SAID_VOICE`, and `LP_SAID_DEPENDENCE` vertices under each file's content tree, walked by `laplace_attested` and `laplace_attribution`), replacing the retired `witness` table with nothing lost.
 
 ## The stock recipes
 
-Format recipes that belong to no source, which any source's `reads` may name and which `laplace ingest FILE` uses by extension, shebang `interpreter`, or structural content sniffing (`detect_structure_recipe` in `Laplace-Engine/src/recipe.c` when an extension is absent or unrecognized):
+Format recipes that belong to no source, which any source's `reads` may name and which `laplace ingest FILE` uses by extension, shebang `interpreter`, or structural content sniffing (`detect_structure_recipe` in `Laplace-Engine/src/ingest/recipe.c` when an extension is absent or unrecognized):
 
 | Recipe | Matches | Reads |
 | --- | --- | --- |
 | `text` | `*.txt *.md` | UAX #29 codepoint, grapheme, word segment (a separator separates at the word tier, [Types](Types.md#segmentation)), sentence, paragraph, file |
-| `markdown` | `*.md *.markdown` | compiled paragraph/line packaging (`lp_paragraphs`), leaves text |
+| `markdown` | `*.md *.markdown` | native paragraph/line scanner (`lp_paragraphs`), leaves text |
 | `xml` | `*.xml` | `format xml`: compiled `tree-sitter-xml` syntax tree, leaves text |
 | `json` | `*.json` | `format json`: compiled `tree-sitter-json` syntax tree; a tokenizer's `tokenizer.json` is read so |
-| `jsonl` | `*.jsonl *.ndjson` | line-delimited records (`lp_records`) chaining into `format json` |
-| `tsv` / `csv` | `*.tsv *.tab` / `*.csv` | compiled tabular grammars (`lp_tsv`, `lp_csv_quoted`) |
+| `jsonl` | `*.jsonl *.ndjson` | native line-delimited record scanner (`lp_records`) parsing each JSON object |
+| `tsv` / `csv` | `*.tsv *.tab` / `*.csv` | fast native tabular scanners (`lp_tsv`, `lp_csv_quoted`) |
 | `turtle` | `*.ttl *.nt *.n3` | `format turtle`: subject statements, predicate relations, language tags and datatypes |
 | `wn-lmf` | | `format xml`: lexical entries, synsets, lexicalizations (`[lemma, language, ILI]`), and highway `ili` nodes |
 | `statement` | `*.statement` | runtime witness statements (`laplace witness`): `[subject, relation, object]` (or `[subject, relation]`) with tab-separated `[0, 1]` score, `omit pathname filename`, `strict row` |
-| `file` | | OS `statx` file metadata dispositions (`metadata pathname filename stx_mode ... stx_mtime`, `omit stx_atime`) |
+| `file` | | OS `statx` file provenance metadata (attached outside content identity) |
 
 A worked example from `universal-dependencies/conllu.recipe` (paired with `recipes/formats/conllu.format`, which binds `grammar conllu`, `records sentence`, `columns ... fields ID FORM LEMMA UPOS XPOS FEATS HEAD DEPREL DEPS MISC`, and sub-grammars `kv_pipe`, `ud_relation`, `deps`, `ud_misc`):
 
@@ -208,7 +207,7 @@ attest record note:*
 relate row DEPREL to HEAD alone
 ```
 
-`format conllu` parses each sentence and its 10 token columns through compiled `tree-sitter-conllu` and its sub-grammars (`FEATS`, `DEPREL`, `DEPS`, `MISC`) without byte-splitting scanners; `surface` verifies exact untokenized spacing against `# text = ...`; `layers` and `tree` record aligned token layers and syntactic subtrees; `ID` and `HEAD` resolve sentence-locally via `key row ID within record` and `refer HEAD row` and are written nowhere; `UPOS` and `DEPREL` bind to highway slots via `type` and `value` (marking subtype family membership with `dependence ... DerivedCalculation`); and `LEMMA`, `XPOS`, and documented `MISC` attributes state their UD-documented `relation "..."` wording rather than raw column names.
+`format conllu` parses each sentence and its 10 token columns through the fast native CoNLL-U scanner and structured field parsers (`FEATS`, `DEPREL`, `DEPS`, `MISC`); `surface` verifies exact untokenized spacing against `# text = ...`; `layers` and `tree` record aligned token layers and syntactic subtrees; `ID` and `HEAD` resolve sentence-locally via `key row ID within record` and `refer HEAD row` and are written nowhere; `UPOS` and `DEPREL` bind to highway slots via `type` and `value` (marking subtype family membership with `dependence ... DerivedCalculation`); and `LEMMA`, `XPOS`, and documented `MISC` attributes state their UD-documented `relation "..."` wording rather than raw column names.
 
 ## Where recipes are checked
 

@@ -15,51 +15,51 @@ Hops and fanout are first-class work coordinates. The work of a pull is shaped b
 - **In:** a compiled program, from [20. Forward](Forward.md) operation 20.4.
 - **Do:** the dimensions are hop depth, `H`; fanout or frontier width per hop, `F_h`; candidate and evidence-cell work; eligible relation, provider, and operator families; trajectory and containment expansion; search, geometry, and calculation work; CPU, memory, I/O, and concurrency; and the realization and output budget. Presets such as quick, standard, deep, and custom are presentation over these explicit dimensions. The firmware may spend less than the envelope and never more.
 - **Out:** the envelope of this request.
-- **From:** `docs/INVENTION.md` §9 and §16; `docs/CAPABILITIES.md` §Compute depth is the product tier; `docs/specs/39_Personality_Firmware.md` §3.
+- **From:** [16. Authority](Authority.md), [18. Firmware](Firmware.md).
 
 ### 17.2 Plan the work bounds
 
 - **In:** the routed program and the caller's envelope.
 - **Do:** the routed program exposes the exact hop, fanout, frontier, binary-probe, trajectory-vertex, provider, and output dimensions execution will consume; there is no separate token-only billing guess. Compute the deterministic preflight upper bound directly in native C from those bounded dimensions (`H` hops, `F_h` fanout, max batched DB probes, max candidate/frontier cells, max unpacked trajectory vertices/bytes, max output bytes) and calibrated unit weights—**never running a live PostgreSQL `EXPLAIN` query per chat or API turn** (query-plan shape is verified offline by `laplace bench` and monitored out-of-band by `auto_explain` in [8. Database](Database.md) operation 8.5).
 - **Out:** the bounded preflight work ceiling, in microseconds.
-- **From:** `docs/specs/36_Laplace_Forward_Pass.md` §Compute envelope and preflight; `docs/read-path.md` §5 and §9; `docs/INVENTIONS.md` #92.
+- **From:** [20. Forward](Forward.md), [Reference: Reads](../Reference/Reads.md).
 
 ### 17.3 Meter deterministic counters and post-turn telemetry
 
 - **In:** the preflight bound of 17.2 and the execution run on the host.
-- **Do:** meter actual machine work through lightweight, deterministic runtime counters inside the C pass plus post-turn OS/DB telemetry: memory-mapped ROM lookups, batched binary database probes (`2–3` per conversational pass), index rows and packed trajectory vertices scanned, 4D spatial/curve kernel evaluations, candidate and frontier cells expanded, realized output bytes, wall/CPU thread time, memory high-water mark, and buffer hits/reads, normalized against the host's calibrated ISA profile. Static binary disassembly, CFG/dependency-graph lifting, and microarchitectural cycle modelling ([26. Code](Code.md) operation 26.13) are optional software-engineering analysis tools for compiled code artifacts—**never** a per-request chat or forward-pass preflight gate.
+- **Do:** meter actual machine work through lightweight, deterministic runtime counters inside the C pass plus post-turn OS/DB telemetry: memory-mapped ROM lookups, batched binary database probes, index rows and packed trajectory vertices scanned, 4D spatial/curve kernel evaluations, candidate and frontier cells expanded, realized output bytes, wall/CPU thread time, memory high-water mark, and buffer hits/reads, normalized against the host's calibrated ISA profile.
 - **Out:** deterministic operation, probe, vertex, and byte counts plus post-turn machine telemetry.
-- **From:** `docs/CAPABILITIES.md` §Compute depth is the product tier; `docs/INVENTIONS.md` #94, #96.
+- **From:** [Reference: Reads](../Reference/Reads.md), [14. Indexes](Indexes.md).
 
 ### 17.4 Reserve a hard ceiling
 
 - **In:** the estimate.
-- **Do:** where work is billable or capacity-controlled, reserve compute credits against the admitted upper bound. A serviceable estimate on a managed host preserves database, product, runner, and control-plane headroom; full logical-CPU saturation is a separate, explicitly labelled experiment.
+- **Do:** where work is billable or capacity-controlled, reserve compute credits against the admitted upper bound so each request executes cleanly within its authorized budget.
 - **Out:** the reservation.
-- **From:** `docs/INVENTIONS.md` #93, #95.
+- **From:** [16. Authority](Authority.md).
 
 ### 17.5 Execute under counters
 
 - **In:** the reservation.
 - **Do:** run the program with hard resource counters on every dimension of 17.1. If convergence, uncertainty, or obligation state is already sufficient, stop early and return the unused reserve. The envelope belongs to the principal and the tier; the firmware chooses how much of it to spend.
 - **Out:** the run, bounded.
-- **From:** `docs/INVENTIONS.md` #94; `docs/specs/39_Personality_Firmware.md` §3.
+- **From:** [18. Firmware](Firmware.md), [20. Forward](Forward.md).
 
 ### 17.6 Write the actual receipt
 
 - **In:** the run.
-- **Do:** report the work actually performed against the same dimensions: codepoints, recursive structural nodes, candidates and frontier cells examined and admitted, evidence cells resolved, trajectory constituents and containment hits, routes and hops expanded, realized structures and bytes, CPU, memory, I/O, database calls, and boundary crossings, with the workload, host, revision, artifact, thread count, execution provider, and database participation named. A token-per-second figure is a normalization of that work, not its unit. Semantic work and implementation waste stay separate: thousands of avoidable SQL, SPI, or P/Invoke crossings are an optimization defect, never permanent pricing authority.
+- **Do:** report the work actually performed against the same dimensions: codepoints, recursive structural nodes, candidates and frontier cells examined and admitted, evidence cells resolved, trajectory constituents and containment hits, routes and hops expanded, realized structures and bytes, CPU, memory, I/O, database calls, and boundary crossings, with the workload, host, revision, artifact, thread count, execution provider, and database participation named. A token-per-second figure is a normalization of that work, not its unit. Semantic work and implementation waste stay separate: thousands of avoidable SQL or SPI crossings are an optimization defect, never permanent pricing authority.
 - **Out:** the work receipt.
-- **From:** `docs/INVENTION.md` §17.6; `docs/read-path.md` §10; `docs/INVENTIONS.md` #96, #97.
+- **From:** [Reference: Reads](../Reference/Reads.md), [20. Forward](Forward.md).
 
 ### 17.7 Reconcile and settle two-sided Seeder & Knowledge Royalties
 
 - **In:** the reservation of 17.4, the physical work receipt of 17.6, and the native C + SQL attribution receipt (`laplace_attested` / `laplace_attribution`) over the claims realized in [20. Forward](Forward.md) or [25. Export](Export.md).
-- **Do:** refund the unused reserve; compare calculated against observed to calibrate the physical and environment model; residual error tugs cache assumptions, branch behaviour, frequency scaling, OS scheduling, memory latency, JIT and compiler differences, and omitted machine semantics. In the same SQL transaction, settle the two-sided Seeder ledger ("the BitTorrent of AI"):
-  1. **Compute & Perfcache Seeders**: credit hardware/ROM nodes that served verified perfcache lookups, coupling walks, or synthesis passes from the physical work receipt of 17.6.
+- **Do:** refund the unused reserve against the metered work receipt of 17.6, and in the same SQL transaction settle the two-sided Seeder ledger:
+  1. **Compute & Perfcache Seeders**: credit hardware/ROM nodes that served verified perfcache lookups, coupling walks, or synthesis passes from the metered work receipt of 17.6.
   2. **Knowledge Seeders**: compute each contributing witness trunk's exact basis-point share (`share_bp` summing to `10000`, weighted by Glicko-2 Fisher information $I_{c,s} = g(\varphi_s)^2 E(1 - E)$ / $1/\varphi^2$ and trust-bounded games) via the canonical native C + SQL attribution operator, and credit each licensed witness trunk owner accordingly.
-- **Out:** the reconciled charge, deterministic royalty and compute seeder allocations, and a calibration witness.
-- **From:** `docs/CAPABILITIES.md` §Compute depth is the product tier and §The BitTorrent of AI; `docs/BILLING_PLACEHOLDER_MIGRATION.md`; `docs/guides/machine-cost-analysis.md` §Calculated versus observed.
+- **Out:** the reconciled charge and deterministic royalty and compute seeder allocations.
+- **From:** [16. Authority](Authority.md) operation 16.9, [8. Database](Database.md) operation 8.7.
 
 ## What this stage leaves behind
 

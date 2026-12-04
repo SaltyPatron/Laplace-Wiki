@@ -1,10 +1,10 @@
 # COCO
 
-COCO is a multi-modal image, object-detection, segmentation, and captioning corpus queued for declarative `.recipe` and lossless image codec admission (`Batch 2`, `Laplace#1134`), pairing 2D image decompositions with grounded object instances, category hierarchies, and natural-language caption trajectories.
+COCO is a multi-modal image, object-detection, segmentation, and captioning corpus pairing lossless 2D image decompositions with grounded object instances, category hierarchies, and natural-language caption trajectories.
 
-## Source & `Batch 2` admission queue
+## Source
 
-COCO ([Common Objects in Context](https://cocodataset.org/)) is queued for `Batch 2` multi-modal admission (`Laplace#1134`). Once its image codec and JSON `.recipe` land in [`recipes/`](https://github.com/SaltyPatron/Laplace-Engine/tree/main/recipes) and `recipes/order`, every image file decomposes into its canonical 2D spatial/pixel hierarchy while the companion annotation JSON files bind captions, categories, bounding boxes, and segmentation polygons/RLE masks onto that exact image content entity under one `COCO` witness trunk (`class AcademicCurated`).
+COCO ([Common Objects in Context](https://cocodataset.org/)) is admitted through a lossless compositional image codec (pixels as universal compositional numbers, never private pixel alphabets or JPEG DCT blobs) paired with a declarative JSON `.recipe` under one `COCO` witness trunk (`class AcademicCurated`). Every image file decomposes into its canonical 2D spatial/pixel hierarchy while the companion annotation JSON files bind captions, categories, bounding boxes, and segmentation polygons/RLE masks onto that exact image content entity.
 
 Under the Recording Law ([Corpora](README.md#page-shape)):
 
@@ -13,9 +13,9 @@ Under the Recording Law ([Corpora](README.md#page-shape)):
 
 ## Publisher record format
 
-| Record | Fields | Target Laplace semantics | Specification |
+| Record | Fields | Laplace semantics | Specification |
 | --- | --- | --- | --- |
-| `images[]` | `id`, `width`, `height`, `file_name`, `license`, `flickr_url`, `coco_url`, `date_captured` | `id` (`key`) binds `file_name`'s decomposed image entity (`[width, height]` intrinsic dimensions; `date_captured` and mirror URLs are capture/hosting metadata) | [COCO Data Format](https://github.com/cocodataset/cocodataset.github.io/blob/master/dataset/format-data.htm) |
+| `images[]` | `id`, `width`, `height`, `file_name`, `license`, `flickr_url`, `coco_url`, `date_captured` | `id` (`key`) binds `file_name`'s decomposed image entity (`[width, height]` intrinsic dimensions; `date_captured` retained as capture provenance) | [COCO Data Format](https://github.com/cocodataset/cocodataset.github.io/blob/master/dataset/format-data.htm) |
 | `categories[]` | `id`, `name`, `supercategory` | `id` (`key`) resolves to category `name`, attesting `[name, supercategory]` taxonomic link | [COCO Object Detection](https://github.com/cocodataset/cocodataset.github.io/blob/master/dataset/format-data.htm) |
 | `annotations[]` (instances) | `id`, `image_id`, `category_id`, `segmentation`, `area`, `bbox`, `iscrowd` | `id` omitted (`key`); `image_id` → image entity (`refer`); `category_id` → category `name` (`refer`); attests grounded region `[image, bbox / segmentation]` labeled with `category` (`iscrowd` qualifier, `area` observation) | [COCO Object Detection](https://github.com/cocodataset/cocodataset.github.io/blob/master/dataset/format-data.htm) |
 | `annotations[]` (captions) | `id`, `image_id`, `caption` | `id` omitted (`key`); `image_id` → image entity (`refer`); attests `[image, caption_sentence]` linking visual structure to UAX #29 text | [COCO Image Captioning](https://github.com/cocodataset/cocodataset.github.io/blob/master/dataset/format-data.htm) |

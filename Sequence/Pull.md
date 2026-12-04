@@ -19,8 +19,8 @@ Laplace finds content by computing its ID and coordinates on the client and look
 
 ### 19.2 Look up by ID
 
-- **In:** the ID (and tier, when known) of 19.1.
-- **Do:** hit the B-trees of [14. Indexes](Indexes.md) operations 14.1 and 14.5: `(tier, id)` prunes directly to one of the 9 tier partitions on `entity` and `physicality`, while `claim` prunes to one of the 16 hex partitions on `consensus` and `attestation`.
+- **In:** the canonical `id` of 19.1 (and trajectory `tier`, when probing `physicality`).
+- **Do:** hit the B-trees of [14. Indexes](Indexes.md) operations 14.1 and 14.5: `id` hits `entity`'s primary key directly, `(tier, entity)` prunes to one of the 9 tier partitions on `physicality`, and `claim` prunes to one of the 16 hex partitions on `consensus` and `attestation`.
 - **Out:** the entity, its real 4D coordinate, `mask`, packed trajectory, and standing/attestation series, or not found.
 - **From:** [Reference: Schema](../Reference/Schema.md#the-four-tables), [Query: Lookup by ID](../Query.md#lookup-by-id), [Research: Engine Measurements: Queries](../Research/Engine.md#queries).
 
@@ -43,42 +43,42 @@ Laplace finds content by computing its ID and coordinates on the client and look
 - **In:** a phrase with a gap, or a phrase to continue.
 - **Do:** containers can be searched with gaps: every "Captain ␣ Name" in Moby Dick, reading what fills the gap. A continuation is the vertex that follows each matching window. Each result is counted by occurrence across every source.
 - **Out:** what fills the gap, or what follows, with counts.
-- **From:** [Query: Gaps](../Query.md#gaps), [Research: Engine Measurements: Queries](../Research/Engine.md#queries), [Research: Semantics Experiments: Observation and attestation together](../Research/Semantics-Experiments.md#observation-and-attestation-together), [Research: Model Ingestion: Interviewing a model with templates](../Research/Models.md#interviewing-a-model-with-templates).
+- **From:** [Query: Gaps](../Query.md#gaps), [Research: Engine Measurements: Queries](../Research/Engine.md#queries), [Research: Semantics Experiments: Observation and attestation together](../Research/Semantics-Experiments.md#observation-and-attestation-together).
 
 ### 19.6 Compare shapes
 
 - **In:** an entity's tree, and the measure the firmware set in [18. Firmware](Firmware.md) operation 18.11.
 - **Do:** shape is the directed tree. A composition is a tree of constituents across tiers, and its trajectory is that tree recorded in forward order. Fréchet distance, Fréchet distance tolerant of *k* outliers, DTW, and EDR compare those directed curves—on the real 4D coordinates of the child entities, never the packed mantissas—enforcing monotone forward traversal (`0 → n − 1`) so `"cat"` (`[c,a,t]`), `"act"` (`[a,c,t]`), and `"tac"` (`[t,a,c]`) separate cleanly even though all three share the same 4D centroid and `"cat"` / `"tac"` trace the same static polyline in opposite directions (`hausdorff4d = 0`, `frechet4d > 0`), while `reverse()` explicitly detects exact causal or syntactic inversions. Discrete Fréchet is a dynamic program over the two vertex sequences with the 4D chord as ground distance, O(*pq*), invariant to duplicated vertices (`"cat"` vs `"caaat"`); the 4D GiST and endpoint lower bounds form the candidate stage ahead of the exact recheck in C. When nominating curves for an observation or prompt (`laplace_couple`), query centroids weight constituents by their trajectory salience (19.11) rather than flat `1/N` averaging, while stored `entity.coord` centroids remain strictly deterministic from content alone.
 - **Out:** matching directed shapes, and the content that has that shape.
-- **From:** [Query: Shape](../Query.md#shape), [Physicality: Centroids](../Storage/Physicality.md#centroids), `docs/specs/05_Substrate_Invariants.txt` Rule #2, [Research: Geometry: Fréchet distance](../Research/Geometry.md#fréchet-distance), [Research: Numerics: Trajectory measures](../Research/Numerics.md#trajectory-measures), [Research: Engine Measurements: Native operations](../Research/Engine.md#native-operations).
+- **From:** [Query: Shape](../Query.md#shape), [Physicality: Centroids](../Storage/Physicality.md#centroids), [Research: Geometry: Fréchet distance](../Research/Geometry.md#fréchet-distance), [Research: Numerics: Trajectory measures](../Research/Numerics.md#trajectory-measures), [Research: Engine Measurements: Native operations](../Research/Engine.md#native-operations).
 
 ### 19.7 Realize the curve, never the carrier
 
 - **In:** a packed trajectory.
 - **Do:** unpack each vertex to its constituent id and metadata, resolve each child's physicality, read the child's real coordinate, order by logical ordinal, expanding split runs, and build the realized curve. Every geometric operator of 19.6 runs on that curve. Packed vertex values are not child coordinates, a point cannot answer an order question, and a packed trajectory cannot be passed to a distance operator as if its mantissas were spatial coordinates.
 - **Out:** the realized child-coordinate curve, inside the ball by convexity.
-- **From:** `docs/INVENTION.md` §4 "Packed trajectory is not realized geometry"; `docs/specs/05_Substrate_Invariants.txt` Rules #2, #4.
+- **From:** [Physicality: Centroids](../Storage/Physicality.md#centroids), [Identity: The ID in geometry](../Storage/Identity.md#the-id-in-geometry).
 
 ### 19.8 Couple grammatical and lexical relation intent
 
 - **In:** a request's decomposed constituents, role weights ([18. Firmware](Firmware.md) operation 18.8), and the lexical/highway web.
 - **Do:** resolve relation-seeking and explanatory prompts (`"What is the capital of France?"`, `"Please define justice."`, `"opposite of empty"`, `"How does lightning work?"`) through **general grammatical, role-weighted, and lexical relation coupling** tolerant of punctuation, politeness markers, determiners, and phrasing variants—never through brittle exact-punctuation or 2-exemplar surface templates. Role weights down-weight conversational framing (`please`, `?`, `.`, `what`, `is`, `the`, `of`, `does`) while predicate words and phrases (`capital`, `define` / `definition`, `opposite` / `antonym`, `author`, `cause`, `work`) couple through their lexicalizations and `highway.bin` crosswalks onto the predicates and claims holding the content anchors (`[France, capital, Paris]`, `[i_justice, definition, …]`, `[i_empty, antonym, i_full]`, causal/explanatory claims and trajectories around `lightning`). Authored or promoted structural skills ([23. Learning](Learning.md) operation 23.6) may accelerate recurring dependency patterns over role-weighted anchors, without ever rejecting a prompt because of trailing punctuation, polite framing, or novel phrasing, and without hardcoded English keyword `if/else` tables in C.
 - **Out:** the coupled predicate claims, highway hops, and explanatory trajectories satisfying the bound content anchors.
-- **From:** [18. Firmware](Firmware.md) operation 18.8; [20. Forward](Forward.md) operations 20.2 and 20.3; `docs/INVENTOR_RECORD.md` §The forward pass.
+- **From:** [18. Firmware](Firmware.md) operation 18.8; [20. Forward](Forward.md) operations 20.2 and 20.3; [INVENTOR_RECORD.md](../Repositories/Laplace/docs/INVENTOR_RECORD.md).
 
 ### 19.9 Look up a bundle's members and its subjects
 
 - **In:** a subject and a relation, or a relation and a member set.
-- **Do:** the members of a subject's collection under one relation are the bundle's constituents in canonical order, read through the trajectory; the subjects that carry a given member set are a GIN containment probe on the bundle followed by the reverse edge, resolving the bundle first so the partition prunes.
+- **Do:** the members of a subject's canonical set composition under one relation are the bundle's constituents in sorted `lp_id` order, read through the trajectory; the subjects that carry a given member set are a GIN containment probe on the bundle followed by the reverse claim lookup.
 - **Out:** members, or subjects.
-- **From:** `docs/specs/38_Collections_Are_Compositions.md` §5.
+- **From:** [12. Attestations](Attestations.md) operation 12.8.
 
 ### 19.10 Realize in batch, at the edge
 
 - **In:** a set of selected ids.
 - **Do:** display labels are a final operation, not during the recursion and heavy lifting: Laplace speaks Unicode and renders language, so nothing cares about output characters until rendering. A human- or UI-facing serving operation returns the content id and its display label in the same row; a machine-hop, fold, or internal set-returning operation returns ids and lets the caller batch realization at the edge. Never realize or render once per row when a batch form exists. A selected identity does not need a precomputed text label to be valid; an unresolved entity or a bare hash is not proper output; identifiers realize through their bindings in the query's language. Realization is bulk and native, one selected structure never becoming thousands of per-constituent crossings.
 - **Out:** the requested surface, for the whole set.
-- **From:** `docs/specs/06_Engineering_Ruleset.txt` Rule #14; `docs/read-path.md` §8; `docs/INVENTOR_RECORD.md` §The forward pass.
+- **From:** [Reference: Reads](../Reference/Reads.md), [INVENTOR_RECORD.md](../Repositories/Laplace/docs/INVENTOR_RECORD.md).
 
 ### 19.11 Compute trajectory salience in microseconds (`laplace_salience`)
 
@@ -92,7 +92,7 @@ Laplace finds content by computing its ID and coordinates on the client and look
 
 ## The rules every operator obeys
 
-Reduce before expanding: apply indexed identity, relation, source, context, and band constraints before fan-out; never create cartesian candidates and repair them with a final `LIMIT`; a result limit requires a ranking produced by the evidence model. Preserve planner-visible SQL: comparison points reach the planner as bound parameters, and every CTE declares `MATERIALIZED` or `NOT MATERIALIZED`. Fence expensive stable calls deliberately, because a stable function in a filter can run once per candidate row. Supply the relation, type, subject, direction, and scope the physical schema prunes on. One implementation per fact: a native replacement declares its name, input domain, output order, null and unknown behaviour, score equation, and parity test, and a `_fast` suffix excuses no drift. See `docs/specs/06_Engineering_Ruleset.txt` Rules #2, #3, #6, #7, #13, #15 and `docs/read-path.md` §7.
+Reduce before expanding: apply indexed identity, relation, source, context, and band constraints before fan-out; never create cartesian candidates and repair them with a final `LIMIT`; a result limit requires a ranking produced by the evidence model. Preserve planner-visible SQL: comparison points reach the planner as bound parameters, letting PostgreSQL 18 optimize CTEs naturally (adding explicit materialization hints only where measured necessary). Supply the relation, tier, subject, direction, and scope the physical schema prunes on. One implementation per fact: a native replacement declares its name, input domain, output order, null and unknown behaviour, score equation, and parity test, and a `_fast` suffix excuses no drift. See [Reference: Reads](../Reference/Reads.md) and [Reference: SQL](../Reference/SQL.md).
 
 ## What this stage leaves behind
 
