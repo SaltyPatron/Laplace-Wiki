@@ -72,7 +72,7 @@ PostgreSQL's autovacuum defaults do not drain a GIN pending list during a load. 
 | `autovacuum_vacuum_cost_delay` | 0 | The heap is on NVMe. Manual `VACUUM` is already unthrottled. |
 | `autovacuum_vacuum_cost_limit` | 2000 | The default 200 is the whole budget, split across the workers. |
 | `autovacuum_max_workers` | half the cores | Same width as index builds. `autovacuum_worker_slots` is already 16, so this does not restart. |
-| `autovacuum_naptime` | 10 s | The 50 substrate partitions (`9 + 9` tier range partitions on `entity` and `physicality`, `16 + 16` hex range partitions on `attestation` and `consensus`) are not visited promptly on a 60 s nap during a load. |
+| `autovacuum_naptime` | 10 s | The 57 substrate leaf partitions (`16` hex range partitions on `entity`, `9` tier range partitions on `physicality`, `16 + 16` hex range partitions on `attestation` and `consensus`) are not visited promptly on a 60 s nap during a load. |
 | `autovacuum_vacuum_scale_factor` | 0.05 | The default 0.2 waits for a fifth of a large partition to die. |
 | `autovacuum_analyze_scale_factor` | 0.02 | |
 | `autovacuum_vacuum_insert_scale_factor` | 0.01 | Insert-only vacuum is what reaches a GIN pending list. The default waits for 20% growth. |

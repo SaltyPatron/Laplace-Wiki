@@ -2,7 +2,7 @@
 
 Laplace-Native's eight public headers under `include/laplace/` (`laplace.h`, `consensus.h`, `geometry.h`, `highway.h`, `json.h`, `linalg.h`, `perfcache.h`, `tier0.h`) declare every shared operation: identity, UTF-8, tier 0 and its flags, fixed-point coordinates, composition, text decomposition, geometry packing, trajectory matching, 4D and S³ geometry, consensus, perf-caches, JSON, linear algebra, model kernels, and the pull's search frontier, with bit-identical results on every CPU whichever SIMD path runs.
 
-`Laplace-postgres`, `Laplace-Engine`, and `Laplace-MCP` consume the installed `LaplaceNative` CMake package (`find_package(LaplaceNative CONFIG REQUIRED)`) and keep no copy of any operation, while .NET consumers bind to the AST-generated `Laplace.Native.Interop` package (`tools/csharp/generate.mjs`). Exported targets: `Laplace::laplace` and `Laplace::laplace_static` (core library, linked with `Laplace::math` over CORE-MATH), `Laplace::text` (UAX #29 decomposition over ICU 78), `Laplace::model` (model kernels over MKL and OpenMP), and `Laplace::linalg` (vectorized, multi-threaded Eigen and Spectra behind a pure C ABI).
+`Laplace-postgres`, `Laplace-Engine`, and `Laplace-MCP` consume the installed `LaplaceNative` CMake package (`find_package(LaplaceNative CONFIG REQUIRED)`) and keep no copy of any operation, while .NET consumers bind to the AST-generated `Laplace.Native.Interop` package (`tools/csharp/generate.mjs`). Exported targets: `Laplace::laplace` and `Laplace::laplace_static` (core library, linked with `Laplace::math` over CORE-MATH), `Laplace::text` (UAX #29 decomposition over ICU 78), `Laplace::model` (model kernels over MKL reproducible mode and OpenMP), and `Laplace::linalg` (vectorized 128-bit `Packet2d` Eigen and Spectra with `EIGEN_NO_CPUID EIGEN_DONT_PARALLELIZE` behind a pure C ABI).
 
 ## Public headers
 
@@ -90,10 +90,10 @@ Measured: discrete Fréchet on 1,000 × 1,000 vertices, 3.8 ms; 4D squared dista
 
 ## Model and linear-algebra kernels: rowsig.c, knn.c, linalg.cpp
 
-- `int lp_mkl_reproducible(void)`: configures Intel MKL threading and numerical settings for the active host ISA (using full AVX2/AVX-512 vectorization rather than capping AVX-512 hosts to AVX2).
+- `int lp_mkl_reproducible(void)`: locks Intel MKL conditional numerical reproducibility via `mkl_cbwr_set(MKL_CBWR_AVX2 | MKL_CBWR_STRICT)` so AVX2 and AVX-512 hosts produce bit-exact identical results.
 - `size_t lp_rowsig(const float *A, size_t m, const float *B, size_t n, size_t r, float scale, float zmin, uint32_t cap, lp_rowsig_hit *out, size_t out_cap, lp_rowsig_stats *stats)`: low-level MKL matrix-product row scorer in `Laplace::model`. Note: full model assimilation uses structural/spectral floor detection (identifying genuine circuit structure per the lottery-ticket principle rather than relying on an arbitrary hardcoded `zmin` noise floor or fixed `top-K` cap).
 - `int lp_knn_exact(...)` / `lp_knn_exact_d(...)` (`knn.c`, `Laplace::model`): exact *k* nearest neighbors by squared Euclidean distance summed in `double`, ordered deterministically by `(distance, base_row_index)` independently of OpenMP thread count.
-- `lp_eigenmap`, `lp_procrustes`, `lp_gram_schmidt` (`linalg.h`, `Laplace::linalg`): Laplacian eigenmaps (Spectra symmetric Lanczos), orthogonal Procrustes (JacobiSVD), and Householder QR orthonormalization using full hardware-vectorized, multi-threaded Eigen and Spectra.
+- `lp_eigenmap`, `lp_procrustes`, `lp_gram_schmidt` (`linalg.h`, `Laplace::linalg`): Laplacian eigenmaps (Spectra symmetric Lanczos with deterministic `lp_id`-ordered tie-break and positive-first-nonzero sign gauge), proper orthogonal Procrustes ($\det R = +1$, JacobiSVD), and incremental classical Gram-Schmidt with DGKS re-orthogonalization using vectorized 128-bit `Packet2d` Eigen and Spectra (`LP_ISA_PACKET128`, `EIGEN_NO_CPUID`, `EIGEN_DONT_PARALLELIZE`).
 
 ## Consensus: consensus.c, consensus.h
 

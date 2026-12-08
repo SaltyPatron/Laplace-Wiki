@@ -130,12 +130,12 @@ Zero-SPI Direct-AM C functions inspect partitioned `entity`, `physicality`, `att
 | `laplace_standing_counts(ids blake3[])` | `(matched bigint, orphaned bigint)` | counts matched `consensus` standings and orphaned IDs across partitions |
 | `laplace_attestation_count(target_witness blake3 DEFAULT NULL)` | `bigint` | total or per-witness claim testimony row count across `0..f` partitions (excluding `claim = witness` self-registration rows) |
 | `laplace_nonempty()` | `(has_entities boolean, has_standings boolean)` | early-exit partition scan indicating whether any `entity` or `consensus` rows exist |
-| `laplace_entity_tier_sample()` | `SETOF (tier smallint, estimated bigint)` | sampled tier distribution from non-empty `entity` partitions |
-| `laplace_entity_tier_count(target_tier smallint)` | `bigint` | exact entity count at `target_tier` across non-empty partitions |
+| `laplace_entity_tier_sample()` | `SETOF (tier smallint, estimated bigint)` | sampled structural tier distribution from non-empty `physicality` tier partitions (`physicality_t0`..`physicality_t8plus`) |
+| `laplace_entity_tier_count(target_tier smallint)` | `bigint` | exact trajectory count at `target_tier` on `physicality` |
 | `laplace_replay_export(include_files boolean DEFAULT false)` | `SETOF (claim blake3, trunk blake3, games float8, tokens float8, score float8, "position" integer)` | streams non-file (or all) `attestation` rows across `0..f` partitions for offline replay/evaluation |
 | `laplace_label_text(id bytea, null_if_hex boolean DEFAULT false)` | `text` | single-entity realized label, returning `NULL` instead of hex fallback when `null_if_hex = true` |
 | `laplace_label_array(ids bytea[], null_if_hex boolean DEFAULT false)` | `text[]` | batch realized labels matching `ids` order, returning `NULL` entries instead of hex fallback when `null_if_hex = true` |
-| `laplace_hilbert_neighbors(anchor geometry, exclude_id blake3 DEFAULT NULL, k integer DEFAULT 16, target_tier smallint DEFAULT 0)` | `SETOF (id blake3, hilbert bigint, anchor_hilbert bigint)` | nearest entities by signed Hilbert distance on `entity_tier_hilbert` at `target_tier` |
+| `laplace_hilbert_neighbors(anchor geometry, exclude_id blake3 DEFAULT NULL, k integer DEFAULT 16, target_tier smallint DEFAULT 0)` | `SETOF (id blake3, hilbert bigint, anchor_hilbert bigint)` | nearest entities by signed Hilbert distance on `entity_hilbert` (filtered to `physicality` `target_tier` when specified) |
 | `laplace_constellation_sample(buckets integer DEFAULT 64)` | `SETOF (ord integer, id blake3, x float8, y float8, z float8, m float8, radius float8, path_len integer, hilbert bigint)` | stratified `entity` sample across Hilbert/partition buckets with realized 4D coordinates and radius |
 
 ## The highway and the banks

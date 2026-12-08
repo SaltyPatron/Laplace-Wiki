@@ -8,7 +8,7 @@ Every Laplace build uses one compiler, one set of floating-point flags, and one 
 
 | Compiler | Flags | Why |
 | --- | --- | --- |
-| `icx` | `-fp-model=precise -ffp-contract=off -fno-fast-math -march=x86-64-v2 -Wno-overriding-option -O3` | applied to deterministic identity, Tier-0 $S^3$ placement, and geometry kernels so `icx` does not fuse multiplies/adds or auto-dispatch (`-ax…`, `-xHost`); dense linear algebra (`Eigen`, `Spectra`, `MKL`) uses full hardware vectorization and multi-threading |
+| `icx` | `-fp-model=precise -ffp-contract=off -fno-fast-math -march=x86-64-v2 -Wno-overriding-option -O3` | applied to deterministic identity, Tier-0 $S^3$ placement, geometry, and linear-algebra kernels so `icx` does not fuse multiplies/adds or auto-dispatch (`-ax…`, `-xHost`); `Laplace::linalg` locks vectorized 128-bit `Packet2d` Eigen/Spectra (`EIGEN_NO_CPUID EIGEN_DONT_PARALLELIZE`) and `Laplace::model` locks MKL reproducible mode (`MKL_CBWR_AVX2 \| MKL_CBWR_STRICT`) |
 | `gcc` | `-ffp-contract=off -fno-fast-math -march=x86-64-v2 -O3` | the cross-compiler determinism check |
 | per-ISA translation units | `-march=x86-64-v3` for `isa/scan_avx2.c`, `isa/row_avx2.c`, `isa/s3_avx2.c`, `isa/hilbert_bmi2.c`, `isa/dot_avx2.c`; `+ -mavxvnni` for `isa/dot_avxvnni.c`; `-march=x86-64-v4` for `isa/scan_avx512.c`, `isa/row_avx512.c`, `isa/dot_avx512.c`; `+ -mavx512vnni` for `isa/dot_avx512vnni.c` | explicit kernels compiled per ISA level in their own units and dispatched at run time by `lp_cpu_active()` (`cpu.c`) |
 
@@ -33,7 +33,7 @@ Generator: Ninja. Test presets `icx-release` and `gcc-release` run `ctest` with 
 | Laplace-Native | `Laplace::laplace_static` (`liblaplace.a`), `Laplace::laplace` (`liblaplace.so` / `laplace.dll`) | `src/core/*.c`, `src/codecs/*.c`, `src/consensus/*.c`, `src/geom/*.c`, `src/os/*.c`, `src/text/{flags,highway}.c`, `src/isa/*.c` | `BLAKE3::blake3`, `Laplace::math`, `m pthread` | |
 | Laplace-Native | `Laplace::text` (`laplace_text`) | `src/text/{text,ids,utf8,decimal}.c` | `laplace_static`, ICU | ICU 78 at `$LAPLACE_ICU_DIR` |
 | Laplace-Native | `Laplace::model` (`laplace_model`) | `src/linalg/{rowsig,knn}.c` | `MKL::MKL`, `OpenMP::OpenMP_C` | oneAPI MKL + OpenMP |
-| Laplace-Native | `Laplace::linalg` (`laplace_linalg`) | `src/linalg/linalg.cpp` | vectorized, multi-threaded Eigen + Spectra | `$LAPLACE_EIGEN_DIR`, `$LAPLACE_SPECTRA_DIR` |
+| Laplace-Native | `Laplace::linalg` (`laplace_linalg`) | `src/linalg/linalg.cpp` | vectorized 128-bit `Packet2d` Eigen + Spectra (`EIGEN_NO_CPUID`, `EIGEN_DONT_PARALLELIZE`) | `$LAPLACE_EIGEN_DIR`, `$LAPLACE_SPECTRA_DIR` |
 | Laplace-Native | `Laplace::math` (`lp_crmath` alias) | CORE-MATH binary64 functions under libm names | | `$LAPLACE_COREMATH` + `Laplace-Operations/math` |
 | Laplace-Native | `blake3` | BLAKE3 C and SSE2/SSE4.1/AVX2/AVX-512 assembly | | `$LAPLACE_BLAKE3_DIR` |
 | Laplace-Native | `csharp_bindings`, `csharp_package` | AST-generated `LaplaceNative.g.cs` + `Laplace.Native.Interop` NuGet (`win-x64` / `linux-x64`) | `laplace` | `node`, `dotnet` |

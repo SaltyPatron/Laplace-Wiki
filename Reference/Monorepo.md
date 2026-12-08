@@ -116,7 +116,7 @@ Every conversation surface (`/v1/chat/completions`, `/v1/completions`, MCP `chat
 | path vertex | 212 bits: id, ordinal, run, 52 flag bits with five vertex classes (P2) | `43 + 43 + 42` bits of id + 28 spare bits in X, Y, Z; run (`30b`), `said` (`3b`), `outcome` (`2b`), `position` (`18b`) in M |
 | masks | 32-byte `highway_mask` and `qualifier_mask` | single fixed 8-byte `bigint` carrier (`manifest/banks.tsv`: `kind` 8@0 and `upos` 17@8 flag banks + 4 `slot + 1` enum banks: `lexfile`, `deprel`, `vnrole`, `wnframe`) |
 | composition coordinate | centroid; Karcher mean in the managed model path (P3) | exact 128-bit integer centroid |
-| partitioning | `HASH` 64 ways, by id or by subject (256 partitions) | `entity` canonically keyed by `id PRIMARY KEY` (current `RANGE (tier)` on `entity` is a known schema defect being eliminated); `physicality` by tier, `attestation`/`consensus` 16 hex ranges |
+| partitioning | `HASH` 64 ways, by id or by subject (256 partitions) | 57 partitions: tier-free `entity` (`id PRIMARY KEY`), `attestation`, and `consensus` each 16 hex ranges (`0`..`f`); `physicality` 9 tier ranges (`t0`..`t8plus`) |
 | a claim | a row of `attestations` with a typed `type_id` and masks; the cell a row of `consensus` | an n-ary composition in `entity` and `physicality`, attested in `attestation`, rated in `consensus` |
 | the fold | one rating period per cell over all its evidence; deviation widens with time (T3) | incremental per-witness game series and order-independent rooted `lp_series`, no time decay |
 | trust | class prior *w* → opponent deviation `350 + (30 − 350)·w`, rating `1500 ± 320` | `s_eff = 0.5 + \|t\|(score − 0.5)` with continuous precision and `dependence_root` saturation (`consensus.h`) |

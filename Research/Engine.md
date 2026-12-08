@@ -3,7 +3,7 @@
 The first shared components of the real implementation, Laplace-Native and Laplace-postgres, were measured on a tuned PostgreSQL server with the Gutenberg corpus, and every number on this page comes from their benchmarks.
 
 > [!NOTE]
-> The measurements on this page were recorded on the earlier 52-partition prototype layout prior to the 4-table, 50-partition `CREATE EXTENSION laplace` schema (`9 + 9` tier range partitions on `entity` and `physicality`, `16 + 16` hex range partitions on `attestation` and `consensus`).
+> The measurements on this page were recorded on an earlier 52-partition prototype layout prior to the 4-table, 57-partition `CREATE EXTENSION laplace` schema (`16` hex range partitions on tier-free `entity`, `9` tier range partitions on `physicality`, `16 + 16` hex range partitions on `attestation` and `consensus`).
 
 ## Setup
 
