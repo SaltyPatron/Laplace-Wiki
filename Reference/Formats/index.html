@@ -1,0 +1,2628 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The Laplace documentation.">
+      
+      
+      
+        <link rel="canonical" href="https://saltypatron.github.io/Laplace-Wiki/Reference/Formats/">
+      
+      
+        <link rel="prev" href="../Build/">
+      
+      
+        <link rel="next" href="../Schema/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Formats - Laplace</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/brand.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Laplace">
+  <meta property="og:title" content="Formats - Laplace">
+  <meta property="og:description" content="The Laplace documentation.">
+  <meta property="og:url" content="https://saltypatron.github.io/Laplace-Wiki/Reference/Formats/">
+  <meta property="og:image" content="https://saltypatron.github.io/Laplace-Wiki/assets/social-preview.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://saltypatron.github.io/Laplace-Wiki/assets/social-preview.jpg">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#formats" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Laplace" class="md-header__button md-logo" aria-label="Laplace" data-md-component="logo">
+      
+  <img src="../../assets/laplace-icon.webp" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Laplace
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Formats
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/SaltyPatron/Laplace-Wiki" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    SaltyPatron/Laplace-Wiki
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../Repositories/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Repository documentation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../Architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Engineering/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Engineering
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Sequence/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Sequence
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Storage/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Storage
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Semantics/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Semantics
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Corpora/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Corpora
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../Query/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Query
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Operations/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Operations
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Research/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Research
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../Spitball/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Spitball
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Laplace" class="md-nav__button md-logo" aria-label="Laplace" data-md-component="logo">
+      
+  <img src="../../assets/laplace-icon.webp" alt="logo">
+
+    </a>
+    Laplace
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/SaltyPatron/Laplace-Wiki" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    SaltyPatron/Laplace-Wiki
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Repositories/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repository documentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../Engineering/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engineering
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../Sequence/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sequence
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../Storage/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Storage
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../Semantics/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Semantics
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../Corpora/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Corpora
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Query/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Query
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../Operations/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Repositories/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repositories
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Monorepo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monorepo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Build/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formats
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The ID
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-tier-0-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The tier-0 record
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-flags-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The flags record
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#coordinates-and-the-wall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coordinates and the wall
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-hilbert-value" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Hilbert value
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-packed-path-vertex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The packed path vertex
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The packed path vertex">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ewkb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EWKB
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#binary-wire-formats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Binary wire formats
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-engines-node-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The engine's node table
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-highways-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The highway's files
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-recipe-firmware-and-layout-text-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The recipe, firmware, and layout text files
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Schema/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Schema
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SQL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Native/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Native
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CLI/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Recipes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recipes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Firmware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Firmware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Ingest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ingest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Reads/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reads
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Laplace-MCP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Laplace-MCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Checks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Checks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Types, masks and the highway
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../Research/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Spitball/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spitball
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The ID
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-tier-0-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The tier-0 record
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-flags-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The flags record
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#coordinates-and-the-wall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coordinates and the wall
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-hilbert-value" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Hilbert value
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-packed-path-vertex" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The packed path vertex
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The packed path vertex">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ewkb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EWKB
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#binary-wire-formats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Binary wire formats
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-engines-node-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The engine's node table
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-highways-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The highway's files
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-recipe-firmware-and-layout-text-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The recipe, firmware, and layout text files
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Reference
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/SaltyPatron/Laplace-Wiki/edit/main/Reference/Formats.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+    
+      
+    
+    <a href="https://github.com/SaltyPatron/Laplace-Wiki/raw/main/Reference/Formats.md" title="View source of this page" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
+    </a>
+  
+
+
+<h1 id="formats">Formats<a class="headerlink" href="#formats" title="Permanent link">&para;</a></h1>
+<p>Every byte layout Laplace writes or reads: the 128-bit ID, the 64-byte tier-0 record and its fingerprint, the 32-byte flags record and its layout file, the fixed-point coordinate and the wall, the Hilbert value, the packed path vertex, the EWKB path, the binary parameters and COPY rows, and the engine's in-memory node table.</p>
+<h2 id="the-id">The ID<a class="headerlink" href="#the-id" title="Permanent link">&para;</a></h2>
+<p><code>lp_id</code>: 16 bytes, <code>uint8_t b[16]</code>. The first 16 bytes of BLAKE3's 256-bit output; BLAKE3 is an extendable-output function whose shorter outputs are prefixes of longer ones, so <code>digest(16) == digest(32)[:16]</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Of</th>
+<th>Input to BLAKE3</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a codepoint</td>
+<td>its UTF-8 bytes, 1 to 4; a surrogate written in the generalized 3-byte form</td>
+<td><code>lp_id_codepoint</code></td>
+</tr>
+<tr>
+<td>a composition of <em>n</em> ≥ 2 children</td>
+<td>the children's 16-byte IDs, contiguous, in order, repeats included: <code>16 n</code> bytes</td>
+<td><code>lp_id_compose</code></td>
+</tr>
+<tr>
+<td>a composition of one child</td>
+<td>no hash: the child's ID</td>
+<td><code>lp_id_compose</code>, <code>lp_ref_compose</code></td>
+</tr>
+<tr>
+<td>a UTF-8 string as one composition of its codepoints</td>
+<td>the codepoint IDs in order</td>
+<td><code>lp_id_codepoints_utf8</code></td>
+</tr>
+<tr>
+<td>a file's content</td>
+<td>the Merkle composition of its content tree (never salted with mutable OS <code>stx_mtime</code> or <code>pathname</code> so identical content collides identically across paths and timestamps; filesystem provenance attaches separately as metadata/witness records)</td>
+<td><code>file_close</code></td>
+</tr>
+</tbody>
+</table>
+<p>Text form: 32 lowercase hexadecimal digits, byte 0 first (<code>id_text</code>, <code>blake3_out</code>). Golden values: <code>A</code> is <code>32684bfa28c0c84d6f210511aace0efc</code>; the word <code>Holmes</code>, <code>[H,o,l,m,e,s]</code>, is <code>5b7e40e9a23ae55eaccd45646934977d</code>.</p>
+<h2 id="the-tier-0-record">The tier-0 record<a class="headerlink" href="#the-tier-0-record" title="Permanent link">&para;</a></h2>
+<p><code>lp_tier0_record</code>, 64 bytes, <code>_Static_assert</code>ed; the file is <code>LP_NCP</code> = 1,114,112 records <strong>sorted strictly in ascending 16-byte <code>id</code> order (<code>memcmp</code>)</strong>, 71,303,168 bytes, at <code>$LAPLACE_TIER0</code> (<code>lp_tier0_map</code> validates strict ID order and builds an <span class="arithmatex">\(O(1)\)</span> <code>codepoint -&gt; slot</code> index in memory for <code>lp_tier0_at</code>, plus an ID index for <code>lp_tier0_find</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>Size</th>
+<th>Field</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>16</td>
+<td><code>id</code></td>
+<td>the codepoint's ID</td>
+</tr>
+<tr>
+<td>16</td>
+<td>32</td>
+<td><code>m[4]</code></td>
+<td>four <code>int64_t</code>: the fixed-point coordinate, value <code>m / 2^53</code> on each axis</td>
+</tr>
+<tr>
+<td>48</td>
+<td>8</td>
+<td><code>hilbert</code></td>
+<td><code>uint64_t</code>: the 4D Hilbert value of the coordinate</td>
+</tr>
+<tr>
+<td>56</td>
+<td>4</td>
+<td><code>rank</code></td>
+<td><code>uint32_t</code>: the codepoint's rank in the DUCET total order</td>
+</tr>
+<tr>
+<td>60</td>
+<td>4</td>
+<td><code>pad</code></td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p><code>lp_tier0_map</code> refuses a file whose size is not exactly <code>LP_NCP × 64</code>. Its fingerprint is BLAKE3-256 over the whole table (<code>lp_tier0_fingerprint</code>), which <code>laplace tier0</code> prints beside a second BLAKE3-256 over the DUCET order written as 3-byte big-endian codepoints in rank order. The prototype's <code>fingerprint.txt</code> recorded the same table's SHA-256, <code>1710d2d9…</code>, and the order's SHA-256, <code>31548536…</code>; the built fingerprint is BLAKE3 and is what <code>laplace_fingerprint()</code> reports.</p>
+<h2 id="the-flags-record">The flags record<a class="headerlink" href="#the-flags-record" title="Permanent link">&para;</a></h2>
+<p><code>lp_flags</code>, 32 bytes, 256 bits, one per codepoint; the file is <code>LP_NCP × 32</code> bytes at <code>lp_flags_path()</code>. A bit for each binary property in the order <code>PropertyAliases.txt</code> lists them, then a field for each enumerated or catalog property as wide as its value list needs, the value being its place in <code>PropertyValueAliases.txt</code>'s list. Bits are set with <code>set_bits(rec, bit, width, v)</code>: bit <em>i</em> of the field goes to bit <code>bit + i</code> of the record, least-significant first within each byte.</p>
+<p>The layout file, the flags path plus <code>.layout</code>, is tab-separated, one field per line, <code>#</code> lines ignored: <code>bit</code>, <code>width</code>, <code>name</code> (the short property name), <code>say</code> (the long name), and the values as <code>short=long</code> pairs separated by spaces. <code>lp_flags_map</code> reads it once into <code>lp_layout</code>: <code>lp_field { name[32], say[64], bit, width, nvalues, first }</code> and <code>lp_value { name[48], say[64] }</code>. Names match by UAX #44's loose rule, LM3: case, spaces, underscores, and hyphens do not count (<code>lp_name_same</code>).</p>
+<h2 id="coordinates-and-the-wall">Coordinates and the wall<a class="headerlink" href="#coordinates-and-the-wall" title="Permanent link">&para;</a></h2>
+<p><code>lp_coord</code>: <code>int64_t m[4]</code>, value <code>m / 2^53</code> per axis; <code>LP_FIXED_ONE</code> = 2^53 = 9007199254740992.0. Every such value is an exact <code>double</code>, so the columns stay <code>float8</code> while all arithmetic is integer.</p>
+<ul>
+<li><strong>Centroid</strong> (<code>lp_coord_centroid</code>, <code>lp_ref_compose</code>): <code>s[d] = Σ m_i[d]</code> in <code>__int128</code>; <code>out[d] = s[d] / n</code> with C's division, which truncates toward zero. Golden: <code>[2, −2, 0, 0]</code> from children summing to <code>[5, −5, 0, 0]</code> over 2; no overflow at <code>INT64_MAX / 2</code>.</li>
+<li><strong>The wall</strong> (<code>lp_coord_inside</code>): <code>Σ m[d]²</code> in <code>unsigned __int128</code>, inside when <code>≤ 2^106</code>. The edge is inside; one more is outside.</li>
+<li><strong>Tier-0 nudge</strong> (<code>laplace tier0</code>): rounds <code>x · 2^53</code> under explicit round-to-nearest-even (<code>FE_TONEAREST</code>, never relying on ambient FPU rounding mode, with deterministic total-order tie-breaking on placement sort); while <code>Σ m² &gt; 2^106</code>, the largest <code>|m[j]|</code> moves one unit toward zero. 624,971 units moved on the reference generation.</li>
+<li><strong>A real point as geometry</strong>: <code>lp_ewkb_point4</code> writes a POINT ZM of 37 bytes, <code>x[d] = m[d] / 2^53</code>, M carrying the fourth axis. The database column <code>entity.coord</code> is <code>geometry(PointZM)</code>.</li>
+</ul>
+<h2 id="the-hilbert-value">The Hilbert value<a class="headerlink" href="#the-hilbert-value" title="Permanent link">&para;</a></h2>
+<p><code>lp_hilbert4</code>: maps each exact fixed-point coordinate <code>m[d] ∈ [−2^53, 2^53]</code> directly to its 16-bit grid coordinate <code>g[d] ∈ [0, 65535]</code> via exact integer shift (<code>(m[d] + 2^53) &gt;&gt; 38</code>, clamped to <code>[0, 65535]</code>, avoiding dynamic FPU-mode float conversions). Skilling's axes-to-transpose over 4 axes of 16 bits, branchless (<code>hilbert_transpose</code>), then the interleave: bit <em>b</em> of axis <em>i</em> goes to bit <code>4b + (3 − i)</code> of the 64-bit value; <code>pdep</code> on x86-64-v3, scalar otherwise, same result. Stored in <code>entity.hilbert</code> as <code>bigint</code> with the top bit flipped, <code>h ^ 0x8000000000000000</code>, so <code>bigint</code> order equals Hilbert order (<code>physicality</code> carries no separate <code>hilbert</code> column; bulk loads inherit <code>entity.hilbert</code> in memory for Hilbert-ordered insertion).</p>
+<h2 id="the-packed-path-vertex">The packed path vertex<a class="headerlink" href="#the-packed-path-vertex" title="Permanent link">&para;</a></h2>
+<p>A path is a POINT ZM or LINESTRING ZM whose vertices are not positions. Each vertex is 32 bytes: X, Y, Z, M as doubles.</p>
+<ul>
+<li><strong>X, Y, Z carry the constituent's ID</strong> (<code>lp_id_to_xyz</code>): the 16 bytes read as one little-endian 128-bit integer <em>v</em>; <code>part0 = v &amp; (2^43 − 1)</code>, <code>part1 = (v &gt;&gt; 43) &amp; (2^43 − 1)</code>, <code>part2 = v &gt;&gt; 86</code> (42 bits); each part is placed in the low mantissa bits of a double whose exponent field is 1021 (<code>EXP_BITS = 1021 &lt;&lt; 52</code>), sign 0, so every value lies in <code>[0.25, 0.5)</code>. <code>lp_xyz_to_id</code> reads only the ID's own bits of each, 43, 43 and 42 (<code>lp_xyz_id_mask</code>), and reassembles <em>v</em>. The 28 bits the ID leaves, 9, 9 and 10, are the vertex's spare bits (<code>lp_xyz_spare</code>, <code>lp_xyz_spare_set</code>): bits 0 to 3 a tag saying which layout they are in, 4 to 27 its payload, 0 for none; a value there never changes which entity the vertex is, and the scans compare through the ID's bits only. Round-trip is exact for every ID; measured 104 M per second per core.</li>
+<li><strong>M carries the vertex's metadata</strong> as an exact 53-bit integer in a double (<code>lp_m_bits</code>, <code>lp_m_full</code>):</li>
+<li>bits <code>0..29</code> (<code>30</code> bits, <code>LP_M_RUN_BITS</code>): run length, how many times the child is repeated, <code>1</code> or more (<code>lp_m_run</code>);</li>
+<li>bits <code>30..32</code> (<code>3</code> bits, <code>LP_M_SAID_BITS</code>): what the vertex is said to be within the path (<code>0</code> ordinary constituent, <code>LP_SAID_CLAIM = 1</code>, <code>LP_SAID_RECORD = 2</code>, <code>LP_SAID_TUPLE = 3</code>, <code>LP_SAID_METADATA = 4</code>, <code>LP_SAID_HOLDS = 5</code>, <code>LP_SAID_VOICE = 6</code>, <code>LP_SAID_DEPENDENCE = 7</code>, <code>lp_m_said</code>);</li>
+<li>bits <code>33..34</code> (<code>2</code> bits, <code>LP_M_OUTCOME_BITS</code>): how a record's claim vertex was said (<code>LP_OUTCOME_WIN = 0</code>, <code>LP_OUTCOME_DRAW = 1</code>, <code>LP_OUTCOME_LOSS = 2</code>, <code>LP_OUTCOME_SCORE = 3</code> whose continuous score in <code>(0, 1)</code> is carried in the vertex's spare bits as <code>score × 2^24</code> under tag <code>LP_SPARE_SCORE = 1</code>, <code>lp_m_outcome</code>, <code>lp_outcome_of</code>, <code>lp_outcome_score</code>);</li>
+<li>bits <code>35..52</code> (<code>18</code> bits, <code>LP_M_POSITION_BITS</code>): 1-based ordinal position among claims said together (<code>0</code> = none, saturating at <code>262,143</code>, <code>lp_m_position</code>).
+  A run of identical children is one vertex.</li>
+<li><strong>Atoms</strong>: a POINT ZM holding the codepoint's own ID with run 1.</li>
+</ul>
+<h3 id="ewkb">EWKB<a class="headerlink" href="#ewkb" title="Permanent link">&para;</a></h3>
+<p><code>lp_ewkb_path</code> and <code>lp_ewkb_runs</code> write little-endian EWKB: byte 0 = 1; type = <code>1 | 0x80000000 | 0x40000000</code> (POINT ZM, <code>0xC0000001</code>) when there is one run, else <code>2 | Z | M</code> (LINESTRING ZM, <code>0xC0000002</code>) followed by the 4-byte vertex count; then the vertices. A one-run path is 37 bytes; an <em>n</em>-run path is <code>9 + 32 n</code>. <code>lp_ewkb_vertices</code> parses either, with an optional SRID, and returns a pointer to the first vertex. The extension reads PostGIS's serialization version 2 directly (<code>geo_of</code>): flags byte 7 must have <code>Z</code>, <code>M</code>, and <code>VERSION</code>; an extended header or bounding box is skipped; the vertex block is the same 32-byte layout, so Native's kernels take it after a 9-byte header is built on the stack (<code>as_ewkb</code>).</p>
+<p>Paths move only as EWKB and binary COPY; WKT at default precision changed 93.5% of coordinates.</p>
+<h2 id="binary-wire-formats">Binary wire formats<a class="headerlink" href="#binary-wire-formats" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>A <code>blake3[]</code> parameter</strong> (<code>ids_param</code> / <code>lp_pg_ids</code>): a 20-byte array header of big-endian <code>int32</code>s, <code>ndim = 1</code>, <code>flags = 0</code>, <code>elem oid = id_oid</code> (the type's OID, read once with <code>SELECT 'blake3'::regtype::oid</code>), <code>n</code>, <code>lbound = 1</code>; then per element a 4-byte length 16 and the 16 bytes. <code>20 + 20 n</code> bytes, sent in binary with <code>PQexecParams</code>.</li>
+<li><strong>Binary COPY</strong> (<code>db.c</code>, <code>lp_copy_*</code>): the 19-byte header <code>PGCOPY\n\xff\r\n\0</code> + flags 0 + extension length 0; per row a big-endian <code>int16</code> field count, then per field a big-endian <code>int32</code> length and the bytes; NULL is length <code>0xFFFFFFFF</code>; the trailer is <code>int16</code> −1. Rows:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>entity</code> / <code>stage.lp_entity_*</code></td>
+<td><code>id</code> 16 B; <code>coord</code> EWKB POINT ZM 37 B; <code>hilbert</code> int64, top bit flipped; <code>mask</code> <code>bigint</code> (8 B big-endian int64)</td>
+</tr>
+<tr>
+<td><code>physicality</code> / <code>stage.lp_physicality_*</code></td>
+<td><code>entity</code> 16 B; <code>tier</code> int16; <code>path</code> EWKB; <code>mask</code> <code>bigint</code> (8 B big-endian int64, bit <em>b</em> = <code>1ULL &lt;&lt; b</code>)</td>
+</tr>
+<tr>
+<td><code>attestation</code></td>
+<td><code>claim</code> 16 B; <code>witness</code> 16 B; <code>lineage</code> 16 B or NULL; <code>games</code> int64; <code>tokens</code> int64; <code>score</code> float8; <code>position</code> int32 or NULL; <code>trust</code> float8 or NULL</td>
+</tr>
+<tr>
+<td><code>consensus</code></td>
+<td><code>claim</code> 16 B; <code>rating</code>, <code>deviation</code>, <code>volatility</code> float8; <code>matches</code> int64 (<code>bigint</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Results are requested in binary (<code>PQexecParams</code> with result format 1); <code>float8</code> and <code>bigint</code> columns are read as big-endian 8-byte values and <code>int4</code> as big-endian 4-byte.</p>
+<h2 id="the-engines-node-table">The engine's node table<a class="headerlink" href="#the-engines-node-table" title="Permanent link">&para;</a></h2>
+<p>In memory during an ingest (<code>table.c</code>): one flat table of slots shared by every thread without a lock, open addressing by linear probing; a slot is empty, or the ID's tag over the node's index, claimed by compare-and-swap. <code>Node { id; int64_t m[4]; uint64_t voff; uint32_t nv, len; uint8_t tier, keep, kind, live; }</code> (<code>kind</code>: the bits of what whatever holds it says it is; <code>live</code>: a node, not an unused place) and the vertex array <code>Vtx { id; uint64_t m; }</code> packed, where <code>m</code> is M as it will be written (<code>lp_m_full</code>). <code>keep</code> states during a load: 0 not looked for, 1 new and to be written, 2 recorded already, 3 in the frontier, 5 a file trunk held back to be written last.</p>
+<h2 id="the-highways-files">The highway's files<a class="headerlink" href="#the-highways-files" title="Permanent link">&para;</a></h2>
+<p><code>laplace highway</code> writes the single-file, versioned, checksummed highway beside tier 0 (<code>$LAPLACE_HIGHWAY</code>, <code>lp_highway_write</code> in <code>highway.h</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>records &amp; edges</td>
+<td>one <code>lp_tier0_record</code> per type, its rank the type's slot and its <code>pad</code> the content's tier; then the edges, each a pair of 32-bit slots (<code>lp_edge</code>), grouped by the pair of lists</td>
+</tr>
+<tr>
+<td><code>layout</code></td>
+<td>tab-separated descriptor rows: <code>records N</code>; <code>edges-count N</code>; <code>list NAME TITLE FIRST COUNT</code>; <code>edges A B FIRST COUNT</code>; <code>bank NAME LIST GROUP CARRIER WIDTH OFFSET ENCODING</code>, copied from <code>banks.tsv</code></td>
+</tr>
+<tr>
+<td><code>keys</code> &amp; <code>identifiers</code></td>
+<td><code>LIST KEY SLOT</code> local keys and cross-list pointer resolutions (such as release-local WordNet offsets resolved to canonical targets and recorded nowhere in the DAG), plus ordered UTF-8 identifier components per slot. Every highway node is the canonical Tier-0 composition of its own shared identifier (<code>i46360</code>, <code>eng</code>, <code>abandon.01</code>, <code>give-13.1</code>, <code>va:0001f</code>, <code>NOUN</code>), deterministic from <code>tier0.bin</code> alone without sidecar files</td>
+</tr>
+</tbody>
+</table>
+<p>Laplace-Native's manifest defines the canonical banks, lists, and crosswalk maps: <code>manifest/banks.tsv</code> (<code>bank list group carrier width offset encoding</code>), <code>manifest/slots/LIST.tsv</code> (<code>slot id status key</code>), and <code>manifest/maps/*.tsv</code> (cross-list slot edges). <code>laplace highway</code> reads <code>manifest/</code> and <code>tier0.bin</code> to emit the rebuildable <code>highway.bin</code> ROM artifact without mutating tracked git manifest files in place.</p>
+<h2 id="the-recipe-firmware-and-layout-text-files">The recipe, firmware, and layout text files<a class="headerlink" href="#the-recipe-firmware-and-layout-text-files" title="Permanent link">&para;</a></h2>
+<p>Their grammars are on <a href="../Recipes/">Recipes</a> and <a href="../Firmware/">Firmware</a>. All three are plain text, one directive per line, <code>#</code> starting a comment, names of several words between double quotes.</p>
+<hr />
+<p><strong>Linked from</strong></p>
+<ul>
+<li><a href="../../Sequence/">Sequence</a></li>
+<li><a href="../../Sequence/Registries/">6. Registries</a></li>
+<li><a href="../../Sequence/Perfcaches/">7. Perfcaches</a></li>
+<li><a href="../../Sequence/Export/">25. Export</a></li>
+<li><a href="../../Sequence/Conflicts/">30. Conflicts</a></li>
+<li><a href="../">Reference</a></li>
+<li><a href="../Native/">Native</a></li>
+<li><a href="../Glossary/">Glossary</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../Build/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Build">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Build
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../Schema/" class="md-footer__link md-footer__link--next" aria-label="Next: Schema">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Schema
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Anthony Hart. All rights reserved.
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/SaltyPatron/Laplace-Wiki" target="_blank" rel="noopener" title="Laplace-Wiki on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://github.com/SaltyPatron/Laplace-Wiki/discussions" target="_blank" rel="noopener" title="Discussions" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M384 144c0 97.2-86 176-192 176-26.7 0-52.1-5-75.2-14l-81.6 43.2c-9.3 4.9-20.7 3.2-28.2-4.2s-9.2-18.9-4.2-28.2l35.6-67.2C14.3 220.2 0 183.6 0 144 0 46.8 86-32 192-32s192 78.8 192 176m0 368c-94.1 0-172.4-62.1-188.8-144 120-1.5 224.3-86.9 235.8-202.7 83.3 19.2 145 88.3 145 170.7 0 39.6-14.3 76.2-38.4 105.6l35.6 67.2c4.9 9.3 3.2 20.7-4.2 28.2s-18.9 9.2-28.2 4.2L459.2 498c-23.1 9-48.5 14-75.2 14"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://patreon.com/SaltyPatron" target="_blank" rel="noopener" title="Support Laplace on Patreon" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M490 153.8c-.1-65.4-51-119-110.7-138.3-74.2-24-172-20.5-242.9 12.9C50.6 68.9 23.6 157.7 22.6 246.2 21.8 319 29 510.6 137.2 512c80.3 1 92.3-102.5 129.5-152.3 26.4-35.5 60.5-45.5 102.4-55.9 72-17.8 121.1-74.7 121-150z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tabs", "navigation.path", "navigation.prune", "navigation.instant.progress", "navigation.tracking", "navigation.top", "navigation.footer", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.action.edit", "content.action.view", "content.code.copy", "content.tooltips"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

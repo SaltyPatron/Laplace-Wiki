@@ -1,0 +1,3353 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The Laplace documentation.">
+      
+      
+      
+        <link rel="canonical" href="https://saltypatron.github.io/Laplace-Wiki/Research/Relations/">
+      
+      
+        <link rel="prev" href="../Models/">
+      
+      
+        <link rel="next" href="../../Spitball/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Relations Research - Laplace</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/brand.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Laplace">
+  <meta property="og:title" content="Relations Research - Laplace">
+  <meta property="og:description" content="The Laplace documentation.">
+  <meta property="og:url" content="https://saltypatron.github.io/Laplace-Wiki/Research/Relations/">
+  <meta property="og:image" content="https://saltypatron.github.io/Laplace-Wiki/assets/social-preview.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://saltypatron.github.io/Laplace-Wiki/assets/social-preview.jpg">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#relations-research" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Laplace" class="md-header__button md-logo" aria-label="Laplace" data-md-component="logo">
+      
+  <img src="../../assets/laplace-icon.webp" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Laplace
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Relations Research
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/SaltyPatron/Laplace-Wiki" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    SaltyPatron/Laplace-Wiki
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../Repositories/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Repository documentation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../Architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Engineering/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Engineering
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Sequence/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Sequence
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Storage/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Storage
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Semantics/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Semantics
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Corpora/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Corpora
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../Query/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Query
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Operations/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Operations
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Reference/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Research
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../Spitball/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Spitball
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Laplace" class="md-nav__button md-logo" aria-label="Laplace" data-md-component="logo">
+      
+  <img src="../../assets/laplace-icon.webp" alt="logo">
+
+    </a>
+    Laplace
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/SaltyPatron/Laplace-Wiki" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    SaltyPatron/Laplace-Wiki
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Repositories/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repository documentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../Engineering/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engineering
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../Sequence/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sequence
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../Storage/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Storage
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../Semantics/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Semantics
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../Corpora/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Corpora
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Query/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Query
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../Operations/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../Reference/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_12" id="__nav_12_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Research
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Prototype/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prototype
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Placement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Placement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Sampling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sampling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Unicode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unicode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Hashing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hashing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Geometry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Geometry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Numerics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Numerics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Semantics-Experiments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Semantics Experiments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chess/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chess
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Learning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Recipes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recipes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Corpus-Search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Corpus Search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Prior-Art/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prior Art
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Trust/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trust
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engine Measurements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engine Performance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Ingestion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Relations Research
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Relations Research
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#conventions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conventions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#glicko-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Glicko-2
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Glicko-2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#concepts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concepts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-glicko-2-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Glicko-2 update
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mapping-onto-relations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mapping onto relations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#order-dependence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Order dependence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#other-rating-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other rating models
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ratings-and-model-weights" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ratings and model weights
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#evidence-counts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Evidence counts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Evidence counts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-worked-example-smoking-causes-cancer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The worked example: smoking causes cancer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#framings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Framings
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#search-over-rated-relations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Search over rated relations
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Search over rated relations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-definitions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A* definitions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#edge-cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Edge cost
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#heuristics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Heuristics
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#truth-discovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Truth discovery
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Truth discovery">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#principles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Principles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#long-tail-sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Long-tail sources
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#knowledge-vault-and-knowledge-based-trust" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Knowledge Vault and Knowledge-Based Trust
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#copy-detection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Copy detection
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#observations-attestations-witnesses-and-consensus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observations, attestations, witnesses, and consensus
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#provenance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Provenance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#local-datasets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Local datasets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Spitball/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spitball
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#conventions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conventions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#glicko-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Glicko-2
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Glicko-2">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#concepts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concepts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-glicko-2-update" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Glicko-2 update
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mapping-onto-relations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mapping onto relations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#order-dependence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Order dependence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#other-rating-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other rating models
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ratings-and-model-weights" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ratings and model weights
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#evidence-counts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Evidence counts
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Evidence counts">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-worked-example-smoking-causes-cancer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The worked example: smoking causes cancer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#framings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Framings
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#search-over-rated-relations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Search over rated relations
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Search over rated relations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-definitions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A* definitions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#edge-cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Edge cost
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#heuristics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Heuristics
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#truth-discovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Truth discovery
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Truth discovery">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#principles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Principles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#long-tail-sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Long-tail sources
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#knowledge-vault-and-knowledge-based-trust" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Knowledge Vault and Knowledge-Based Trust
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#copy-detection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Copy detection
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#observations-attestations-witnesses-and-consensus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observations, attestations, witnesses, and consensus
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#provenance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Provenance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#local-datasets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Local datasets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Research
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/SaltyPatron/Laplace-Wiki/edit/main/Research/Relations.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+    
+      
+    
+    <a href="https://github.com/SaltyPatron/Laplace-Wiki/raw/main/Research/Relations.md" title="View source of this page" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
+    </a>
+  
+
+
+<h1 id="relations-research">Relations Research<a class="headerlink" href="#relations-research" title="Permanent link">&para;</a></h1>
+<p>Research into rating models, evidence counts, search over rated relations, truth discovery, and provenance is background for Laplace's semantics layer.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This page was written before the inventor specified <a href="../../Semantics/">Semantics</a>, and it is kept as background. Where it differs from the specification, the specification holds:</p>
+<ul>
+<li>Consensus is updated inline as content is observed, witnesses first in, first out. There are no global or delayed rating periods, ingest epochs, or batch folds of evidence counts; one witness's repeats of one claim form one attestation game series (<code>s_eff = 0.5 + |t|(score − 0.5)</code> bounded by <code>lp_series_floor</code> / <code>lp_series</code>), folded in C inside <code>Laplace-postgres</code> (<code>laplace_attest_series</code>) to the rating where the prior standing and the series' bounded score agree, rather than by a linearised rating-period step.</li>
+<li>A new witness or claim enters at a stock default for its level of attestation, not at a fixed 1500 ± 350 or a fixed anchor.</li>
+<li>Normal content gives observations only; curated corpora give attestations.</li>
+</ul>
+<p>Anything described here as an option or mapping is a research suggestion, not a Laplace decision.</p>
+</div>
+<h2 id="conventions">Conventions<a class="headerlink" href="#conventions" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Measured</strong>: computed by a local research script (a Glicko-2 implementation that reproduces Glickman's published example) or counted in a locally held dataset.</li>
+<li><strong>From the source</strong>: quoted from the cited paper, with no marking.</li>
+<li><strong>Estimate</strong> or <strong>suggestion</strong>: reasoning from the research, marked where it appears.</li>
+</ul>
+<h2 id="glicko-2">Glicko-2<a class="headerlink" href="#glicko-2" title="Permanent link">&para;</a></h2>
+<h3 id="concepts">Concepts<a class="headerlink" href="#concepts" title="Permanent link">&para;</a></h3>
+<p>Glickman's rating systems (<a href="http://www.glicko.net/glicko/glicko.pdf">The Glicko system</a>; <a href="http://www.glicko.net/glicko/glicko2.pdf">Example of the Glicko-2 system</a>) give each player three values:</p>
+<table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rating <code>r</code></td>
+<td>The best estimate of strength. Elo is a special case of Glicko.</td>
+</tr>
+<tr>
+<td>Rating deviation <code>RD</code></td>
+<td>The uncertainty of <code>r</code>, a standard deviation; a 95% interval is <code>r ± 1.96·RD</code> (Glicko-2's note uses <code>r ± 2·RD</code>). "Game outcomes always decrease a player's RD, and time passing without competing … always increases a player's RD."</td>
+</tr>
+<tr>
+<td>Volatility <code>σ</code> (Glicko-2 only)</td>
+<td>The expected fluctuation of the rating: high after erratic results, low for consistent performance.</td>
+</tr>
+</tbody>
+</table>
+<p>In classic tournament Glicko-2, games within a rating period are grouped and updated at the end of the period (working best with 10–15 games per player per period). Rating changes are not zero-sum: a win against a player with a very uncertain rating teaches little. Glickman advises a floor on <code>RD</code> (for example 30) so that a very active player's rating can still move. <em>(In Laplace, consensus is never delayed to batch rating periods; each witness's series folds inline via <code>laplace_attest_series</code>, as stated in the note above.)</em></p>
+<p>The theory is a state-space model for paired comparisons with approximate Bayesian filtering (<a href="http://www.glicko.net/research/glicko.pdf">Glickman 1999</a>; <a href="http://www.glicko.net/research/dpcmsv.pdf">Glickman 2001</a>).</p>
+<h3 id="the-glicko-2-update">The Glicko-2 update<a class="headerlink" href="#the-glicko-2-update" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Initialise:  r = 1500, RD = 350, σ = 0.06; system constant τ typically 0.3–1.2
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>Scale:       μ = (r − 1500) / 173.7178,   φ = RD / 173.7178        (173.7178 = 400 / ln 10)
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>Helpers:     g(φ) = 1 / sqrt(1 + 3φ²/π²)
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>             E_j  = 1 / (1 + exp(−g(φ_j)(μ − μ_j)))
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>Variance:    v = [ Σ g(φ_j)² E_j (1 − E_j) ]⁻¹
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>Improvement: Δ = v Σ g(φ_j)(s_j − E_j)
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>Volatility:  σ' solves f(x) = 0 by the Illinois method, where
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>             f(x) = e^x(Δ² − φ² − v − e^x) / (2(φ² + v + e^x)²) − (x − ln σ²) / τ²
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>Pre-period:  φ* = sqrt(φ² + σ'²)
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>Update:      φ' = 1 / sqrt(1/φ*² + 1/v)
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>             μ' = μ + φ'² Σ g(φ_j)(s_j − E_j)
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>Convert:     r' = 173.7178 μ' + 1500,   RD' = 173.7178 φ'
+</code></pre></div>
+<ul>
+<li><code>μ</code> is on the natural log-odds scale: against an opponent with <code>μ_j</code> and <code>φ_j → 0</code>, the win probability is the logistic <code>σ(μ − μ_j)</code>.</li>
+<li>Precisions add: each game adds information <code>1/v</code>, so <code>RD</code> shrinks.</li>
+<li>In an inactive period only the pre-period step applies: <code>φ' = sqrt(φ² + σ²)</code>, with <code>μ</code> and <code>σ</code> unchanged.</li>
+<li>Glickman's worked example (1500/200/0.06 against 1400/30 win, 1550/100 loss, 1700/300 loss, <code>τ = 0.5</code>) gives <code>r' = 1464.06</code>, <code>RD' = 151.52</code>, <code>σ' = 0.05999</code>. The local script reproduces 1464.05 / 151.52 / 0.0600 (measured).</li>
+</ul>
+<h3 id="mapping-onto-relations">Mapping onto relations<a class="headerlink" href="#mapping-onto-relations" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Glicko assumption</th>
+<th>Relation counterpart</th>
+<th>Fit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two rated players play a game</td>
+<td>A relation against what?</td>
+<td>Poor: an opponent has to be supplied (see <a href="#framings">Framings</a>)</td>
+</tr>
+<tr>
+<td>Outcome of 0, ½, or 1, with both outcomes possible</td>
+<td>An attestation counts as a win</td>
+<td>Weak: texts rarely state that "X does not cause Y", so evidence is overwhelmingly positive</td>
+</tr>
+<tr>
+<td>Games are independent</td>
+<td>Attestations</td>
+<td>Violated by copying and syndication (see <a href="#truth-discovery">Truth discovery</a>)</td>
+</tr>
+<tr>
+<td>Skill drifts over time</td>
+<td>Facts can change (Pluto was reclassified in 2006)</td>
+<td>Good for volatile facts; less so for stable ones, which should not grow uncertain because nobody repeated them in a period</td>
+</tr>
+<tr>
+<td>10–15 games per period</td>
+<td>Tournament period assumption (not used in Laplace; live inline <code>lp_attest_series</code> folds per witness without batch epochs)</td>
+<td>Most relations are long-tail, with one or two attestations</td>
+</tr>
+<tr>
+<td>The order of periods matters</td>
+<td>Content-addressed, re-ingestable data</td>
+<td>In tension (see <a href="#order-dependence">Order dependence</a>)</td>
+</tr>
+</tbody>
+</table>
+<p>The vocabulary maps directly: rating as consensus strength, <code>RD</code> as how well witnessed a relation is, and <code>σ</code> as how contested or volatile it is. (Laplace does not use delayed batch "ingest epochs".)</p>
+<h3 id="order-dependence">Order dependence<a class="headerlink" href="#order-dependence" title="Permanent link">&para;</a></h3>
+<p>The same 1,013 outcomes (about 92% wins against a fixed anchor), with the same prior, give different ratings depending only on how they are split into rating periods (measured):</p>
+<table>
+<thead>
+<tr>
+<th>Outcomes per period</th>
+<th><code>r</code></th>
+<th><code>RD</code></th>
+<th><code>σ</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1,013 (one period)</td>
+<td>1795.7</td>
+<td>11.0</td>
+<td>0.0600</td>
+</tr>
+<tr>
+<td>13</td>
+<td>1942.4</td>
+<td>42.6</td>
+<td>0.0591</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1950.8</td>
+<td>82.3</td>
+<td>0.0600</td>
+</tr>
+</tbody>
+</table>
+<p>The maximum-likelihood logit of the win rate corresponds to <code>r = 1933.9</code> (measured).</p>
+<ul>
+<li>Glicko-2 makes one linearised step from the prior per period. A single large batch under-moves <code>μ</code> while <code>RD</code> collapses, and after that the rating barely moves. Far from the prior the step can also overshoot without bound: a 450 player scoring 0.15 over 1,000 games against a 3400 player, 100 wins and 100 draws, goes to 105,823 in one period, where game by game it converges to 3100 with <code>RD</code> 15, and solving the series for the rating where the prior and the score agree, the maximum of a concave log posterior found by bisection on its slope, gives 3092 with <code>RD</code> 16 (computed).</li>
+<li>The equilibrium <code>RD</code> depends on the period length, because <code>σ²</code> is added once per period.</li>
+<li>Ingesting the same corpus in a different order or in different chunks therefore gives different ratings.</li>
+</ul>
+<p>In the statistics literature, a Beta-Bernoulli count model (<code>E[logit p] ≈ ψ(α) − ψ(β)</code>, <code>φ ≈ sqrt(ψ₁(α) + ψ₁(β))</code>) is an order-invariant alternative to periodic updates, listed here strictly as background literature—Laplace retains Glicko-2 consensus (<code>lp_attest_series</code> / <code>lp_series</code>), not a Beta-Bernoulli replacement.</p>
+<h3 id="other-rating-models">Other rating models<a class="headerlink" href="#other-rating-models" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>State per relation</th>
+<th>Uncertainty</th>
+<th>Time decay</th>
+<th>Independent of order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Elo</td>
+<td><code>r</code></td>
+<td>None</td>
+<td>None</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Glicko</td>
+<td><code>r</code>, <code>RD</code></td>
+<td>Yes</td>
+<td><code>c²t</code> inflation</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Glicko-2</td>
+<td><code>μ</code>, <code>φ</code>, <code>σ</code></td>
+<td>Yes</td>
+<td>Driven by <code>σ</code></td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="https://papers.nips.cc/paper_files/paper/2006/file/f44ee263952e65b3610b8ba51229d1f9-Paper.pdf">TrueSkill</a></td>
+<td>Gaussian <code>μ</code>, <code>σ</code></td>
+<td>Yes</td>
+<td>Additive dynamics</td>
+<td>No; online message passing. Handles multi-way rankings, so one source ranking several candidates is one game. A Microsoft trademark and patent.</td>
+</tr>
+<tr>
+<td>Beta-Bernoulli</td>
+<td>Weighted positive and negative counts <code>α</code>, <code>β</code></td>
+<td>Exact posterior</td>
+<td>Exponential forgetting per epoch</td>
+<td>Yes: counts add</td>
+</tr>
+<tr>
+<td>Dirichlet-multinomial</td>
+<td>A count per alternative</td>
+<td>Yes</td>
+<td>Forgetting</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Truth discovery (KBT, CATD)</td>
+<td>Claim probability and source accuracy</td>
+<td>CATD gives source confidence intervals</td>
+<td>—</td>
+<td>Iterative, deterministic given the data</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ratings-and-model-weights">Ratings and model weights<a class="headerlink" href="#ratings-and-model-weights" title="Permanent link">&para;</a></h3>
+<p>Neural-network weights are opaque, distributed learned parameters detached from provenance. A Laplace consensus standing is an explicit, witness-attributed statistic per claim. In conventional knowledge-graph literature, <a href="https://www.cs.ubc.ca/~murphyk/Papers/kv-kdd14.pdf">Knowledge Vault</a> supplemented extractors with a neural link predictor (AUC 0.882 alone, 0.911 fused with path ranking vs. 0.927 for extractors). Laplace does <strong>not</strong> require a neural link predictor to generalize to unseen combinations: it generalizes through compositional Merkle DAG structure, multi-hop Highway A* traversal, 4D Fréchet/DTW/Hausdorff trajectory matching, and Gödel/OODA consequence discovery.</p>
+<h2 id="evidence-counts">Evidence counts<a class="headerlink" href="#evidence-counts" title="Permanent link">&para;</a></h2>
+<h3 id="the-worked-example-smoking-causes-cancer">The worked example: smoking causes cancer<a class="headerlink" href="#the-worked-example-smoking-causes-cancer" title="Permanent link">&para;</a></h3>
+<p>ConceptNet 5.7, held locally, has these edges from <code>smoking</code> (measured):</p>
+<table>
+<thead>
+<tr>
+<th>Edge</th>
+<th>Sources</th>
+<th>Weight</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/r/Causes</code> smoking → cancer</td>
+<td>12</td>
+<td>5.657</td>
+</tr>
+<tr>
+<td><code>/r/Causes</code> smoking → lung cancer</td>
+<td>13</td>
+<td>7.483</td>
+</tr>
+<tr>
+<td><code>/r/CapableOf</code> smoking → cause lung cancer</td>
+<td>2</td>
+<td>2.0</td>
+</tr>
+<tr>
+<td><code>/r/UsedFor</code> smoking → causing cancer</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td><code>/r/UsedFor</code> smoking → getting cancer</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The 12 and 13 sources are Open Mind Common Sense contributors and votes.</li>
+<li>The <code>UsedFor</code> edges are mistyped relations.</li>
+<li>In all, eleven distinct edges express essentially one idea. Content addressing merges identical content, not paraphrases, so merging paraphrases would fall to the Relations layer.</li>
+<li>The weights look square-root scaled (5.657 = √32, 7.483 = √56). This is an observation from the data, not documented by ConceptNet in the sources here.</li>
+</ul>
+<h3 id="framings">Framings<a class="headerlink" href="#framings" title="Permanent link">&para;</a></h3>
+<p>Glicko needs an opponent. The research considered three (suggestions):</p>
+<ul>
+<li><strong>A null anchor.</strong> The relation is the player; the opponent is a fixed anchor at 1500 with <code>RD</code> 30, standing for "no better than chance" or a base rate. Each independent witness asserting the relation is a win; each contradicting witness, such as a <code>NotCauses</code> edge, is a loss. Because <code>μ</code> is log-odds, <code>σ(μ − μ_anchor)</code> reads directly as a confidence.</li>
+<li><strong>Competing alternatives (open-world warning).</strong> The players are the candidates for one slot, such as the relation types between smoking and cancer (<code>Causes</code>, <code>UsedFor</code>, <code>CapableOf</code>). Treating "A asserted, B not asserted" as a <strong>LOSS</strong> for B (closed-world assumption) is <strong>invalid in Laplace</strong>: absence of testimony is unobserved uncertainty (<code>RD</code>), NEVER negative evidence. Only explicit contradiction or negatively scored testimony (<code>NotCauses</code>, negative datasets, compiler/game losses) counts as a loss.</li>
+<li><strong>The source as the opponent.</strong> This rates sources rather than claims, which the joint source-and-claim models of <a href="#truth-discovery">truth discovery</a> express directly.</li>
+</ul>
+<p>Results of the null-anchor framing for one rating period (measured):</p>
+<table>
+<thead>
+<tr>
+<th>Evidence</th>
+<th><code>r</code></th>
+<th><code>RD</code></th>
+<th>P(win against anchor)</th>
+<th><code>p_low = σ(μ − 2φ)</code></th>
+<th>Cost <code>−ln p_low</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12 independent witnesses, 1 contradiction</td>
+<td>1774.3</td>
+<td>93.3</td>
+<td>0.819</td>
+<td>0.624</td>
+<td>0.472</td>
+</tr>
+<tr>
+<td>1,000 verbatim copies counted as 1,000 wins, plus 1 loss</td>
+<td>1848.0</td>
+<td>11.0</td>
+<td>0.880</td>
+<td>0.867</td>
+<td>0.143</td>
+</tr>
+<tr>
+<td>The same copies counted as 1 witness</td>
+<td>1675.1</td>
+<td>247.2</td>
+<td>0.688</td>
+<td>0.137</td>
+<td>1.986</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>From 1774.3 / 93.3 with <code>σ = 0.06</code>, empty periods grow <code>RD</code> to 93.9 after one, 98.9 after ten, and 139.9 after a hundred (measured).</li>
+<li>A Beta-Bernoulli model with a Beta(1,1) prior gives a mean of 0.867 (sd 0.085) for 12 positives and 1 negative, and 0.998 (sd 0.0014) for 1,000 positives and 1 negative (computed).</li>
+<li>In both models, counting copies as witnesses makes the relation look almost certain. How copies are counted changes the result more than the choice of rating system does, and it changes the search cost by an order of magnitude.</li>
+</ul>
+<h2 id="search-over-rated-relations">Search over rated relations<a class="headerlink" href="#search-over-rated-relations" title="Permanent link">&para;</a></h2>
+<h3 id="a-definitions">A* definitions<a class="headerlink" href="#a-definitions" title="Permanent link">&para;</a></h3>
+<p>A* orders its search by <code>f(n) = g(n) + h(n)</code>: the cost so far plus an estimate of the remaining cost (<a href="https://ai.stanford.edu/~nilsson/OnlinePubs-Nils/PublishedPapers/astar.pdf">Hart, Nilsson &amp; Raphael 1968</a>).</p>
+<ul>
+<li><strong>Admissible</strong>: <code>h(n)</code> never exceeds the true remaining cost. The first goal expanded is then optimal.</li>
+<li><strong>Consistent</strong>: <code>h(n) ≤ c(n, m) + h(m)</code> for every edge, and <code>h(goal) = 0</code>. Consistent implies admissible, and no node is expanded twice.</li>
+<li>In <a href="https://www.cs.princeton.edu/courses/archive/spr06/cos423/Handouts/GH05.pdf">Goldberg &amp; Harrelson's</a> formulation, a potential <code>π</code> is feasible when every reduced cost <code>ℓ(v, w) − π(v) + π(w)</code> is non-negative. Feasible is the same as consistent, and the maximum of feasible potentials is feasible.</li>
+</ul>
+<h3 id="edge-cost">Edge cost<a class="headerlink" href="#edge-cost" title="Permanent link">&para;</a></h3>
+<p>A literature illustration of risk-averse edge cost (background only—not a hardcoded <code>k = 2</code> refusal-to-cross clamp in Laplace):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>p(e) = σ(μ_e − μ_anchor − k·φ_e)       k = 2 gives roughly a 97.7% lower bound
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>c(e) = −ln p(e) + λ                     λ ≥ 0 is an optional per-hop constant
+</code></pre></div>
+<ul>
+<li>Costs are non-negative, so Dijkstra and A* are exact, and the cheapest path is the chain with the largest product of edge confidences.</li>
+<li>Using the pessimistic side of the rating penalises poorly witnessed edges.</li>
+<li>A per-hop constant <code>λ</code> prefers shorter explanations and gives every edge a minimum cost <code>c_min</code>, which heuristics can use.</li>
+<li>Ratings change, so costs change. A heuristic computed under an optimistic cost <code>c_opt(e) ≤ c(e)</code>, such as <code>−ln σ(μ + 2φ) + λ</code> or simply <code>λ</code>, stays admissible and consistent for <code>c</code>, because reduced costs only grow when <code>c ≥ c_opt</code>. Precomputed bounds then survive rating updates until an edge's cost could fall below its <code>c_opt</code>.</li>
+</ul>
+<h3 id="heuristics">Heuristics<a class="headerlink" href="#heuristics" title="Permanent link">&para;</a></h3>
+<p><strong>Landmarks (ALT).</strong> Precompute distances to and from a small set of landmarks <code>L</code>. The triangle inequality gives <code>d(v, t) ≥ max over L of max(d(v, L) − d(t, L), d(L, t) − d(L, v))</code>, which is consistent on directed graphs (<a href="https://www.cs.princeton.edu/courses/archive/spr06/cos423/Handouts/GH05.pdf">Goldberg &amp; Harrelson</a>; <a href="https://www.cs.princeton.edu/courses/archive/spr06/cos423/Handouts/GW05.pdf">Goldberg &amp; Werneck</a>).</p>
+<ul>
+<li>Farthest and planar landmark selection outperform random selection. In practice about 16 landmarks are stored and about 4 are active per query.</li>
+<li>ALT beat A* with Euclidean bounds "by a wide margin on road networks".</li>
+<li>Space is <code>O(|V| · |L|)</code> distances. Landmark tables for changing costs would be computed under <code>c_opt</code>.</li>
+</ul>
+<p><strong>Geometric distance.</strong> The geodesic distance on the S³, <code>arccos⟨x, y⟩</code>, is a metric, and two bounds follow from it:</p>
+<ul>
+<li>Lipschitz: with <code>α = min over edges of c(e) / d_geo(e)</code>, <code>h(v) = α · d_geo(v, t)</code> is consistent.</li>
+<li>Hops: if no relation edge spans more than <code>D_max</code>, <code>h(v) = c_min · ⌈d_geo(v, t) / D_max⌉</code> is consistent.</li>
+</ul>
+<p>Both are always valid. They are informative only when geometric distance correlates with cost, that is, when strongly rated relations are geometrically short. When positions are derived from content rather than from relations, <code>α</code> and <code>1 / D_max</code> are small, <code>h</code> is close to zero, and A* behaves like Dijkstra: still exact, with no pruning gained. ALT needs no embedding and works on any graph.</p>
+<p><strong>Where A* applies.</strong> A* speeds up point-to-point queries: a start, a goal or goal set, and additive costs, such as "is there a credible chain from X to Y?". One-hop top-k lookups, such as "what does smoking cause?", are served by a per-node ordering by rating rather than by a search.</p>
+<h2 id="truth-discovery">Truth discovery<a class="headerlink" href="#truth-discovery" title="Permanent link">&para;</a></h2>
+<h3 id="principles">Principles<a class="headerlink" href="#principles" title="Permanent link">&para;</a></h3>
+<p>The <a href="https://arxiv.org/pdf/1505.02463">survey by Li et al.</a> states the principle: "If a source provides trustworthy information frequently, it will be assigned a high reliability; meanwhile, if one piece of information is supported by sources with high reliabilities, it will have big chance to be selected as truth." Truth discovery can recover a true value held by a minority of sources, which majority voting cannot.</p>
+<table>
+<thead>
+<tr>
+<th>Family</th>
+<th>Examples</th>
+<th>Mechanism</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Iterative</td>
+<td>Investment (<a href="https://aclanthology.org/C10-1099.pdf">Pasternack &amp; Roth</a>), TruthFinder, 2-Estimates, 3-Estimates</td>
+<td>Claims and sources pass credit back and forth</td>
+</tr>
+<tr>
+<td>Optimisation</td>
+<td>CRH</td>
+<td>Minimise the reliability-weighted distance between claims and truths by coordinate descent</td>
+</tr>
+<tr>
+<td>Probabilistic graphical models</td>
+<td>LTM</td>
+<td>Claims are generated from the truth and the source's quality; LTM separates false-positive from false-negative rates, which suits relations with several true values</td>
+</tr>
+</tbody>
+</table>
+<p>The common assumptions are that a source is equally accurate across objects, and that sources do not copy one another. Reliability can instead be estimated per website and attribute.</p>
+<h3 id="long-tail-sources">Long-tail sources<a class="headerlink" href="#long-tail-sources" title="Permanent link">&para;</a></h3>
+<p>In <a href="https://www.vldb.org/pvldb/vol8/p425-li.pdf">CATD</a>, most sources make only one or two claims, so point estimates of their reliability are unreliable. CATD weights each source by the upper bound of a chi-squared confidence interval on its error variance, which shrinks small sources automatically. It is the source-side counterpart of rating by <code>r − 2·RD</code>.</p>
+<h3 id="knowledge-vault-and-knowledge-based-trust">Knowledge Vault and Knowledge-Based Trust<a class="headerlink" href="#knowledge-vault-and-knowledge-based-trust" title="Permanent link">&para;</a></h3>
+<p><a href="https://www.cs.ubc.ca/~murphyk/Papers/kv-kdd14.pdf">Knowledge Vault</a> (KDD 2014) extracted 1.6B triples, of which 271M have a confidence of at least 0.9, and about a third of the confident triples were new relative to Freebase.</p>
+<ul>
+<li>Fusion uses, per extractor, the square root of the number of sources that yielded the triple, and the mean extraction score. Its footnote: "we perform de-duplication of sources before running the extraction pipelines". Results were similar with <code>log(1+n)</code>.</li>
+<li>Probabilities are calibrated by Platt scaling.</li>
+<li>Knowledge Vault labeled training data using a local closed-world assumption (treating triples absent from Freebase as false whenever Freebase listed other objects for the same subject and predicate). That closed-world absence-as-false rule is <strong>invalid in Laplace</strong>, where absence of a record means unobserved (<code>RD</code>), never a <code>LOSS</code>.</li>
+</ul>
+<p><a href="https://arxiv.org/pdf/1502.03519">Knowledge-Based Trust</a> (VLDB 2015) estimates the accuracy of web sources from the correctness of their facts (2.8B triples, 119M pages, 5.6M sites) rather than from links.</p>
+<ul>
+<li>In its ACCU model each independent source contributes a vote <code>ln(n·A / (1 − A))</code>, additive log-odds on the same scale as Glicko-2's <code>μ</code>. Four sources with accuracy 0.6 and <code>n = 10</code> give 2.7 votes each.</li>
+<li>A multi-layer model separates extractor errors (did the page really say it?) from source errors (is what it says true?).</li>
+<li>Sources form a hierarchy of website, predicate, and page; small sources are merged into their parent and large ones split.</li>
+<li>Detecting copying "at billions of web sources remains an open problem", and KBT itself assumes independence.</li>
+</ul>
+<h3 id="copy-detection">Copy detection<a class="headerlink" href="#copy-detection" title="Permanent link">&para;</a></h3>
+<p><a href="http://www.vldb.org/pvldb/vol2/vldb09-pvldb47.pdf">Dong, Berti-Équille &amp; Srivastava</a> (PVLDB 2009): "A false value can be spread through copying." When two sources share many values that few other sources give, one probably copies the other. Detection runs iteratively with truth finding, and a copier's vote counts only for what it did not copy. The survey adds that copiers share mistakes, so the signal fails when the copied source is correct, and that positively correlated sources "should not increase the belief".</p>
+<h2 id="observations-attestations-witnesses-and-consensus">Observations, attestations, witnesses, and consensus<a class="headerlink" href="#observations-attestations-witnesses-and-consensus" title="Permanent link">&para;</a></h2>
+<p>The inventor's vocabulary for relations includes observations, attestations, witnessing, and consensus (<a href="../../Semantics/">Semantics</a>). The research separates four quantities along those lines; the mapping is a suggestion:</p>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Meaning in the research</th>
+<th>For 1,000 verbatim copies of one sentence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Observations</td>
+<td>Every place the content occurs</td>
+<td>1,000</td>
+</tr>
+<tr>
+<td>Attestations</td>
+<td>Distinct statements of the relation: distinct compositions, including paraphrases, that express it</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Witnesses</td>
+<td>Independent source lineages behind the attestations</td>
+<td>About 1, plus any that are shown to be independent</td>
+</tr>
+<tr>
+<td>Consensus</td>
+<td>The aggregate: a reliability-weighted sum of witness log-odds, as in KBT's vote count, mapped to <code>(μ, φ)</code></td>
+<td>Driven by witnesses, not observations</td>
+</tr>
+</tbody>
+</table>
+<p>Points from the research:</p>
+<ul>
+<li>Truth discovery has to infer copying from shared rare values. In Laplace, identical content is one node, and its containers list every place it occurs, so exact copies are found directly (see <a href="../Corpus-Search/#occurrence-counting">Corpus Search</a>).</li>
+<li>Identical text is copy evidence weighted by how unlikely a coincidence is. Two independent authors are unlikely to write the same long sentence, and likely to both write "smoking causes cancer". A suggestion from the research is that the probability of a copy rises with the text's information content.</li>
+<li>Paraphrases are strong evidence of independence: the eleven ConceptNet edges above are more independent evidence than 1,000 identical copies.</li>
+<li>Occurrence count is a signal of salience, not of truth. Knowledge Vault counts sources sub-linearly after deduplication; the research suggests storing occurrences separately from witnesses.</li>
+<li>A KBT-style hierarchy of sources, with CATD-style confidence intervals for long-tail sources, is the published approach to source reliability.</li>
+</ul>
+<h2 id="provenance">Provenance<a class="headerlink" href="#provenance" title="Permanent link">&para;</a></h2>
+<p><a href="https://www.w3.org/TR/prov-o/">PROV-O</a>, a W3C Recommendation of 30 April 2013 (<a href="https://www.w3.org/TR/prov-overview/">family overview</a>), is an exchange vocabulary for provenance.</p>
+<ul>
+<li>Classes: <code>prov:Entity</code>, <code>prov:Activity</code>, <code>prov:Agent</code>.</li>
+<li>Relations: <code>wasGeneratedBy</code>, <code>used</code>, <code>wasAttributedTo</code>, <code>wasAssociatedWith</code>, <code>actedOnBehalfOf</code>, <code>wasDerivedFrom</code>, <code>wasInformedBy</code>, and the time properties.</li>
+<li>Subproperties of <code>wasDerivedFrom</code>: <code>wasQuotedFrom</code>, <code>wasRevisionOf</code>, <code>hadPrimarySource</code>. These name the copy-dependency between attestations.</li>
+<li><code>specializationOf</code> and <code>alternateOf</code>, <code>Collection</code> and <code>hadMember</code>, and <code>wasInvalidatedBy</code> for a retracted or superseded claim.</li>
+<li>Qualified relations, such as <code>qualifiedDerivation</code> to a <code>prov:Derivation</code> node, carry extra attributes such as extractor confidence.</li>
+<li><code>prov:Bundle</code> is a named set of provenance statements: provenance of provenance, such as "this consensus value was computed by algorithm X over witness set W at epoch t".</li>
+</ul>
+<p>A mapping from the research (suggestion):</p>
+<table>
+<thead>
+<tr>
+<th>Laplace concept</th>
+<th>PROV-O term</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Composition node</td>
+<td><code>Entity</code>, content-addressed</td>
+</tr>
+<tr>
+<td>Document or source</td>
+<td><code>Entity</code>, attributed to an <code>Agent</code></td>
+</tr>
+<tr>
+<td>Ingestion or extraction</td>
+<td><code>Activity</code></td>
+</tr>
+<tr>
+<td>Attestation</td>
+<td><code>Entity</code> that <code>wasDerivedFrom</code> the sentence, <code>wasGeneratedBy</code> the extraction, and <code>wasAttributedTo</code> the source</td>
+</tr>
+<tr>
+<td>Detected copying</td>
+<td><code>wasQuotedFrom</code> or <code>hadPrimarySource</code></td>
+</tr>
+<tr>
+<td>Consensus or rating snapshot</td>
+<td><code>Entity</code> generated by an aggregation <code>Activity</code> that <code>used</code> the attestations, inside a <code>Bundle</code></td>
+</tr>
+</tbody>
+</table>
+<p>Nanopublications, which package an assertion with its provenance and publication information, are a common packaging for attested scientific relations; they were not reviewed here.</p>
+<h2 id="local-datasets">Local datasets<a class="headerlink" href="#local-datasets" title="Permanent link">&para;</a></h2>
+<p>These relation datasets are held locally. All counts are measured from the local copies.</p>
+<table>
+<thead>
+<tr>
+<th>Dataset</th>
+<th>Size</th>
+<th>Relation structure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ConceptNet 5.7</td>
+<td>10.2 GB, 34,074,917 edges</td>
+<td>50 relation types. Each edge carries its sources (contributors, votes, Wiktionary, DBpedia, and others) and a weight, which makes it the local test bed for witness and consensus modelling.</td>
+</tr>
+<tr>
+<td>WordNet 3.0</td>
+<td>49 MB</td>
+<td>Synsets: 82,115 noun, 13,767 verb, 18,156 adjective, 3,621 adverb. 377,592 pointers, many stored in both directions. Verb frames and sense frequencies.</td>
+</tr>
+<tr>
+<td>CILI</td>
+<td>98 MB</td>
+<td>117,659 interlingual concept IDs with English definitions, mapped to WordNet 3.0 and 3.1. An identity and anchor layer, not relations.</td>
+</tr>
+<tr>
+<td>Open Multilingual Wordnet</td>
+<td>245 MB, about 2.68M lines</td>
+<td>2.11M lemmas, 434K definitions, and 132K examples attached to WordNet 3.0 synsets; relations are inherited through the shared synsets.</td>
+</tr>
+<tr>
+<td>FrameNet 1.7</td>
+<td>942 MB</td>
+<td>1,221 frames, 13,572 lexical units, 107 annotated full-text documents. 2,070 frame-to-frame relations and 12,393 frame-element mappings.</td>
+</tr>
+<tr>
+<td>VerbNet 3.4</td>
+<td>14 MB</td>
+<td>329 class files, 280 subclasses, 6,740 member verbs, 1,603 syntactic frames. 39 thematic roles and 163 semantic predicates.</td>
+</tr>
+<tr>
+<td>PropBank frames</td>
+<td>52 MB</td>
+<td>7,566 frameset files, 11,208 rolesets, 23,434 examples, 34,878 role links to VerbNet and FrameNet. No corpus annotations.</td>
+</tr>
+<tr>
+<td>ATOMIC 2020</td>
+<td>66 MB</td>
+<td>1,331,113 lines, 1,246,582 unique. 64,569 tuples appear more than once (84,531 extra copies, a natural witness-count test). 147,608 tails are <code>none</code>. 23 relations.</td>
+</tr>
+</tbody>
+</table>
+<p>Relation counts:</p>
+<ul>
+<li><strong>ConceptNet</strong>: ExternalURL 9.74M, RelatedTo 9.13M, Synonym 6.70M, FormOf 3.83M, DerivedFrom 1.05M, HasContext 810K, IsA 611K, EtymologicallyRelatedTo 594K, SymbolOf 389K, EtymologicallyDerivedFrom 283K, AtLocation 109K, Causes 90K, UsedFor 80K, MotivatedByGoal 73K, HasSubevent 72K, Antonym 66K, DistinctFrom 65K, CapableOf 54K, SimilarTo 43K, PartOf 43K, NotDesires 26K, HasPrerequisite 25K, CausesDesire 25K, Desires 25K, HasProperty 22K, HasA 18K, MadeOf 17K, HasFirstSubevent 16K, MannerOf 13K, DefinedAs 11K, ReceivesAction 6K, ObstructedBy 5K, HasLastSubevent 3.4K, NotUsedFor 3.1K, InstanceOf 2.4K, Entails 405, CreatedBy 391, NotCapableOf 329, NotHasProperty 327, LocatedNear 49, and 10 DBpedia relations. The <code>Not*</code> relations are the only explicit negative evidence.</li>
+<li><strong>WordNet pointers</strong>: hypernym and hyponym 89,089 each; derivationally related 74,717; similar to 21,386; member holonym and meronym 12,293 each; part holonym and meronym 9,097 each; instance hypernym and hyponym 8,577 each; pertainym 8,023; antonym 7,979; domain topic 6,654 each way; also see 3,272; verb group 1,750; domain usage 1,376 each way; domain region 1,360 each way; attribute 1,278; substance holonym and meronym 797 each; entailment 408; cause 220; participle 73.</li>
+<li><strong>FrameNet frame-to-frame</strong>: Inheritance 781, Using 556, ReFraming_Mapping 217, Subframe 131, Perspective_on 127, Precedes 89, See_also 86, Causative_of 60, Inchoative_of 19, Metaphor 4.</li>
+<li><strong>ATOMIC 2020</strong>: ObjectUse 165,590, xAttr 148,194, xWant 135,360, xNeed 128,955, xEffect 115,124, HinderedBy 106,658, oWant 94,548, xReact 81,397, oEffect 80,166, xIntent 72,677, oReact 67,236, isFilledBy 33,266, isBefore 23,208, isAfter 22,453, AtLocation 20,221, HasSubEvent 12,845, CapableOf 7,968, HasProperty 5,617, MadeUpOf 3,345, NotDesires 2,838, Desires 2,737, Causes 376, xReason 334.</li>
+</ul>
+<p>The datasets cross-link: PropBank, VerbNet, and FrameNet through role links; VerbNet to WordNet sense keys; Open Multilingual Wordnet and CILI to WordNet 3.0 synsets. ConceptNet imports WordNet, and ATOMIC's relations overlap ConceptNet's. One grouping the research suggests: a lexical tier (WordNet, Open Multilingual Wordnet, CILI), a predicate-argument tier (PropBank, VerbNet, FrameNet), and a commonsense tier (ConceptNet, ATOMIC).</p>
+<h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Glickman, <a href="http://www.glicko.net/glicko/glicko.pdf">The Glicko system</a>.</li>
+<li>Glickman, <a href="http://www.glicko.net/glicko/glicko2.pdf">Example of the Glicko-2 system</a>, revised 2022-03-22.</li>
+<li>Glickman, <a href="http://www.glicko.net/research/glicko.pdf">Parameter estimation in large dynamic paired comparison experiments</a>, Applied Statistics 48, 1999.</li>
+<li>Glickman, <a href="http://www.glicko.net/research/dpcmsv.pdf">Dynamic paired comparison models with stochastic variances</a>, Journal of Applied Statistics 28(6), 2001.</li>
+<li>Herbrich, Minka &amp; Graepel, <a href="https://papers.nips.cc/paper_files/paper/2006/file/f44ee263952e65b3610b8ba51229d1f9-Paper.pdf">TrueSkill: A Bayesian Skill Rating System</a>, NIPS 2006.</li>
+<li>Hart, Nilsson &amp; Raphael, <a href="https://ai.stanford.edu/~nilsson/OnlinePubs-Nils/PublishedPapers/astar.pdf">A Formal Basis for the Heuristic Determination of Minimum Cost Paths</a>, 1968.</li>
+<li>Goldberg &amp; Harrelson, <a href="https://www.cs.princeton.edu/courses/archive/spr06/cos423/Handouts/GH05.pdf">Computing the Shortest Path: A* Search Meets Graph Theory</a>, SODA 2005.</li>
+<li>Goldberg &amp; Werneck, <a href="https://www.cs.princeton.edu/courses/archive/spr06/cos423/Handouts/GW05.pdf">Computing Point-to-Point Shortest Paths from External Memory</a>, ALENEX 2005.</li>
+<li>Li et al., <a href="https://arxiv.org/pdf/1505.02463">A Survey on Truth Discovery</a>, SIGKDD Explorations 2015.</li>
+<li>Li et al., <a href="https://www.vldb.org/pvldb/vol8/p425-li.pdf">A Confidence-Aware Approach for Truth Discovery on Long-Tail Data</a>, PVLDB 8(4), 2015.</li>
+<li>Dong et al., <a href="https://www.cs.ubc.ca/~murphyk/Papers/kv-kdd14.pdf">Knowledge Vault: A Web-Scale Approach to Probabilistic Knowledge Fusion</a>, KDD 2014.</li>
+<li>Dong et al., <a href="https://arxiv.org/pdf/1502.03519">Knowledge-Based Trust: Estimating the Trustworthiness of Web Sources</a>, VLDB 2015.</li>
+<li>Dong, Berti-Équille &amp; Srivastava, <a href="http://www.vldb.org/pvldb/vol2/vldb09-pvldb47.pdf">Integrating Conflicting Data: The Role of Source Dependence</a>, PVLDB 2(1), 2009.</li>
+<li>Pasternack &amp; Roth, <a href="https://aclanthology.org/C10-1099.pdf">Knowing What to Believe (when you already know something)</a>, COLING 2010.</li>
+<li>W3C, <a href="https://www.w3.org/TR/prov-o/">PROV-O: The PROV Ontology</a>, 2013; <a href="https://www.w3.org/TR/prov-overview/">PROV Overview</a>.</li>
+<li>Cited without a retrieved copy: Yin, Han &amp; Yu, TruthFinder, TKDE 2008.</li>
+</ul>
+<hr />
+<p><strong>Linked from</strong></p>
+<ul>
+<li><a href="../../Sequence/Consensus/">13. Consensus</a></li>
+<li><a href="../../Sequence/Web/">15. Web</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../Models/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Model Ingestion">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Model Ingestion
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../Spitball/" class="md-footer__link md-footer__link--next" aria-label="Next: Spitball">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Spitball
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Anthony Hart. All rights reserved.
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/SaltyPatron/Laplace-Wiki" target="_blank" rel="noopener" title="Laplace-Wiki on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://github.com/SaltyPatron/Laplace-Wiki/discussions" target="_blank" rel="noopener" title="Discussions" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M384 144c0 97.2-86 176-192 176-26.7 0-52.1-5-75.2-14l-81.6 43.2c-9.3 4.9-20.7 3.2-28.2-4.2s-9.2-18.9-4.2-28.2l35.6-67.2C14.3 220.2 0 183.6 0 144 0 46.8 86-32 192-32s192 78.8 192 176m0 368c-94.1 0-172.4-62.1-188.8-144 120-1.5 224.3-86.9 235.8-202.7 83.3 19.2 145 88.3 145 170.7 0 39.6-14.3 76.2-38.4 105.6l35.6 67.2c4.9 9.3 3.2 20.7-4.2 28.2s-18.9 9.2-28.2 4.2L459.2 498c-23.1 9-48.5 14-75.2 14"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://patreon.com/SaltyPatron" target="_blank" rel="noopener" title="Support Laplace on Patreon" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M490 153.8c-.1-65.4-51-119-110.7-138.3-74.2-24-172-20.5-242.9 12.9C50.6 68.9 23.6 157.7 22.6 246.2 21.8 319 29 510.6 137.2 512c80.3 1 92.3-102.5 129.5-152.3 26.4-35.5 60.5-45.5 102.4-55.9 72-17.8 121.1-74.7 121-150z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tabs", "navigation.path", "navigation.prune", "navigation.instant.progress", "navigation.tracking", "navigation.top", "navigation.footer", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.action.edit", "content.action.view", "content.code.copy", "content.tooltips"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

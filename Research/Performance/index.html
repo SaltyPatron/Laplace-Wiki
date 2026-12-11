@@ -1,0 +1,2747 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The Laplace documentation.">
+      
+      
+      
+        <link rel="canonical" href="https://saltypatron.github.io/Laplace-Wiki/Research/Performance/">
+      
+      
+        <link rel="prev" href="../Engine/">
+      
+      
+        <link rel="next" href="../Models/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Engine Performance - Laplace</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/brand.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Laplace">
+  <meta property="og:title" content="Engine Performance - Laplace">
+  <meta property="og:description" content="The Laplace documentation.">
+  <meta property="og:url" content="https://saltypatron.github.io/Laplace-Wiki/Research/Performance/">
+  <meta property="og:image" content="https://saltypatron.github.io/Laplace-Wiki/assets/social-preview.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://saltypatron.github.io/Laplace-Wiki/assets/social-preview.jpg">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#engine-performance" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Laplace" class="md-header__button md-logo" aria-label="Laplace" data-md-component="logo">
+      
+  <img src="../../assets/laplace-icon.webp" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Laplace
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Engine Performance
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/SaltyPatron/Laplace-Wiki" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    SaltyPatron/Laplace-Wiki
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../Repositories/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Repository documentation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../Architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Engineering/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Engineering
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Sequence/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Sequence
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Storage/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Storage
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Semantics/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Semantics
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Corpora/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Corpora
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../Query/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Query
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Operations/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Operations
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Reference/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Research
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../Spitball/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Spitball
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Laplace" class="md-nav__button md-logo" aria-label="Laplace" data-md-component="logo">
+      
+  <img src="../../assets/laplace-icon.webp" alt="logo">
+
+    </a>
+    Laplace
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/SaltyPatron/Laplace-Wiki" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    SaltyPatron/Laplace-Wiki
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Repositories/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repository documentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../Engineering/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engineering
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../Sequence/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sequence
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../Storage/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Storage
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../Semantics/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Semantics
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../Corpora/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Corpora
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Query/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Query
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../Operations/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../Reference/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_12" id="__nav_12_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Research
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Prototype/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prototype
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Placement/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Placement
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Sampling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sampling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Unicode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unicode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Hashing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hashing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Geometry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Geometry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Numerics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Numerics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Semantics-Experiments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Semantics Experiments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chess/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chess
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Learning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Recipes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recipes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Corpus-Search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Corpus Search
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Prior-Art/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prior Art
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Trust/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trust
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engine Measurements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engine Performance
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engine Performance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#compiler-options-under-the-determinism-flags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compiler options under the determinism flags
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#openmp-tasks-and-the-intel-runtime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OpenMP tasks and the Intel runtime
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#concurrent-tables-for-128-bit-ids" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concurrent tables for 128-bit IDs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#blake3-for-many-small-inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BLAKE3 for many small inputs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#postgresql-bulk-loading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PostgreSQL bulk loading
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#profiling-with-vtune-and-advisor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Profiling with VTune and Advisor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#applied-to-the-engine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Applied to the engine
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#measured-on-the-engine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Measured on the engine
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Ingestion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Relations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Relations Research
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Spitball/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spitball
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#compiler-options-under-the-determinism-flags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compiler options under the determinism flags
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#openmp-tasks-and-the-intel-runtime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OpenMP tasks and the Intel runtime
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#concurrent-tables-for-128-bit-ids" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concurrent tables for 128-bit IDs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#blake3-for-many-small-inputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BLAKE3 for many small inputs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#postgresql-bulk-loading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PostgreSQL bulk loading
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#profiling-with-vtune-and-advisor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Profiling with VTune and Advisor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#applied-to-the-engine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Applied to the engine
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#measured-on-the-engine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Measured on the engine
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Research
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/SaltyPatron/Laplace-Wiki/edit/main/Research/Performance.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+    
+      
+    
+    <a href="https://github.com/SaltyPatron/Laplace-Wiki/raw/main/Research/Performance.md" title="View source of this page" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
+    </a>
+  
+
+
+<h1 id="engine-performance">Engine Performance<a class="headerlink" href="#engine-performance" title="Permanent link">&para;</a></h1>
+<p>Research on what the Intel compiler and OpenMP runtime, concurrent hash tables, batched BLAKE3, PostgreSQL bulk loading, and the VTune and Advisor profilers offer for an ingestion target of about 30 seconds a gigabyte and a fast forward pass, under Laplace's bit-exact determinism.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Every number on this page comes from the cited source unless it is marked <strong>measured</strong>, in which case it was taken on the Laplace server (Intel Broadwell, AVX2, no AVX-512). Lines marked <em>inference</em> are reasoning from the sources, not stated by them. Intel's 2026 option pages render by script, so their quotes come from the search index of the same intel.com URLs or the 2023 to 2025 versions of the same pages; the VTune and Advisor option names were read from the installed tools (<code>vtune -help</code>, VTune 2026.4; <code>advisor --help</code>, Advisor 2026.0).</p>
+</div>
+<h2 id="compiler-options-under-the-determinism-flags">Compiler options under the determinism flags<a class="headerlink" href="#compiler-options-under-the-determinism-flags" title="Permanent link">&para;</a></h2>
+<p>Laplace needs the same bits from the same input on every machine, so every option is judged first on whether it can change a floating-point result.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+<th>Determinism</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-fp-model=precise -fimf-arch-consistency=true -no-fma</code></td>
+<td>value-safe FP, consistent libm, no fused multiply-add</td>
+<td>Intel's stated recipe for consistent results</td>
+</tr>
+<tr>
+<td><code>-O3</code></td>
+<td>aggressive loop and vector optimization</td>
+<td>value-safe FP only under <code>precise</code>; integer vectorization gives the same results on every ISA (<em>inference</em>)</td>
+</tr>
+<tr>
+<td><code>-march=haswell</code>, <code>-xCORE-AVX2</code></td>
+<td>one named instruction-set floor</td>
+<td>safe; it sets which machines can run the binary</td>
+</tr>
+<tr>
+<td><code>-xHost</code></td>
+<td>the build machine's instruction set</td>
+<td>safe but unnamed; another build machine gives another binary</td>
+</tr>
+<tr>
+<td><code>-ax…</code></td>
+<td>several code paths, one chosen at run time</td>
+<td>different machines run different code</td>
+</tr>
+<tr>
+<td><code>-ipo</code></td>
+<td>interprocedural optimization (LTO)</td>
+<td>safe; the FP model still applies</td>
+</tr>
+<tr>
+<td>PGO</td>
+<td>inlining, layout, unrolling from a profile</td>
+<td>safe; it does not change FP semantics</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The icx default FP model is <code>-fp-model=fast</code>. Intel's porting guide says "using -fp-model=precise -fimf-arch-consistency=true -no-fma as a workaround helps achieve" consistency. <a href="https://www.intel.com/content/www/us/en/developer/articles/guide/porting-guide-for-icc-users-to-dpcpp-or-icx.html">Porting guide for ICC users to DPC++ or ICX</a></li>
+<li><code>-no-fma</code> is not redundant with <code>precise</code>. LLVM's <code>-ffp-model=precise</code> "Disables optimizations that are not value-safe ... although FP contraction (FMA) is enabled" (<code>-ffp-contract=on</code>). <a href="https://clang.llvm.org/docs/UsersManual.html">Clang User's Manual</a></li>
+<li>Intel's consistency article lists <code>-fp-model precise</code> with <code>-fp-model source</code> or <code>consistent</code>, <code>-fimf-arch-consistency=true</code> for processors of one architecture, and <code>-no-fma</code> for machines with and without FMA. <a href="https://www.intel.com/content/www/us/en/developer/articles/technical/consistency-of-floating-point-results-using-the-intel-compiler.html">Consistency of floating-point results</a></li>
+<li><code>-fimf-arch-consistency</code> applies to the math library functions only. <a href="https://www.intel.com/content/www/us/en/docs/dpcpp-cpp-compiler/developer-guide-reference/2024-2/fimf-arch-consistency-qimf-arch-consistency.html">fimf-arch-consistency</a></li>
+<li><code>-x</code> and <code>-march</code> name the instruction set the code may use; for an AVX2 floor the names are <code>-xCORE-AVX2</code>, <code>-march=haswell</code>, or <code>-march=x86-64-v3</code>. <a href="https://www.intel.com/content/www/us/en/docs/dpcpp-cpp-compiler/developer-guide-reference/2023-1/x-qx.html">x, Qx</a></li>
+<li><code>-ax</code> generates "multiple, feature-specific auto-dispatch code paths for Intel processors if there is a performance benefit"; one is chosen at run time and non-Intel processors run the baseline. <a href="https://www.intel.com/content/www/us/en/docs/dpcpp-cpp-compiler/developer-guide-reference/2023-1/ax-qax.html">ax, Qax</a></li>
+<li>"LLVM uses Link Time Optimization (LTO) technology, which is termed as 'Interprocedural Optimization' (IPO) in ICC"; <code>-ipo</code> sets <code>-flto</code>. <a href="https://www.intel.com/content/www/us/en/docs/dpcpp-cpp-compiler/developer-guide-reference/2024-2/ipo-qipo.html">ipo, Qipo</a></li>
+<li>Instrumented PGO is <code>-fprofile-instr-generate</code>, a training run, <code>llvm-profdata merge</code>, then <code>-fprofile-instr-use</code>. Hardware sampling PGO (<code>-fprofile-sample-generate</code>, <code>-fprofile-sample-use</code>) is experimental. <a href="https://www.intel.com/content/www/us/en/docs/dpcpp-cpp-compiler/developer-guide-reference/2024-2/hardware-profile-guided-optimization.html">Hardware profile-guided optimization</a></li>
+<li><code>-qopt-report[=0..3]</code> writes YAML optimization reports, level 2 by default and 3 for full loop detail; 2026.0 adds <code>-qopt-report-routine=name[,name]</code>. <a href="https://www.intel.com/content/www/us/en/docs/dpcpp-cpp-compiler/developer-guide-reference/2023-2/qopt-report-qopt-report.html">qopt-report</a>, <a href="https://www.intel.com/content/www/us/en/developer/articles/release-notes/oneapi-dpcpp/2026.html">oneAPI DPC++/C++ 2026 release notes</a>, <a href="https://www.intel.com/content/www/us/en/developer/articles/technical/compiler-optimization-report-news-2025.html">Compiler optimization report news 2025</a></li>
+<li><code>-fiopenmp</code> links the Intel OpenMP runtime (libiomp5); icx's <code>-fopenmp</code> uses the open-source runtime and is documented for compatibility testing, not performance; <code>-qopenmp</code> is the older spelling of <code>-fiopenmp</code>. <a href="https://www.intel.com/content/www/us/en/developer/articles/guide/porting-guide-for-icc-users-to-dpcpp-or-icx.html">Porting guide</a></li>
+<li><strong>Measured:</strong> the build defined in <code>Laplace-Native/cmake/LaplaceFlags.cmake</code> compiles the shared code with <code>-fp-model=precise -ffp-contract=off -fno-fast-math -march=x86-64-v2</code> and the dispatched kernels with <code>-march=x86-64-v3 -mavxvnni</code> or <code>-march=x86-64-v4 -mavx512vnni</code>. <code>-ffp-contract=off</code> is the LLVM spelling of <code>-no-fma</code>.</li>
+</ul>
+<h2 id="openmp-tasks-and-the-intel-runtime">OpenMP tasks and the Intel runtime<a class="headerlink" href="#openmp-tasks-and-the-intel-runtime" title="Permanent link">&para;</a></h2>
+<ul>
+<li>With no <code>grainsize</code> or <code>num_tasks</code>, <code>__kmp_taskloop</code> comments "let's try to schedule (team_size*10) tasks": 120 tasks a taskloop on 12 threads, split recursively past <code>KMP_TASKLOOP_MIN_TASKS</code>. <a href="https://raw.githubusercontent.com/llvm/llvm-project/main/openmp/runtime/src/kmp_tasking.cpp">kmp_tasking.cpp</a></li>
+<li>A <code>taskloop</code> runs "as if it was enclosed in a taskgroup construct" unless <code>nogroup</code> is given, which is not allowed with a reduction. <code>grainsize(g)</code> gives each task g to 2g iterations, <code>grainsize(strict: g)</code> exactly g, and <code>num_tasks(n)</code> min(n, iterations) tasks. <a href="https://www.openmp.org/spec-html/5.1/openmpsu55.html">OpenMP 5.1, taskloop</a></li>
+<li><code>nowait</code> removes a construct's implicit barrier. <a href="https://www.openmp.org/spec-html/5.2/openmpse94.html">OpenMP 5.2, nowait</a> <code>taskwait</code> waits for a task's children; <code>taskgroup</code> waits for all descendants. <a href="https://www.openmp.org/spec-html/5.2/openmpse93.html">OpenMP 5.2, synchronization</a></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>KMP_BLOCKTIME</code></td>
+<td>200 ms</td>
+<td>how long an idle thread spins before it sleeps</td>
+</tr>
+<tr>
+<td><code>OMP_WAIT_POLICY</code></td>
+<td>passive, with the <code>KMP_BLOCKTIME</code> spin</td>
+<td>active spins, passive sleeps</td>
+</tr>
+<tr>
+<td><code>KMP_LIBRARY</code></td>
+<td>throughput</td>
+<td>turnaround keeps threads spinning</td>
+</tr>
+<tr>
+<td><code>KMP_AFFINITY</code></td>
+<td><code>granularity=core,none</code> (unbound)</td>
+<td>overrides <code>OMP_PROC_BIND</code></td>
+</tr>
+<tr>
+<td><code>OMP_PROC_BIND</code></td>
+<td>false</td>
+<td>close, spread, or master binding</td>
+</tr>
+<tr>
+<td><code>OMP_PLACES</code></td>
+<td>none</td>
+<td>threads, cores, sockets, or ll_caches</td>
+</tr>
+<tr>
+<td><code>KMP_HOT_TEAMS_MAX_LEVEL</code></td>
+<td>1</td>
+<td>nested teams are created each time they are entered</td>
+</tr>
+</tbody>
+</table>
+<p>Sources: <a href="https://openmp.llvm.org/design/Runtimes.html">LLVM OpenMP runtimes</a>, <a href="https://openmp.llvm.org/design/Runtimes.html#omp-wait-policy">OMP_WAIT_POLICY and KMP_BLOCKTIME</a>.</p>
+<ul>
+<li>VTune divides OpenMP overhead into imbalance, lock contention, creation, scheduling, atomics, and reduction. Its remedies are dynamic scheduling for imbalance, larger chunks for scheduling overhead, no synchronization inside the construct (reductions, thread-local storage, cheaper atomics) for lock contention, and more parallel work for serial time. <a href="https://www.intel.com/content/www/us/en/docs/vtune-profiler/cookbook/2023-0/openmp-code-analysis-method.html">OpenMP code analysis method</a>, <a href="https://www.intel.com/content/www/us/en/docs/vtune-profiler/cookbook/2023-2/openmp-imbalance-and-scheduling-overhead.html">OpenMP imbalance and scheduling overhead</a></li>
+<li>Intel's Guide for Developing Multithreaded Applications covers granularity (1-3), load balance (1-4), heap contention (3-1), thread-local storage to reduce synchronization (3-2), and false sharing (3-4). <a href="https://www.intel.com/content/www/us/en/developer/articles/guide/guide-for-developing-multithreaded-applications.html">Guide for developing multithreaded applications</a></li>
+<li>Per-thread partial results merged in a fixed order (by chunk index, never by thread ID or completion order) keep the output independent of scheduling. <em>Inference.</em></li>
+</ul>
+<h2 id="concurrent-tables-for-128-bit-ids">Concurrent tables for 128-bit IDs<a class="headerlink" href="#concurrent-tables-for-128-bit-ids" title="Permanent link">&para;</a></h2>
+<p>A composition's ID is 16 bytes, and ingestion asks, for every node it builds, whether that ID was already seen. Hot IDs (common words, common subtrees) repeat constantly, so the table's behaviour under skew decides throughput.</p>
+<ul>
+<li>Preshing's "World's Simplest Lock-Free Hash Table" is a flat array with linear probing where key 0 means empty. An insert reads, then uses compare-and-swap only to claim an empty slot; a lookup is plain loads with no compare-and-swap and no lock, so a hit never writes. It has a fixed power-of-two size, no deletion, and works to about 80% full. Replacing a contended lock with it took a game from 4 to 10 frames a second. <a href="https://preshing.com/20130605/the-worlds-simplest-lock-free-hash-table/">The World's Simplest Lock-Free Hash Table</a></li>
+<li>Maier, Sanders, and Dementiev measured "folklore" lock-free linear probing over 128-bit cells, with <code>cmpxchg16b</code> on key and value, as considerably faster than similarly restricted tables and about an order of magnitude faster than general ones (up to four orders in extreme cases). Under Zipf skew s = 1.25, finds reached a 23.2× speedup because hot keys stay cached and are only read; inserts and updates of one hot key begin to suffer between s = 0.85 and 0.95. Lock-based TBB tables got slower with more cores on 2 sockets and 48 threads. They size tables at 2n to 4n slots and grow at about 60% by doubling with parallel cluster-wise migration. <a href="https://arxiv.org/abs/1601.04017">Concurrent Hash Tables: Fast and General?(!)</a>, <a href="https://publikationen.bibliothek.kit.edu/1000092868">TOPC 2019</a></li>
+<li>Folly's AtomicHashMap and AtomicHashArray are fixed-size open addressing. An insert swaps the key from empty to a reserved locked key, writes the value, then publishes the real key; find is wait-free. Folly claims 2× to 5× over <code>tbb::concurrent_hash_map</code>; it needs reserved empty, locked, and erased keys. <a href="https://github.com/facebook/folly/blob/main/folly/docs/AtomicHashMap.md">AtomicHashMap</a></li>
+<li>Shun and Blelloch's phase-concurrent linear probing (concurrent inserts and finds in separate phases) ran 1.3× to 4.1× faster than hopscotch and chained tables and up to 52× faster than sequential on 40 cores. <a href="https://www.cs.cmu.edu/~guyb/papers/SB14.pdf">Phase-concurrent hash tables, SPAA 2014</a></li>
+<li><code>cmpxchg16b</code> needs 16-byte alignment. On AVX processors an aligned 16-byte <code>VMOVDQA</code> load or store is atomic, and GCC's libatomic uses it; older paths implement the load as <code>cmpxchg16b</code>, a write that brings cache-line contention back on hits. The alternative is to swap a 64-bit word holding a hash tag and a record index, then confirm the full 128-bit ID against the record array. <a href="https://rigtorp.se/isatomic/">rigtorp, isatomic</a>, <a href="https://patchwork.ozlabs.org/comment/3001586/">GCC libatomic patch discussion</a></li>
+<li>Boost's <code>concurrent_flat_map</code> probes and SIMD-matches without a lock and locks only to confirm; against TBB and gtl under Zipf 0.01, 0.5, and 0.99 it generally won, and gtl's 256 fixed shards did worst under high skew. <a href="http://bannalia.blogspot.com/2023/07/inside-boostconcurrentflatmap.html">Inside boost::concurrent_flat_map</a></li>
+<li>oneTBB's <code>concurrent_hash_map</code> takes a per-bucket spin reader-writer lock, and even a const accessor's reader lock is an atomic write to the hot cache line, so a hot key serializes much like a mutex. <a href="https://uxlfoundation.github.io/oneTBB/main/tbb_userguide/concurrent_hash_map.html">concurrent_hash_map</a> Its <code>concurrent_unordered_set</code> is split-ordered lists with one allocation a node. <a href="https://people.csail.mit.edu/shanir/publications/Split-Ordered_Lists.pdf">Split-ordered lists</a> Both are C++ templates, reachable from C only through <code>extern "C"</code> wrappers.</li>
+<li>The oneTBB scalable allocator has a C interface (<code>scalable_malloc</code>, <code>scalable_free</code>, <code>scalable_realloc</code>, <code>scalable_aligned_malloc</code>, and the rest from <code>oneapi/tbb/scalable_allocator.h</code>, linked with <code>-ltbbmalloc</code>) and a whole-process replacement (<code>LD_PRELOAD=libtbbmalloc_proxy.so</code> or <code>-ltbbmalloc_proxy</code>). It removes contention inside malloc; it does not help a realloc made while a lock is held. <a href="https://oneapi-spec.uxlfoundation.org/specifications/oneapi/latest/elements/onetbb/source/memory_allocation/c_interface_to_scalable_allocator">C interface to scalable allocator</a>, <a href="https://uxlfoundation.github.io/oneTBB/main/reference/source/memory_allocation/malloc_replacement/linux_malloc_replacement.html">Dynamic memory interface replacement</a></li>
+<li>HyPer's morsel-driven aggregation lets per-thread small fixed tables absorb heavy hitters and spill into hash partitions that one thread each merges. <a href="https://db.in.tum.de/~leis/papers/morsels.pdf">Morsel-driven parallelism</a> DuckDB pre-aggregates per thread and merges radix partitions. <a href="https://duckdb.org/pdf/ICDE2024-kuiper-boncz-muehleisen-out-of-core.pdf">Kuiper, Boncz, Mühleisen, ICDE 2024</a> "Global Hash Tables Strike Back!" finds a purpose-built global concurrent table matching or beating partitioning for GROUP BY across group counts, skew, and threads, and a general-purpose one not. <a href="https://arxiv.org/abs/2505.04153">arXiv 2505.04153</a></li>
+<li><strong>Measured:</strong> the engine's initial node table was 256 mutex-guarded shards, the gtl design, with a thread-local front cache of 32,768 IDs in <code>compose</code> (<code>Laplace-Engine/src/table.c</code>) answering repeats before any shard lock; those 256 locked shards were subsequently superseded by the single lock-free compare-and-swap open-addressed table measured below.</li>
+</ul>
+<h2 id="blake3-for-many-small-inputs">BLAKE3 for many small inputs<a class="headerlink" href="#blake3-for-many-small-inputs" title="Permanent link">&para;</a></h2>
+<p>A Laplace node's ID is BLAKE3 over its children's 16-byte IDs, so a node of n children hashes 16n bytes: 32 bytes for a pair, rarely more than a kilobyte. Ingestion hashes hundreds of millions of these.</p>
+<ul>
+<li>Below one 1 KiB chunk, <code>blake3_hasher_update</code> buffers bytes and compresses each 64-byte block in turn, each block's chaining value feeding the next. <code>blake3_hash_many</code> is called only for whole chunks. A 16n-byte node costs ⌈16n/64⌉ serial compressions with nothing to spread across lanes. <a href="https://raw.githubusercontent.com/BLAKE3-team/BLAKE3/master/c/blake3.c">blake3.c</a></li>
+<li>There is no AVX2 single-block compress: <code>blake3_compress_in_place</code> dispatches to AVX-512VL, else SSE4.1, else SSE2. On a processor without AVX-512 every single hash runs the 4-wide SSE4.1 compress; AVX2 is used only by <code>hash_many</code>, 8 inputs at once. <a href="https://raw.githubusercontent.com/BLAKE3-team/BLAKE3/master/c/blake3_dispatch.c">blake3_dispatch.c</a></li>
+<li><code>blake3_hasher</code> is about 1.9 KB (key, chunk state with a 64-byte buffer, a stack of 55 chaining values); for inputs of one to five compressions the per-call setup and finalization are a real share of the cost. <a href="https://raw.githubusercontent.com/BLAKE3-team/BLAKE3/master/c/blake3.h">blake3.h</a> The TBB-parallel update is slower than the plain one below 128 KiB on x86-64. <a href="https://raw.githubusercontent.com/BLAKE3-team/BLAKE3/master/c/README.md">BLAKE3 C README</a></li>
+<li>Short-input BLAKE3 is slow in practice: one bindings-level measurement found BLAKE2s faster below about 80 bytes. <a href="https://jszym.com/blog/short_input_hash/">Short-input hashing</a> Firedancer found BLAKE3 slower than batched SHA-256 up to about 4 KB because "libraries for multi-message (batch) hashing exist for SHA-256, but not for BLAKE3". <a href="https://forum.solana.com/t/blake3-slower-than-sha-256-for-small-inputs/829">Solana forum</a></li>
+<li>The internal <code>blake3_hash_many(inputs, num_inputs, blocks, key, counter, increment_counter, flags, flags_start, flags_end, out)</code> has AVX2, SSE4.1, SSE2, and portable variants and is not public API; on x86 the widest degree is 16. <a href="https://raw.githubusercontent.com/BLAKE3-team/BLAKE3/master/c/blake3_impl.h">blake3_impl.h</a> The AVX2 <code>hash8</code> transposes 8 inputs into lanes and runs the rounds 8 wide with every block length fixed at 64, <code>flags_start</code> on the first block and <code>flags_end</code> on the last, every lane the same block count. <a href="https://raw.githubusercontent.com/BLAKE3-team/BLAKE3/master/c/blake3_avx2.c">blake3_avx2.c</a></li>
+<li>Every input to <code>hash_many</code> must be a whole number of 64-byte blocks. A partial final block hashes with its true length inside the compression, so zero padding gives a different hash; the Rust equivalent silently ignored a partial last block in release builds, producing collisions, and is documented as "undocumented and unstable, for benchmarks only". <a href="https://github.com/BLAKE3-team/BLAKE3/issues/590">BLAKE3 issue 590</a></li>
+<li>The standard digest through the kernel is counter 0, no counter increment, flags 0, <code>CHUNK_START</code> on the first block and <code>CHUNK_END | ROOT</code> on the last; the 32-byte chaining value is the digest. Plonky3 sends the whole-block prefix through <code>hash_many</code> and gives the short final block "a scalar compression per message" because "the vectorized hash_many always sets [block_len] to 64". <a href="https://github.com/Plonky3/Plonky3/pull/2151">Plonky3 PR 2151</a> Iroh's batch hashing requires equal sizes that are multiples of 64 and a count that is a multiple of the SIMD degree. <a href="https://www.iroh.computer/blog/hashing-multiple-blobs-with-BLAKE3">Hashing multiple blobs with BLAKE3</a></li>
+<li>An upstream request for an API to SIMD-hash many equal-length values, such as 2¹⁶ 32-byte Merkle inputs, is unresolved. <a href="https://github.com/BLAKE3-team/BLAKE3/issues/478">BLAKE3 issue 478</a> Commonware wrote AVX-512 ×16, AVX2 ×8, and NEON ×4 kernels that run "equal-length messages... in lockstep at any length". <a href="https://github.com/commonwarexyz/monorepo/pull/4982">commonware PR 4982</a></li>
+<li>Intel ships no BLAKE3: IPP Cryptography hashes SHA-1, SHA-2, SHA-3, SHAKE, MD5, and SM3 <a href="https://www.intel.com/content/www/us/en/docs/ipp-crypto/developer-guide-reference/2021-12/hashinit.html">IPP hash functions</a>; crypto_mb covers RSA, ECDSA, ECDH, X25519, Ed25519, SM2, SM3, and SM4 <a href="https://www.intel.com/content/www/us/en/docs/ipp-crypto/developer-guide-reference/2021-12/multi-buffer-cryptography-functions.html">multi-buffer functions</a>; isa-l_crypto covers SHA1, SHA256, SHA512, MD5, and SM3 <a href="https://github.com/intel/isa-l_crypto">isa-l_crypto</a>.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Machine</th>
+<th>Single</th>
+<th>Batched</th>
+<th>Gain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Plonky3, 4096 × 64 B</td>
+<td>Zen 5, AVX-512 ×16</td>
+<td>752 MiB/s</td>
+<td>11.5 GiB/s</td>
+<td>15.7×</td>
+</tr>
+<tr>
+<td>Plonky3, 4096 × 256 B</td>
+<td>Zen 5, AVX-512 ×16</td>
+<td>929 MiB/s</td>
+<td>13.2 GiB/s</td>
+<td>14.5×</td>
+</tr>
+<tr>
+<td>Commonware, 16 × 64 B</td>
+<td>Zen 5</td>
+<td>86 ns a pair</td>
+<td>147 ns for 16</td>
+<td>11.4×</td>
+</tr>
+<tr>
+<td>Commonware, 16 × 64 B</td>
+<td>Graviton4</td>
+<td>177 ns a pair</td>
+<td>748 ns for 16</td>
+<td></td>
+</tr>
+<tr>
+<td>Iroh, 1M × 1 KiB</td>
+<td>Apple M1</td>
+<td></td>
+<td>SIMD 2.3×, threads 8.4×, both 17×</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>None of these were measured on Broadwell or with AVX2 alone.</p>
+<h2 id="postgresql-bulk-loading">PostgreSQL bulk loading<a class="headerlink" href="#postgresql-bulk-loading" title="Permanent link">&para;</a></h2>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Anti-patterns for live Laplace:</strong> Generic PostgreSQL scratch-load tricks summarized from the upstream manual below—<code>TRUNCATE</code>, <code>wal_level=minimal</code>, <code>archive_mode=off</code>, <code>max_wal_senders=0</code>, <code>synchronous_commit=off</code>, unlogged main tables, and dropping/recreating GIN indexes after bulk insertion—are <strong>incompatible with a live, ACID, deduplicating Laplace database</strong>. Laplace's <code>O(tier)</code> trunk-to-leaf deduplication, live consensus updates, and concurrent reads require durable <code>LOGGED</code> tables and live primary/GIN indexes throughout ingestion.</p>
+</div>
+<ul>
+<li><code>COPY</code> beats <code>INSERT</code>. Generic PostgreSQL documentation notes that on a disposable scratch table, create + <code>COPY</code> + deferred index build under <code>wal_level=minimal</code>, <code>archive_mode=off</code>, <code>max_wal_senders=0</code>, and <code>TRUNCATE</code> skips row WAL (<a href="https://www.postgresql.org/docs/18/populate.html">Populating a database</a>); that shortcut applies only to offline scratch loads, never to a live deduplicating Laplace instance.</li>
+<li>Binary format "is somewhat faster than the text and CSV formats". <code>COPY FREEZE</code> needs the table created or truncated in the current subtransaction, with no open cursors or older snapshots, and "It is currently not possible to perform a COPY FREEZE on a partitioned table", so it cannot target live partitioned Laplace tables without destructive leaf truncation. <a href="https://www.postgresql.org/docs/18/sql-copy.html">COPY</a></li>
+<li>Cybertec measured 500 million scratch rows in 627 s with plain <code>COPY</code> and 304 s with <code>COPY FREEZE</code> after <code>TRUNCATE</code> under <code>wal_level=minimal</code> (<a href="https://www.cybertec-postgresql.com/en/loading-data-in-the-most-efficient-way/">Loading data in the most efficient way</a>); pgbench initialization fell from 16.2 s to 14.3 s (<a href="https://pgsqlpgpool.blogspot.com/2021/03/speeding-up-pgbench-using-copy-freeze.html">Speeding up pgbench using COPY FREEZE</a>).</li>
+<li>Under <code>wal_level=minimal</code>, <code>CREATE TABLE</code>, <code>TRUNCATE</code>, <code>REINDEX</code>, <code>CLUSTER</code>, and similar skip row WAL by disabling point-in-time recovery and replication (<code>max_wal_senders=0</code>), and <code>synchronous_commit=off</code> risks losing committed transactions on crash—both are anti-patterns for durable Laplace deployments. <code>wal_compression</code> (<code>lz4</code>/<code>zstd</code>), sufficient <code>max_wal_size</code>, and tuned checkpoints preserve full ACID durability without sacrificing crash safety. <a href="https://www.postgresql.org/docs/18/runtime-config-wal.html">Write-ahead log</a></li>
+<li>Unlogged tables write no WAL and are truncated after a crash, and their indexes are unlogged too; <code>SET LOGGED</code> and <code>SET UNLOGGED</code> "is not supported for partitioned tables". <a href="https://www.postgresql.org/docs/18/sql-createtable.html">CREATE TABLE</a>, <a href="https://www.postgresql.org/docs/18/sql-altertable.html">ALTER TABLE</a></li>
+<li>PostgreSQL 16 made relation extension cheaper, which helps concurrent <code>COPY</code> into one relation. <a href="https://www.postgresql.org/docs/16/release-16.html">PostgreSQL 16 release notes</a> Parallel <code>COPY</code> over several connections into different partitions is the usual way to scale; no primary-source per-partition benchmark was found. <a href="https://www.tigerdata.com/learn/testing-postgres-ingest-insert-vs-batch-insert-vs-copy">Testing Postgres ingest</a></li>
+<li>For GIN, generic Postgres docs mention dropping and recreating the GIN index on offline loads, which is an <strong>anti-pattern on live Laplace</strong> because containment queries and deduplication depend on live GIN indexes. On a live GIN index, <code>fastupdate</code> buffers entries into an unsorted pending list merged by vacuum, <code>gin_clean_pending_list()</code>, or when <code>gin_pending_list_limit</code> (4 MB default) overflows; keeping pending lists clean avoids read-latency spikes during incremental ingestion. <a href="https://www.postgresql.org/docs/18/gin.html">GIN</a></li>
+<li>PostgreSQL 18 builds GIN in parallel; parallel <code>CREATE INDEX</code> covers B-tree, GIN, and BRIN, not GiST. <code>maintenance_work_mem</code> is the whole build's budget, at least 32 MB a worker plus the leader; <code>max_parallel_maintenance_workers</code> defaults to 2, and a table's <code>parallel_workers</code> overrides it. <a href="https://www.postgresql.org/docs/18/sql-createindex.html">CREATE INDEX</a>, <a href="https://www.postgresql.org/docs/18/runtime-config-resource.html">Resource consumption</a>, <a href="https://www.postgresql.org/docs/18/release-18.html">PostgreSQL 18 release notes</a></li>
+<li>A sorted GiST build is 2× to 5× faster, but PostGIS ships sort support only for 2D (<code>geometry_gist_sortsupport_2d</code>), and the sorted index can query up to about 30% slower. No n-D sort support was found, so <code>gist_geometry_ops_nd</code> builds by insertion (<em>inference</em>). <a href="https://www.crunchydata.com/blog/postgis-3.2-new-and-improved">PostGIS 3.2</a></li>
+<li>A heap-only-tuple (HOT) update needs no indexed column changed and free space on the page. <code>fillfactor</code> defaults to 100, and "in heavily updated tables smaller fillfactors are appropriate". <a href="https://www.postgresql.org/docs/18/storage-hot.html">HOT</a>, <a href="https://www.postgresql.org/docs/18/sql-createtable.html">CREATE TABLE</a></li>
+<li><code>UPDATE ... FROM unnest(arrays)</code> took 41 ms against 41 ms for a binary-<code>COPY</code> temporary table plus <code>UPDATE ... FROM</code> at 10,000 rows, and 92 against 93 ms at 25,000; per-row updates took 2,414 ms at 10,000. The temporary table costs a fixed 6 to 8 ms a statement. <a href="https://milanjovanovic.tech/blog/optimizing-bulk-database-updates-in-dotnet">Optimizing bulk database updates</a></li>
+<li>PostgreSQL 18 adds asynchronous I/O: <code>io_method</code> worker (the default), io_uring, or sync; <code>io_workers</code> 3; <code>effective_io_concurrency</code> and <code>maintenance_io_concurrency</code> 16. It covers reads only (sequential scans, bitmap heap scans, vacuum); writes, checkpoints, and WAL flushes stay synchronous. A cold-cache scan took 15.8 s on 17, 10 s on 18 with workers, and 5.7 s with io_uring. <a href="https://www.postgresql.org/docs/18/runtime-config-resource.html">Resource consumption</a>, <a href="https://pganalyze.com/blog/postgres-18-async-io">pganalyze, Postgres 18 async I/O</a> PostgreSQL 18 also adds eager page freezing in vacuum and WAL I/O in <code>pg_stat_io</code>. <a href="https://www.postgresql.org/docs/18/release-18.html">PostgreSQL 18 release notes</a></li>
+</ul>
+<h2 id="profiling-with-vtune-and-advisor">Profiling with VTune and Advisor<a class="headerlink" href="#profiling-with-vtune-and-advisor" title="Permanent link">&para;</a></h2>
+<p>The VTune drivers are loaded on the server (<strong>measured:</strong> <code>lsmod</code> shows sep5, vtsspp, and pax), so hardware event sampling runs. Without them VTune falls back to driverless perf-based sampling, which needs <code>perf_event_paranoid</code> at 0 or below. <a href="https://www.intel.com/content/www/us/en/docs/vtune-profiler/user-guide/2024-2/sep-driver.html">SEP driver</a></p>
+<table>
+<thead>
+<tr>
+<th>Analysis</th>
+<th>Command (<code>vtune -collect … -r R -- laplace …</code>)</th>
+<th>Answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hotspots, user mode</td>
+<td><code>hotspots -knob sampling-mode=sw -knob enable-stack-collection=true</code></td>
+<td>where time goes, fixed 10 ms samples</td>
+</tr>
+<tr>
+<td>Hotspots, hardware</td>
+<td><code>hotspots -knob sampling-mode=hw -knob sampling-interval=1 -knob enable-stack-collection=true -knob stack-size=0</code></td>
+<td>the same at 0.01 to 1000 ms intervals, unlimited stacks</td>
+</tr>
+<tr>
+<td>Threading</td>
+<td><code>threading -knob sampling-and-waits=hw -knob enable-stack-collection=true</code></td>
+<td>waits, locks, and their call stacks</td>
+</tr>
+<tr>
+<td>Memory access</td>
+<td><code>memory-access -knob analyze-mem-objects=true -knob mem-object-size-min-thres=1024 -knob analyze-openmp=true</code></td>
+<td>which allocations miss cache, DRAM bandwidth</td>
+</tr>
+<tr>
+<td>Microarchitecture</td>
+<td><code>uarch-exploration -knob collect-memory-bandwidth=true -knob pmu-collection-mode=detailed</code></td>
+<td>front-end, bad speculation, memory, core, retiring</td>
+</tr>
+<tr>
+<td>HPC and OpenMP</td>
+<td><code>hpc-performance -knob enable-stack-collection=true -knob collect-affinity=true</code></td>
+<td>OpenMP efficiency, affinity</td>
+</tr>
+</tbody>
+</table>
+<p>Sources: <a href="https://www.intel.com/content/www/us/en/docs/vtune-profiler/user-guide/2023-0/run-basic-hotspots-analysis-command-line.html">Hotspots from the command line</a>, <a href="https://www.intel.com/content/www/us/en/docs/vtune-profiler/user-guide/2024-2/running-threading-analysis-from-the-command-line.html">Threading from the command line</a>, <a href="https://www.intel.com/content/www/us/en/docs/vtune-profiler/user-guide/2025-4/hpc-performance-characterization-analysis.html">HPC performance characterization</a>.</p>
+<ul>
+<li>Report types are summary, hotspots, top-down, callstacks, hw-events, timeline, gprof-cc, affinity, vectspots, and exec-query. <code>-group-by='?'</code>, <code>-column='?'</code>, and <code>-filter='?'</code> list what a result offers (the <code>?</code> is quoted for zsh).</li>
+<li><code>vtune -report hotspots -r R -group-by function -limit 30 -format csv -csv-delimiter comma -report-output hs.csv</code> gives the top functions. <code>-group-by=sync-obj,callstack</code> gives waits by object and stack; <code>callstack</code> may only be the last level. <a href="https://www.intel.com/content/www/us/en/docs/vtune-profiler/user-guide/2023-0/filtering-and-grouping-reports.html">Filtering and grouping reports</a></li>
+<li><code>-column=Idle,Spin</code> selects columns by substring. Other options: <code>-call-stack-mode</code>, <code>-inline-mode</code>, <code>-loop-mode</code>, <code>-sort-desc "CPU Time"</code>, <code>-time-filter A:B</code>, <code>-filter module=laplace</code>, <code>-show-as</code>, <code>-search-dir</code>, <code>-report-width</code>.</li>
+<li><code>vtune -report hotspots -r R -source-object function=NAME -source-search-dir SRC</code> annotates source lines, and adding <code>-group-by address</code> gives assembly. <a href="https://www.intel.com/content/www/us/en/docs/vtune-profiler/user-guide/2023-0/hotspots-report.html">Hotspots report</a> Two <code>-r</code> results in one report compare runs.</li>
+<li>VTune charges Intel OpenMP runtime spin (<code>__kmp_*</code>) to its region and groups by OpenMP region and barrier-to-barrier segment, giving schedule type, chunk size, and minimum, maximum, and mean iterations per loop. Compiling with <code>-parallel-source-info=2</code> names regions by file and line. <a href="https://www.intel.com/content/www/us/en/docs/vtune-profiler/cookbook/2023-0/openmp-code-analysis-method.html">OpenMP code analysis method</a></li>
+<li>Advisor wants <code>-O2</code> or higher with <code>-g</code>, optionally <code>-qopt-report</code> for compiler remarks beside the source. <a href="https://www.intel.com/content/www/us/en/docs/advisor/user-guide/2025-1/build-target.html">Build target</a> <code>advisor --collect=survey --project-dir=P --search-dir src:r=SRC -- …</code> profiles loops; <code>--collect=tripcounts --flop --stacks</code> adds counts and operations (<code>--enable-cache-simulation</code> for memory-level roofline); <code>--collect=roofline</code> runs both. <a href="https://www.intel.com/content/www/us/en/developer/articles/guide/intel-advisor-roofline.html">Roofline guide</a></li>
+<li><code>advisor --report=survey --project-dir=P --format=text --limit=30 --sort-desc="Self Time"</code> lists loops, with <code>--format=csv</code> for files; <code>advisor --report=roofline --project-dir=P --report-output=P/roofline.html --data-type=int</code> draws an integer roofline, the right one for hashing and table code. <a href="https://www.intel.com/content/www/us/en/docs/advisor/user-guide/2024-2/work-with-standalone-html-reports.html">Standalone HTML reports</a></li>
+</ul>
+<h2 id="applied-to-the-engine">Applied to the engine<a class="headerlink" href="#applied-to-the-engine" title="Permanent link">&para;</a></h2>
+<p>What the sources above lead to, in the order the engine's work runs:</p>
+<ul>
+<li><strong>Build.</strong> Match <code>Laplace-Native/cmake/LaplaceFlags.cmake</code> above: compile shared code with <code>icx</code> at <code>-O3 -fp-model=precise -ffp-contract=off -fno-fast-math -march=x86-64-v2</code> and explicit <code>cpuid</code>-dispatched SIMD kernels in <code>cpu.c</code> for AVX2/VNNI (<code>-march=x86-64-v3 -mavxvnni</code>) and AVX-512/VNNI (<code>-march=x86-64-v4 -mavx512vnni</code>), with <code>-fiopenmp</code> and <code>-ipo</code> — never pinning the whole binary to a fixed AVX2 ceiling or relying on <code>-ax</code>, <code>-xHost</code>, or fragile PGO profiles. Use <code>-qopt-report=3</code> and <code>-parallel-source-info=2</code> when profiling.</li>
+<li><strong>Threads.</strong> Every <code>taskloop</code> gets an explicit coarse <code>grainsize(strict: N)</code>; there is one level of tasks, or <code>nogroup</code> under a single outer <code>taskgroup</code>, so no task waits on its own children's barrier. Per-thread structures are padded to cache lines and merged in chunk order. <code>OMP_PLACES=cores OMP_PROC_BIND=close</code> is set for ingestion.</li>
+<li><strong>Node table.</strong> One pre-sized lock-free linear-probing table, 2× to 4× the expected unique IDs and at most 60% full, replaces the 256 shards: a hit is plain loads; a miss claims a 64-bit tag and record index by compare-and-swap and is confirmed against the 16-byte ID in one reserved record array filled by per-thread chunks, so nothing reallocates under a lock. The thread-local front cache stays in front of it, and tbbmalloc takes the remaining malloc traffic.</li>
+<li><strong>Hashing.</strong> The public <code>blake3_hasher</code> stays the bit-exact reference. In the research design here, node hashes were grouped by block count: a node of n children is ⌊n/4⌋ whole blocks plus a partial block when n mod 4 ≠ 0, exploring an 8-lane AVX2 compress built from <code>blake3_avx2.c</code>'s round function and transpose with block length and flags per lane running 8 nodes in lockstep (counter 0, <code>CHUNK_START</code> first, <code>CHUNK_END | ROOT</code> last, first 16 bytes as ID) because the internal <code>blake3_hash_many</code> is not public, fixes block length at 64, and cannot take a 32-byte two-child partial block directly. On <code>HEAD</code>, <code>Laplace-Native</code> instead built <code>lp_hash16</code> (measured below), chaining a single node's 64-byte blocks in place from BLAKE3's IV with <code>blake3_compress_in_place</code> and finishing through <code>blake3_compress_xof</code> without allocating the 1.9 KB <code>blake3_hasher</code>.</li>
+<li><strong>Loading.</strong> Live Laplace ingestion keeps all 4 substrate tables <code>LOGGED</code> and ACID with live primary and GIN indexes throughout (<code>wal_level=replica</code>, <code>synchronous_commit=on</code>, <code>wal_compression=lz4</code>/<code>zstd</code>, <code>consensus</code> at <code>fillfactor</code> 70–80 for HOT updates, and proactive pending-list maintenance via <code>gin_clean_pending_list</code>). Earlier scratch-load proposals using <code>TRUNCATE</code> + <code>COPY FREEZE</code> + <code>wal_level=minimal</code> + <code>synchronous_commit=off</code> + dropping/rebuilding indexes after bulk load are <strong>retired anti-patterns</strong> incompatible with live deduplication and crash durability. On <code>HEAD</code>, binary <code>COPY</code> streams into staging lanes followed by set-wise PostgreSQL merges (<code>laplace_merge_stage</code>, <code>laplace_enrich_stage</code>, <code>laplace_attest_series</code>).</li>
+<li><strong>Measuring.</strong> VTune threading with hardware waits first (lock and barrier time), then hardware hotspots with stacks, memory access for the node table, and the HPC analysis for OpenMP imbalance; Advisor's integer roofline for the hashing kernel.</li>
+</ul>
+<h2 id="measured-on-the-engine">Measured on the engine<a class="headerlink" href="#measured-on-the-engine" title="Permanent link">&para;</a></h2>
+<p>Every number here is <strong>measured</strong> with <code>laplace ingest --no-load</code> on the Laplace server (6 cores, 12 threads, Broadwell, AVX2), decomposition only, with no other ingest running unless noted. Every change was checked against what it replaced: the same compositions, the same attestations, and every file recomposed byte for byte; for the reading changes, the claims listing (<code>laplace ingest --claims</code>) identical line for line, in order, to the whole file read on one thread.</p>
+<p>VTune 2026.4 does not recognize the Broadwell processor for any collection, hardware or user-mode, so the profiles below come from Linux <code>perf</code> with last-branch-record call stacks (<code>perf record --call-graph lbr</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Source</th>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One lock-free node table in place of 256 locked shards</td>
+<td>FrameNet, 854 MB</td>
+<td>66.4 s</td>
+<td>55.2 s</td>
+</tr>
+<tr>
+<td>A batch's files begun longest first</td>
+<td>FrameNet</td>
+<td>55 s</td>
+<td>44.8 s</td>
+</tr>
+<tr>
+<td>A long file of records parsed on every core as one tree (<code>split</code>, s_grammar_split)</td>
+<td>Open Multilingual Wordnet, 597 MB, side by side</td>
+<td>158 s</td>
+<td>56 s</td>
+</tr>
+<tr>
+<td>The same, for Unicode's database (whole file against split)</td>
+<td>Unicode, 239 MB</td>
+<td>235 s</td>
+<td>51 s</td>
+</tr>
+<tr>
+<td>A wide part's parts read and composed on every core, in order</td>
+<td>Unicode</td>
+<td>51 s</td>
+<td>32 s</td>
+</tr>
+<tr>
+<td>oneTBB's scalable allocator for the whole program</td>
+<td>Unicode</td>
+<td>32 s</td>
+<td>24.9 s</td>
+</tr>
+<tr>
+<td>The same allocator, at the same load, on the build before it</td>
+<td>FrameNet</td>
+<td>85.7 s</td>
+<td>61.6 s</td>
+</tr>
+</tbody>
+</table>
+<p>What the profiles showed, and what was done about each:</p>
+<ul>
+<li><strong>The node table was not the bottleneck.</strong> After the lock-free table, <code>compose</code> and its table were about 2% of FrameNet's cycles.</li>
+<li><strong>Idle threads were.</strong> On FrameNet about 20% of cycles, and on the Open Multilingual Wordnet about 45%, were the Intel OpenMP runtime spinning for work (<code>__kmp_execute_tasks</code>, <code>kmp_flag_64::wait</code>). The cause was one long file decomposed on one core while the others waited: FrameNet's 25 MB <code>lemma_to_wordformR1.7.xml</code> was begun near the end of the batch, and the Open Multilingual Wordnet's 115 MB <code>omw-en.xml</code> was parsed and read on one core. Beginning the longest files first, and parsing a long file's records on every core, took that waiting away.</li>
+<li><strong>A file of records parted for parsing must still be read as one tree.</strong> The engine's <code>split</code> parsed each part as a tree of its own, and a recipe's keys resolve within the tree being read, so a key in one part (a synset's members) did not resolve in another. The parts are now parsed on every core and each record is grafted into the innermost group around it in the file, which gives the tree the whole file's parse gives.</li>
+<li><strong>The reading after the parse was serial.</strong> Unicode's reading took 68 s on one thread after a 28 s parse. The parts of a part holding 4,096 or more parts are now read in runs on every core, each run into a sink of its own, the sinks kept in the file's order; the things composed of the tree are shared between threads, each the same whoever composes it.</li>
+<li><strong>tree-sitter's parse is now the largest cost</strong>, and inside it <code>malloc</code>: a thread-local front cache, the lock-free table and oneTBB's allocator leave the grammar's own work (<code>ts_parser_parse</code>, <code>ts_parser__reduce</code>, the stack, and the XML scanner's per-token state, which <code>tree_sitter_xml_external_scanner_deserialize</code> rebuilds with one allocation per open tag) as what remains.</li>
+<li><strong>Resolved defect — single-tier <code>entity</code> partitioning previously broke <code>same content = same hash</code> across batches:</strong> Earlier drafts range-partitioned <code>entity</code> by <code>tier</code> with composite PK <code>(id, tier)</code> and probed only the composed tier's partition, letting the same <code>lp_id</code> composed at different tiers duplicate across partitions (<code>INVENTOR_RECORD.md:45, 47</code>: tier is never part of content identity). Eliminating <code>tier</code> from <code>entity</code> altogether (<code>id blake3 PRIMARY KEY</code> across 16 hex range partitions <code>entity_0</code>..<code>entity_f</code>, with <code>tier</code> strictly on <code>physicality</code>) guarantees one universal row per <code>lp_id</code> across all batches and modalities.</li>
+<li><strong>A node's hash without the hasher.</strong> A node's input is its children's IDs, 16 bytes each, and nearly always fits one 1,024-byte chunk. <code>lp_hash16</code> (Laplace-Native) chains the chunk's 64-byte blocks from BLAKE3's IV with <code>blake3_compress_in_place</code> and finishes the last block with <code>CHUNK_END | ROOT</code> at its own length and counter 0 through <code>blake3_compress_xof</code>. That is the standard digest, without setting up the 1.9 KB hasher and without one 16-byte update per child. <strong>Measured:</strong> every length from 0 to 2,048 bytes, 200 random inputs each (409,800 inputs), gave the same 16 bytes as <code>blake3_hasher</code>. On ConceptNet, hashing (<code>compose</code>, <code>lp_ref_compose</code>, BLAKE3's compress, update and finalize) had been about 18% of decomposition's cycles.</li>
+<li><strong>Writing became the cost, not reading.</strong> The first source recorded in full with these changes, Universal Dependencies (3.4 GB), took 1,615.5 s: decomposition 122.6 s (29.2 MB/s), deduplication 36.0 s, the entities and paths COPY 249.6 s (13,231,450 rows each, 106,007 rows/s), the GIN pending lists merged 45.6 s, and the witnesses, attestations and standings 1,137.1 s (105,443,262 attestations; 19,198,000 standings new and 3,993,380 updated). That last phase wrote on one connection, in one transaction, because what a batch attested and its files' trunks were recorded together or not at all.</li>
+<li><strong>The semantics phase, part by part.</strong> With the phase timed by its parts, the first stretch of Wiktionary's English file from Kaikki (604 MB, its first recording) spent about 190 s in <code>attestation</code>'s COPY, 16 partitions written one after another at 10 to 15 s each, and about 85 s in the new standings' COPY. Server time per row, summed over all connections from <code>pg_stat_statements</code>, was about 102 µs for a path, 63 µs for an entity, 7.6 µs for an attestation and 6.5 µs for a standing.</li>
+<li><strong>One transaction in parts (historical, superseded by <code>stage.lp_*</code>).</strong> In that intermediate run, attestations and standings were written a partition at a time on every connection, each connection's work prepared and committed by two-phase commit (<code>PREPARE TRANSACTION</code>), with the part holding the witnesses and the files' trunks committed first to decide the rest. The same stretch, read again, finished its attestations and standings in 83.9 s, against 275 s for the two COPYs alone written on one connection; on <code>HEAD</code>, two-phase commit was retired in favor of <code>UNLOGGED</code> <code>stage.lp_*</code> binary <code>COPY</code> and set-wise PostgreSQL merges (<code>laplace_merge_stage</code>, <code>laplace_attest_series</code>).</li>
+<li><strong>A mistake, found on the real instance.</strong> The early end of the trunk pass set a flag that also ended the recording pass after its first stretch, so Kaikki's 2.9 GB file was recorded only to 604 MB in that run. The early end now applies to the first pass only.</li>
+<li><strong>What was written again.</strong> In that earlier multi-stretch pipeline, a curated source's file trunk was not yet probed ahead of reading, so the second reading of Kaikki's first stretch wrote its 9,887,045 attestations a second time and wrote 8,379,086 standings back unchanged. Deduplicating <code>(claim, witness, lineage)</code> attestations (Content 11.12: a retried job does not multiply the same witnessing), updating only moved standings, and single-pass <code>stage.lp_*</code> trunk probing eliminated that repeat work on <code>HEAD</code>.</li>
+<li><strong>Kaikki's English Wiktionary in full</strong> (2.9 GB, five stretches of about 604 MB, recorded once): 1,413.9 s, about 486 s a gigabyte. Decomposition took 120.2 s (24.2 MB/s), deduplication 72.8 s, the entities and paths COPY 772.3 s (37,845,126 rows each, 98,004 rows/s), the witnesses, attestations and standings 379.4 s (the standings and lineages read 119.1 s, the attestations and standings on every connection 256.1 s, for 28,936,320 attestations and 24,703,279 new standings), and the GIN pending lists merged 60.1 s. Of 41,547,072 attestations read, 12,610,752 were not written: the first stretch's own observations, already in <code>attestation</code> from the run before. Most paths sit in tiers 3 to 5, each split 16 ways (84.1, 70.1 and 32.8 million rows), so the COPY already runs on every connection where the rows are, and the cost is each row's: its indexes and its share of the log.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../Engine/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Engine Measurements">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Engine Measurements
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../Models/" class="md-footer__link md-footer__link--next" aria-label="Next: Model Ingestion">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Model Ingestion
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Anthony Hart. All rights reserved.
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/SaltyPatron/Laplace-Wiki" target="_blank" rel="noopener" title="Laplace-Wiki on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://github.com/SaltyPatron/Laplace-Wiki/discussions" target="_blank" rel="noopener" title="Discussions" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M384 144c0 97.2-86 176-192 176-26.7 0-52.1-5-75.2-14l-81.6 43.2c-9.3 4.9-20.7 3.2-28.2-4.2s-9.2-18.9-4.2-28.2l35.6-67.2C14.3 220.2 0 183.6 0 144 0 46.8 86-32 192-32s192 78.8 192 176m0 368c-94.1 0-172.4-62.1-188.8-144 120-1.5 224.3-86.9 235.8-202.7 83.3 19.2 145 88.3 145 170.7 0 39.6-14.3 76.2-38.4 105.6l35.6 67.2c4.9 9.3 3.2 20.7-4.2 28.2s-18.9 9.2-28.2 4.2L459.2 498c-23.1 9-48.5 14-75.2 14"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://patreon.com/SaltyPatron" target="_blank" rel="noopener" title="Support Laplace on Patreon" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M490 153.8c-.1-65.4-51-119-110.7-138.3-74.2-24-172-20.5-242.9 12.9C50.6 68.9 23.6 157.7 22.6 246.2 21.8 319 29 510.6 137.2 512c80.3 1 92.3-102.5 129.5-152.3 26.4-35.5 60.5-45.5 102.4-55.9 72-17.8 121.1-74.7 121-150z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tabs", "navigation.path", "navigation.prune", "navigation.instant.progress", "navigation.tracking", "navigation.top", "navigation.footer", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.action.edit", "content.action.view", "content.code.copy", "content.tooltips"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

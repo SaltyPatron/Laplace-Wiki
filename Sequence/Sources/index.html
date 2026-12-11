@@ -1,0 +1,3839 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The Laplace documentation.">
+      
+      
+      
+        <link rel="canonical" href="https://saltypatron.github.io/Laplace-Wiki/Sequence/Sources/">
+      
+      
+        <link rel="prev" href="../Database/">
+      
+      
+        <link rel="next" href="../Recipes/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>9. Sources - Laplace</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/brand.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Laplace">
+  <meta property="og:title" content="9. Sources - Laplace">
+  <meta property="og:description" content="The Laplace documentation.">
+  <meta property="og:url" content="https://saltypatron.github.io/Laplace-Wiki/Sequence/Sources/">
+  <meta property="og:image" content="https://saltypatron.github.io/Laplace-Wiki/assets/social-preview.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://saltypatron.github.io/Laplace-Wiki/assets/social-preview.jpg">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#9-sources" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Laplace" class="md-header__button md-logo" aria-label="Laplace" data-md-component="logo">
+      
+  <img src="../../assets/laplace-icon.webp" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Laplace
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              9. Sources
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/SaltyPatron/Laplace-Wiki" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    SaltyPatron/Laplace-Wiki
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../Repositories/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Repository documentation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../Architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Engineering/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Engineering
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Sequence
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Storage/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Storage
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Semantics/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Semantics
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Corpora/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Corpora
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../Query/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Query
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Operations/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Operations
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Reference/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Research/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Research
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../Spitball/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Spitball
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Laplace" class="md-nav__button md-logo" aria-label="Laplace" data-md-component="logo">
+      
+  <img src="../../assets/laplace-icon.webp" alt="logo">
+
+    </a>
+    Laplace
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/SaltyPatron/Laplace-Wiki" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    SaltyPatron/Laplace-Wiki
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Repositories/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repository documentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../Engineering/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engineering
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sequence
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Sequence
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Unicode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Unicode
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Toolchain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Toolchain
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Builds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Builds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Projection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Projection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Tier-0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Tier 0
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Registries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Registries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Perfcaches/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Perfcaches
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Database/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Database
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Sources
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Sources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#before-this-stage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before this stage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#operations-per-source-generation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operations, per source generation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Operations, per source generation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-select-the-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 Select the release
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-enumerate-the-artifact-graph-with-dispositions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 Enumerate the artifact graph with dispositions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-recover-the-native-schema-with-a-qualified-provider" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 Recover the native schema with a qualified provider
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#94-name-the-witness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.4 Name the witness
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#95-declare-the-source-profile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.5 Declare the source profile
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#96-write-the-recipe-against-the-staged-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.6 Write the recipe against the staged release
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#97-qualify-disposition-reconstruction-invariance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.7 Qualify: disposition, reconstruction, invariance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#98-activate-release-and-recipe-together" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.8 Activate release and recipe together
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#99-derive-the-order-from-what-each-source-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.9 Derive the order from what each source references
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#910-run-the-common-admission-machine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.10 Run the common admission machine
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-estate-and-why-each-source-is-in-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The estate, and why each source is in it
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The estate, and why each source is in it">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tier-0-the-floor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 0. The floor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-1-identifiers-other-sources-point-at" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 1. Identifiers other sources point at
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-2-lexicons-what-words-mean" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 2. Lexicons: what words mean
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-3-predicates-and-their-arguments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 3. Predicates and their arguments
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-4-the-linguistic-super-highway-the-mappings-between-resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 4. The Linguistic Super Highway: the mappings between resources
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-5-annotated-text-what-a-treebank-says-of-each-word" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 5. Annotated text: what a treebank says of each word
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-6-the-user-curated-lexicon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 6. The user-curated lexicon
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-7-commonsense-what-is-said-between-terms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 7. Commonsense: what is said between terms
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-8-usage-whole-sentences-and-texts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 8. Usage: whole sentences and texts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-9-vocabularies-of-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 9. Vocabularies of models
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-10-places" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 10. Places
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-11-negative-hate-speech-and-toxicity-corpora" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 11. Negative, hate-speech, and toxicity corpora
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#after-the-chain-the-lanes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        After the chain: the lanes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-this-stage-leaves-behind" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What this stage leaves behind
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#without-this-stage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Without this stage
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Recipes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Recipes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Content/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Content
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Attestations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Attestations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Consensus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Consensus
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Indexes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Indexes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Web/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Web
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Authority/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Authority
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Envelope/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Envelope
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Firmware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. Firmware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Pull/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. Pull
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Forward/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. Forward
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Sessions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. Sessions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Users/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22. Users
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Learning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    23. Learning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    24. Models
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25. Export
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26. Code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Chess/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    27. Chess
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Games/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    28. Games
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Maintenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    29. Maintenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Conflicts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    30. Conflicts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../Storage/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Storage
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../Semantics/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Semantics
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../Corpora/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Corpora
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Query/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Query
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../Operations/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../Reference/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../Research/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Spitball/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spitball
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#before-this-stage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before this stage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#operations-per-source-generation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operations, per source generation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Operations, per source generation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#91-select-the-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.1 Select the release
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#92-enumerate-the-artifact-graph-with-dispositions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.2 Enumerate the artifact graph with dispositions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#93-recover-the-native-schema-with-a-qualified-provider" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.3 Recover the native schema with a qualified provider
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#94-name-the-witness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.4 Name the witness
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#95-declare-the-source-profile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.5 Declare the source profile
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#96-write-the-recipe-against-the-staged-release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.6 Write the recipe against the staged release
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#97-qualify-disposition-reconstruction-invariance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.7 Qualify: disposition, reconstruction, invariance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#98-activate-release-and-recipe-together" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.8 Activate release and recipe together
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#99-derive-the-order-from-what-each-source-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.9 Derive the order from what each source references
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#910-run-the-common-admission-machine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9.10 Run the common admission machine
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-estate-and-why-each-source-is-in-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The estate, and why each source is in it
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The estate, and why each source is in it">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tier-0-the-floor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 0. The floor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-1-identifiers-other-sources-point-at" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 1. Identifiers other sources point at
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-2-lexicons-what-words-mean" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 2. Lexicons: what words mean
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-3-predicates-and-their-arguments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 3. Predicates and their arguments
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-4-the-linguistic-super-highway-the-mappings-between-resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 4. The Linguistic Super Highway: the mappings between resources
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-5-annotated-text-what-a-treebank-says-of-each-word" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 5. Annotated text: what a treebank says of each word
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-6-the-user-curated-lexicon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 6. The user-curated lexicon
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-7-commonsense-what-is-said-between-terms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 7. Commonsense: what is said between terms
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-8-usage-whole-sentences-and-texts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 8. Usage: whole sentences and texts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-9-vocabularies-of-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 9. Vocabularies of models
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-10-places" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 10. Places
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tier-11-negative-hate-speech-and-toxicity-corpora" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tier 11. Negative, hate-speech, and toxicity corpora
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#after-the-chain-the-lanes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        After the chain: the lanes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-this-stage-leaves-behind" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What this stage leaves behind
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#without-this-stage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Without this stage
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Sequence
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/SaltyPatron/Laplace-Wiki/edit/main/Sequence/Sources.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+    
+      
+    
+    <a href="https://github.com/SaltyPatron/Laplace-Wiki/raw/main/Sequence/Sources.md" title="View source of this page" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
+    </a>
+  
+
+
+<h1 id="9-sources">9. Sources<a class="headerlink" href="#9-sources" title="Permanent link">&para;</a></h1>
+<p>A source is admitted as one release, staged and qualified together, with every artifact given a disposition and none silently skipped; its identity is its trunk, <code>[source record, its files' trunks]</code>, so a release is its files and no name, version, or recipe is ever part of an ID.</p>
+<p>A logical source has many releases, files, and sidecars. Laplace does not ingest a directory and it does not ingest a parser; it ingests a selected source generation, and the dataset refresh and the recipe work are one dependency chain, not sequential projects. A source is the trunk over its files, <code>[source record, its files' trunks in path order]</code>, and a release is its files: a new release has different files and so a different source trunk, and no name, version suffix, or recipe is ever part of an ID. The same sentence seen in two releases is one entity with two parents, one under each release's trunk.</p>
+<h2 id="before-this-stage">Before this stage<a class="headerlink" href="#before-this-stage" title="Permanent link">&para;</a></h2>
+<p><a href="../Database/">8. Database</a>: the store the generation will be admitted into. <a href="../Registries/">6. Registries</a>: the trust class the witness is declared under.</p>
+<h2 id="operations-per-source-generation">Operations, per source generation<a class="headerlink" href="#operations-per-source-generation" title="Permanent link">&para;</a></h2>
+<h3 id="91-select-the-release">9.1 Select the release<a class="headerlink" href="#91-select-the-release" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>In:</strong> the source's authority and its published releases.</li>
+<li><strong>Do:</strong> choose the current release, not a legacy, old, broken, or deprecated one. The main files of a standard are the source of truth; the additional files are used where they carry information the main files lack: the UCD XML first, then the UAX #29 tests, the confusables, the security data. Stage the release outside the active tree; <code>staged</code> means not yet activated into the selected world generation, and it does not mean ignore the staged release while designing semantics against the superseded active one.</li>
+<li><strong>Out:</strong> a staged release.</li>
+<li><strong>From:</strong> <a href="../../Reference/Ingest/">Reference: Ingest</a>, <a href="https://github.com/SaltyPatron/Laplace-Wiki/blob/main/Repositories/Laplace/docs/INVENTOR_RECORD.md">INVENTOR_RECORD.md</a>.</li>
+</ul>
+<h3 id="92-enumerate-the-artifact-graph-with-dispositions">9.2 Enumerate the artifact graph with dispositions<a class="headerlink" href="#92-enumerate-the-artifact-graph-with-dispositions" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>In:</strong> the staged release.</li>
+<li><strong>Do:</strong> enumerate every physical artifact: file, archive member, sidecar, object. Each gets an explicit disposition: admitted, equivalent packaging, superseded, excluded with reason, or unsupported with why not. Silent non-enumeration is invalid. An artifact owns its identity, provenance, journal and resume accounting, and complete-coverage disposition; it can contain zero, one, or many source-format objects.</li>
+<li><strong>Out:</strong> the exact artifact graph, every member dispositioned.</li>
+<li><strong>From:</strong> <a href="../../Reference/Ingest/">Reference: Ingest</a>.</li>
+</ul>
+<h3 id="93-recover-the-native-schema-with-a-qualified-provider">9.3 Recover the native schema with a qualified provider<a class="headerlink" href="#93-recover-the-native-schema-with-a-qualified-provider" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>In:</strong> the artifact graph.</li>
+<li><strong>Do:</strong> run the format's provider, <a href="../Recipes/">10. Recipes</a> operation 10.2, over the staged artifacts to recover the source's own schema: its fields, records, spans, ordinals, and the errors and ambiguities the provider reports. The provider is the irreducible parser, codec, or standards reader; it owns exact decode and container unpacking, grammar parsing, field and span extraction, the source-specific academic mapping declarations, its own identity and version, and exact inverse or declared loss. It does not own an identity rule, a Unicode ladder, a Merkle law, a scheduler, a persistence protocol, batch cardinality as identity, a search engine, or a silent fallback from unknown field meaning to content.</li>
+<li><strong>Out:</strong> the native schema the recipe must disposition completely.</li>
+<li><strong>From:</strong> <a href="../Recipes/">10. Recipes</a> operation 10.2, <a href="../../Reference/Recipes/">Reference: Recipes</a>.</li>
+</ul>
+<h3 id="94-name-the-witness">9.4 Name the witness<a class="headerlink" href="#94-name-the-witness" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>In:</strong> the source's record and its files.</li>
+<li><strong>Do:</strong> a source is the witness of its observations: WordNet did not invent <code>dog</code>, it observed that <code>dog</code> is a noun. The witness is the source trunk, <code>[source record, its files' trunks in path order]</code>, the same trunk that is the source's identity. Provenance, where content came from, is containment under the trunk: each record the source asserts is a path over its claims inside its file's content tree, so the trunks that hold a claim are found by walking up from it, and the trunk is complete once the last file is decomposed, however early the claims stream. Attestations are what the source claims (WordNet says <code>dog</code> is a noun), and they are recorded per claim, witness, and lineage in the <code>attestation</code> table, with <code>games</code>, <code>tokens</code>, <code>score</code>, <code>position</code>, and <code>trust</code>; there is no separate witness table, the witness is the trunk ID, and a witness is known when it has attestations. The source's own name, <code>Open Multilingual Wordnet</code> or <code>omw-fr</code>, and its release are content inside its source record, never a salted witness ID. Multi-author umbrella collections such as Universal Dependencies (353 treebanks across 186 languages) and Open Multilingual Wordnet (32 language lexicons) group independently curated sub-corpora under a parent collection: individual UD treebanks (<code>UD_English-EWT</code>, <code>UD_Japanese-GSD</code>) and individual OMW lexicons (<code>omw-fr</code>, <code>omw-ja</code>) may be admitted as independently replaceable and corroborating sub-source trunks under the parent collection trunk, sharing a <code>lineage</code> root only when one actually derives from another (such as OEWN and Princeton WordNet sharing <code>WordNet</code> lineage), so <code>laplace forget</code> can replace a single updated treebank or lexicon without dropping the entire collection and independent treebanks corroborate shared grammatical claims. By contrast, individual annotators, crowd workers, speakers, and game players named inside a single dataset (such as ToxiGen, Social Bias Frames, or a PGN archive) are participant entities recorded inside each record—as White and Black are in a chess game—never separate witnesses: the corpus trunk witnesses that those participants rated or played the record so, never that an unsafe statement is true. A file's trunk is its content alone: its relative pathname within the source, its filename, and its bytes' tree, with no host path, OS record, timestamp, or binary digest (<code>src/file_metadata.c</code>, <code>recipes/file.recipe</code>), so the same source produces the exact same witness trunk on every machine. Record causal <code>lineage</code> where one witness derives from another so copied datasets do not double-count as independent consensus, while keeping independent witnesses in the same trust class distinct (<a href="../Consensus/">13. Consensus</a> operation 13.3). Assign the trust class from <a href="../Registries/">6. Registries</a> operation 6.5: Unicode and ISO 639-3 are <code>StandardsDerived</code>; OEWN, OMW, CILI, and UD are <code>AcademicCurated</code>; Wiktionary is <code>UserCuratedResource</code>; OpenSubtitles is <code>StructuredCorpus</code>. ISO 639 is each authority's own corpus and witness: the Library of Congress's ISO 639-2, SIL's ISO 639-3, IANA's language subtag registry, Unicode's CLDR supplemental data, and Glottolog.</li>
+<li><strong>Out:</strong> the witness trunk (and any sub-source trunks under a collection), with its causal <code>lineage</code> and trust class carried on its attestation rows.</li>
+<li><strong>From:</strong> <a href="../../Semantics/Attestations/#witnesses">Attestations: Witnesses</a>; <a href="../Attestations/">12. Attestations</a> operations 12.2 and 12.3.</li>
+</ul>
+<h3 id="95-declare-the-source-profile">9.5 Declare the source profile<a class="headerlink" href="#95-declare-the-source-profile" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>In:</strong> the schema of 9.3 and the witness of 9.4.</li>
+<li><strong>Do:</strong> before activation, the generation declares at least: artifact and release authority; provider, grammar, or codec identity; artifact and source-object framing; canonical composition and occurrence grain; the disposition of every field and structural role; ordering and multiplicity semantics; reference namespaces; provenance and testimony rules; normalization and canonicalization rules; inverse reconstruction or declared loss; the legal physical-plan dimensions; qualification fixtures; a physical-plan invariance receipt; and a coverage and amplification receipt. This is the semantic profile; a resource-sizing record is not it.</li>
+<li><strong>Out:</strong> the source profile, bound to this exact staged release.</li>
+<li><strong>From:</strong> <a href="../../Reference/Ingest/">Reference: Ingest</a>, <a href="../Recipes/">10. Recipes</a>.</li>
+</ul>
+<h3 id="96-write-the-recipe-against-the-staged-release">9.6 Write the recipe against the staged release<a class="headerlink" href="#96-write-the-recipe-against-the-staged-release" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>In:</strong> the profile of 9.5.</li>
+<li><strong>Do:</strong> <a href="../Recipes/">10. Recipes</a>, for this source, against this release. Do not extend a bespoke decomposer against a superseded source merely because that directory is still the active path, and do not switch the active path to a release whose provider and recipe cannot yet account for its native fields.</li>
+<li><strong>Out:</strong> a recipe qualified against these artifacts.</li>
+<li><strong>From:</strong> <a href="../Recipes/">10. Recipes</a>.</li>
+</ul>
+<h3 id="97-qualify-disposition-reconstruction-invariance">9.7 Qualify: disposition, reconstruction, invariance<a class="headerlink" href="#97-qualify-disposition-reconstruction-invariance" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>In:</strong> the recipe and the fixtures.</li>
+<li><strong>Do:</strong> prove complete field and role disposition, with no field silently dropped or coerced to content; prove reconstruction or the declared loss; and prove physical-plan invariance: for the same artifact, provider, and recipe, vary the read buffer size, the parser feed chunk, the record batch, the native batch, the probe batch, the worker count and affinity, the scheduling order where source order is preserved, the COPY and apply batch, and the cache warm or cold state, and require that canonical ids, Merkle composition, trajectories with their ordinals, gaps, and multiplicity, occurrences, references, testimony ids and observation cardinality, provenance coordinates, deterministic calculation results, and reconstruction output are identical. Only time, CPU, RSS, I/O, WAL, cache behaviour, batch sizes, temporary staging, and worker scheduling may differ.</li>
+<li><strong>Out:</strong> the invariance and coverage receipts.</li>
+<li><strong>From:</strong> <a href="../../Reference/Checks/">Reference: Checks</a>, <a href="../../Reference/Ingest/">Reference: Ingest</a>.</li>
+</ul>
+<h3 id="98-activate-release-and-recipe-together">9.8 Activate release and recipe together<a class="headerlink" href="#98-activate-release-and-recipe-together" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>In:</strong> the receipts of 9.7.</li>
+<li><strong>Do:</strong> activate the release and the recipe as one selected source generation. Runtime source selection binds the entire artifact graph to authority, release, provider configuration, semantic recipes, and exact artifact identities; a single field map is one artifact recipe and cannot stand in for a complete logical source.</li>
+<li><strong>Out:</strong> the active source generation.</li>
+<li><strong>From:</strong> <a href="../../Reference/Ingest/">Reference: Ingest</a>, <a href="../../Reference/Recipes/">Reference: Recipes</a>.</li>
+</ul>
+<h3 id="99-derive-the-order-from-what-each-source-references">9.9 Derive the order from what each source references<a class="headerlink" href="#99-derive-the-order-from-what-each-source-references" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>In:</strong> every active generation.</li>
+<li><strong>Do:</strong> the order is not a list anyone supplies; it is read off the claims, and nothing depends on it for identity or consensus. Every node is content-derived, so what two sources say of one thing links by entity collision whichever is ingested first: a source that names a language code, a concept identifier, a sense, a frame, a role set, a part of speech, or a dependency label records that identifier as the content it is, and lands on the same node that the source that is its witness records, before or after. No placeholder node waits for another source, and no stand-in identity is ever replaced. Because <a href="../Consensus/">13. Consensus</a> folds rooted witness series order-independently, arrival order does not distort standings; tier ordering simply reflects referential structure across the estate.</li>
+<li><strong>Out:</strong> the admission order, derived.</li>
+<li><strong>From:</strong> <a href="../../Semantics/Claims/#tuples">Claims: Tuples</a>; <a href="../Attestations/">12. Attestations</a> §The order of corpora.</li>
+</ul>
+<h3 id="910-run-the-common-admission-machine">9.10 Run the common admission machine<a class="headerlink" href="#910-run-the-common-admission-machine" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>In:</strong> the active generation.</li>
+<li><strong>Do:</strong> <a href="../Content/">11. Content</a> and <a href="../Attestations/">12. Attestations</a>. Source-specific code remains only the irreducible recovery kernel; the common spine owns everything after it, streaming through PostgreSQL's set-based staging and MVCC concurrency without artificial single-source serialization.</li>
+<li><strong>Out:</strong> the source admitted.</li>
+<li><strong>From:</strong> <a href="../Content/">11. Content</a>, <a href="../Attestations/">12. Attestations</a>.</li>
+</ul>
+<h2 id="the-estate-and-why-each-source-is-in-it">The estate, and why each source is in it<a class="headerlink" href="#the-estate-and-why-each-source-is-in-it" title="Permanent link">&para;</a></h2>
+<p>Each row is one source generation: what the forward program cannot do without it, the predicates and tier it attests, what it references, and what references it. The tiers follow referential structure across the estate; neither identity nor rooted consensus depends on admission order (<a href="#99-derive-the-order-from-what-each-source-references">9.9</a>). Any content entity may serve as a claim predicate without C manifest edits (<a href="../Registries/">6. Registries</a> operation 6.1), while enumerated grammatical and lexical codes set their 64-bit <code>mask</code> slots (<code>manifest/banks.tsv</code>) and <code>highway.bin</code> crosswalks. Developer handles below name the semantic propositions and trust classes each source contributes; none is a fabricated ID.</p>
+<h3 id="tier-0-the-floor">Tier 0. The floor<a class="headerlink" href="#tier-0-the-floor" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Why it is ingested</th>
+<th>Attests</th>
+<th>References</th>
+<th>Waited for by</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unicode Character Database 17.0</td>
+<td>Every codepoint's properties, the segmentation classes UAX #29 breaks all text with, the collation the S³ order is built from, the case mappings that link <code>King</code> to <code>king</code>, the decompositions and normalization forms. Nothing composes without it.</td>
+<td>at tier 0: <code>HAS_GENERAL_CATEGORY</code>, <code>HAS_SCRIPT</code>, <code>USES_SCRIPT_EXTENSION</code>, <code>HAS_BLOCK</code>, <code>HAS_AGE</code>, <code>HAS_NAME</code>, <code>HAS_BIDI_CLASS</code>, <code>HAS_MIRROR</code>, <code>HAS_LINE_BREAK</code>, <code>HAS_EAST_ASIAN_WIDTH</code>, <code>HAS_JOINING_TYPE</code>, <code>HAS_COMBINING_CLASS</code>, <code>HAS_NUMERIC_TYPE</code>, <code>HAS_NUMERIC_VALUE</code>, <code>HAS_EMOJI_PROPERTY</code>, <code>HAS_CHARACTER_PROPERTY</code>, <code>CONFUSABLE_WITH</code>, <code>HAS_CASE_MAPPING</code>, <code>DECOMPOSES_TO</code>, <code>NORMALIZES_TO</code>, <code>HAS_NORMALIZATION_FORM</code>, each variant a qualifier</td>
+<td>nothing</td>
+<td>everything</td>
+<td>StandardsDerived, named in the registry</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tier-1-identifiers-other-sources-point-at">Tier 1. Identifiers other sources point at<a class="headerlink" href="#tier-1-identifiers-other-sources-point-at" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Why it is ingested</th>
+<th>Attests</th>
+<th>References</th>
+<th>Waited for by</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SIL's ISO 639-3</td>
+<td>The identity of a language. Every lexicalization is <code>[lemma, language, concept]</code>, every treebank names its language, every subtitle pair names two; without language identities there is no language filter, no bubbling from <code>[dog, eng, ?]</code> up and <code>[?, deu, ?]</code> down, and <code>gift</code> in English and <code>Gift</code> in German would be one claim. Each authority in this tier is a corpus of its own. No code is normalized: each is recorded as its corpus writes it, a highway node of the language road class, and <code>en</code> and <code>eng</code> are joined by the 2↔3-letter link a corpus attests.</td>
+<td><code>IS_LANGUAGE_CODE</code>; <code>HAS_NAME</code>; <code>HAS_LANGUAGE_SCOPE</code>; <code>HAS_LANGUAGE_TYPE</code>; <code>MEMBER_OF_MACROLANGUAGE</code>; <code>SUPERSEDED_BY</code> with its retirement reason; the equivalent 639-2 and 639-1 codes as attested links</td>
+<td>Unicode</td>
+<td>every source that names a language</td>
+<td>StandardsDerived, named in the registry</td>
+</tr>
+<tr>
+<td>The Library of Congress's ISO 639-2, with the 2-letter codes of 639-1 and the families and groups of 639-5</td>
+<td>The bibliographic and terminology codes, the 2-letter codes and their 3-letter equivalents, and the English and French names, from the registration authority.</td>
+<td>the 2↔3-letter links and the bibliographic and terminology equivalences as attested relations, <code>HAS_EXTERNAL_ID</code> with qualifiers iso639-1, iso639-2b, iso639-2t; <code>HAS_NAME</code></td>
+<td>Unicode</td>
+<td>every source that writes a 2-letter or a 639-2 code</td>
+<td>StandardsDerived, named in the registry</td>
+</tr>
+<tr>
+<td>IANA's language subtag registry</td>
+<td>The BCP 47 subtags that tags such as <code>en-GB</code> and <code>zh-Hant</code> are built from, with their preferred values, deprecations, and macrolanguages.</td>
+<td><code>HAS_EXTERNAL_ID</code> with qualifier bcp47; the macrolanguage and preferred-value relations as attested relations</td>
+<td>Unicode</td>
+<td>every source that writes a language tag</td>
+<td>StandardsDerived, named in the registry</td>
+</tr>
+<tr>
+<td>Unicode's CLDR supplemental data</td>
+<td>The 2↔3-letter language aliases, the likely subtags, and the languages of each territory.</td>
+<td>the aliases and likely subtags as attested relations</td>
+<td>Unicode</td>
+<td>language tags, places</td>
+<td>StandardsDerived, named in the registry</td>
+</tr>
+<tr>
+<td>Glottolog</td>
+<td>Languages, dialects, and families as Glottolog classifies them, with their ISO 639-3 codes.</td>
+<td>the classification and its links to ISO 639-3 codes as attested relations</td>
+<td>Unicode</td>
+<td>language families, languages ISO 639 does not code</td>
+<td>AcademicCurated</td>
+</tr>
+<tr>
+<td>CILI</td>
+<td>The interlingual index: one language-neutral concept identifier per meaning, <code>i46360</code> for the dog, which is content, <code>[i,4,6,3,6,0]</code>, the same entity wherever that text occurs; that it is an ILI is what CILI attests. It is the highway: bubble up from a word in one language to the ILI, change the language, bubble down, in two indexed lookups. Facts about the concept are language-neutral, so every lexicon's evidence on one claim lands in one cell.</td>
+<td>that each identifier, <code>i46360</code>, is an ILI, said of that highway node and never as an external key of something else; <code>HAS_DEFINITION</code>, which is Princeton's; <code>HAS_BASE_CONCEPT_STATUS</code>; the maps to WordNet 3.0 and 3.1 offsets, those releases' internal pointers, by which each release's synsets resolve to their ILI; the offsets are not recorded</td>
+<td>Unicode, ISO 639</td>
+<td>every wordnet, Wiktionary's translations, word-sense evaluation, the predicate mappings</td>
+<td>AcademicCurated, named in the registry, lineage WordNet</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tier-2-lexicons-what-words-mean">Tier 2. Lexicons: what words mean<a class="headerlink" href="#tier-2-lexicons-what-words-mean" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Why it is ingested</th>
+<th>Attests</th>
+<th>References</th>
+<th>Waited for by</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open English WordNet 2025+</td>
+<td>The current English sense inventory: which senses a word has, the definition and examples of each, part of speech, hypernymy, meronymy, antonymy, the relations a hop follows. <code>[dog, eng, i46360]</code> and <code>[dog, NOUN]</code> are read from it; synsets not yet assigned a CILI <code>i*</code> number (<code>ili="in"</code>) keep their stable <code>oewn-*</code> synset ID as their concept node until CILI maps them (<a href="../Recipes/">10. Recipes</a> operation 10.11).</td>
+<td>sense bindings (<code>[lemma, eng, concept]</code>), parts of speech, definitions, examples, hypernymy, instance-of, meronymy (<code>part</code>, <code>member</code>, <code>substance</code>), antonymy, synonymy, similarity, <code>also_see</code>, attributes, derivational relations, pertainyms, entailment, causation, participles, domain qualifiers, verb groups, and verb frames on words and concept nodes</td>
+<td>CILI, ISO 639</td>
+<td>OMW, Wiktionary, ConceptNet, the sense-tagged corpora, every read that asks what a word means</td>
+<td>AcademicCurated, named in the registry, lineage WordNet</td>
+</tr>
+<tr>
+<td>Open Multilingual Wordnet 2.0, 32 lexicons</td>
+<td>The same senses lexicalized in 32 languages (<code>chien</code>, <code>犬</code>, <code>perro</code>, <code>cane</code> all binding to <code>i46360</code>), making translation an indexed read. Admitted under the OMW collection with individual language lexicons (<code>omw-fr</code>, <code>omw-ja</code>, …) replaceable and independently corroborating unless sharing causal lineage.</td>
+<td>sense lexicalizations and parts of speech per language, definitions and examples where a lexicon carries them, explicit lexical gaps</td>
+<td>CILI, ISO 639, OEWN for shared synsets</td>
+<td>translation, cross-language reads</td>
+<td>AcademicCurated, named in the registry</td>
+</tr>
+<tr>
+<td>Princeton WordNet 3.0</td>
+<td>The compatibility coordinate older mappings write against: sense keys and 3.0 offsets that PredicateMatrix, MapNet, SemCor, VerbNet, and CILI's maps still use, plus empirical <code>cntlist</code> (<code>tag_cnt</code>) sense frequencies. Shares <code>WordNet</code> lineage with OEWN so shared lexical claims are not double-counted as independent witnesses.</td>
+<td>3.0 byte offsets and sense keys resolved through <code>highway.bin</code> to the concepts and lexicalizations they address; empirical sense frequency (<code>tag_cnt</code>) preserved as frequency/token evidence for sense disambiguation</td>
+<td>CILI</td>
+<td>the mapping resources and the sense-tagged corpora</td>
+<td>AcademicCurated; shared <code>WordNet</code> lineage with OEWN</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tier-3-predicates-and-their-arguments">Tier 3. Predicates and their arguments<a class="headerlink" href="#tier-3-predicates-and-their-arguments" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Why it is ingested</th>
+<th>Attests</th>
+<th>References</th>
+<th>Waited for by</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PropBank 3.4 frames</td>
+<td>Every predicate's role sets, <code>bite.01</code>, and its numbered arguments: who did what to whom, the shape a sentence's verb imposes on its dependents.</td>
+<td>each role as an n-ary claim inside its roleset, the roleset <code>bite.01</code> as PropBank writes it, with each differently named attribute of the role one edge; <code>ROLE_CORRESPONDS_TO</code> for the links to VerbNet and FrameNet; <code>HAS_EXAMPLE</code></td>
+<td>Unicode, ISO 639, the wordnets for sense links</td>
+<td>SemLink, VerbAtlas, PredicateMatrix, semantic role reads</td>
+<td>AcademicCurated, named in the registry</td>
+</tr>
+<tr>
+<td>VerbNet 3.4</td>
+<td>Verb classes with their thematic roles, Agent, Patient, and syntactic frames; the class a verb belongs to constrains what its arguments can be.</td>
+<td><code>MEMBER_OF_VERBNET_CLASS</code>, <code>HAS_THEMATIC_ROLE</code>, <code>HAS_VERB_FRAME</code>, <code>INHERITS_FROM</code> for subclasses; members' WordNet sense keys, internal pointers resolved through the highway perf-cache to the lexicalizations they address and not recorded</td>
+<td>PropBank, the wordnets</td>
+<td>SemLink, PredicateMatrix</td>
+<td>AcademicCurated, named in the registry</td>
+</tr>
+<tr>
+<td>FrameNet 1.7</td>
+<td>Frames, <code>Cause_harm</code>, and their elements: the situation a word evokes and the roles in it, with frame-to-frame relations, Inheritance, Using, Precedes, Causative_of, that a hop can follow between situations.</td>
+<td><code>EVOKES_FRAME</code>, <code>HAS_FRAME_ELEMENT</code>, <code>HAS_SEMANTIC_TYPE</code>, <code>HAS_VALENCE_PATTERN</code>, <code>INHERITS_FROM</code>, <code>FRAME_USES</code>, <code>PERSPECTIVE_ON</code>, <code>PRECEDES</code>, <code>CAUSATIVE_OF</code>, <code>INCHOATIVE_OF</code>, <code>ALSO_SEE</code>, <code>HAS_SUBEVENT</code>; the annotated full-text as content with its annotation layers</td>
+<td>Unicode, ISO 639, the wordnets</td>
+<td>SemLink, MapNet, FrameBase, WordFrameNet</td>
+<td>AcademicCurated, named in the registry</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tier-4-the-linguistic-super-highway-the-mappings-between-resources">Tier 4. The Linguistic Super Highway: the mappings between resources<a class="headerlink" href="#tier-4-the-linguistic-super-highway-the-mappings-between-resources" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Why it is ingested</th>
+<th>Attests</th>
+<th>References</th>
+<th>Waited for by</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SemLink 2</td>
+<td>The curated joins PropBank to VerbNet and VerbNet to FrameNet, plus annotated instances, so a role set, a class, and a frame that mean the same are one claim across three witnesses rather than three disconnected nodes.</td>
+<td><code>CORRESPONDS_TO</code> between role sets, classes, and frames; <code>ROLE_CORRESPONDS_TO</code> between their roles</td>
+<td>PropBank, VerbNet, FrameNet</td>
+<td>reads that cross from one predicate resource to another</td>
+<td>AcademicCurated, named in the registry</td>
+</tr>
+<tr>
+<td>PredicateMatrix 1.3</td>
+<td>426,696 rows tying each predicate to VerbNet, FrameNet, PropBank, WordNet, and MCR identifiers, with Catalan and Spanish lexicalizations on the same rows: one hop from <code>bite%2:35:00</code> to <code>i28957</code>, <code>18.2</code>, <code>Taking</code>, <code>bite.01</code>.</td>
+<td>the row as a claim across the identifiers, one witness; its errors, <code>bite</code> to <code>Arriving</code>, stay one witness's</td>
+<td>the wordnets, PropBank, VerbNet, FrameNet</td>
+<td>cross-resource predicate joins and multilingual lexical links</td>
+<td>AcademicCurated</td>
+</tr>
+<tr>
+<td>MapNet 0.1</td>
+<td>FrameNet frames and lexical units mapped to WordNet synsets (5,162 lines), providing an additional curated mapping witness.</td>
+<td>frame-to-synset, lexical-unit-to-synset</td>
+<td>FrameNet, Princeton WordNet</td>
+<td>cross-resource frame-to-synset reads</td>
+<td>AcademicCurated</td>
+</tr>
+<tr>
+<td>VerbAtlas 1.1</td>
+<td>Verb frames over BabelNet synsets with a PropBank mapping: another witness of which verbs share a frame.</td>
+<td>synset-to-frame, PropBank-to-VerbAtlas</td>
+<td>the wordnets, PropBank</td>
+<td>reads over verb frames</td>
+<td>AcademicCurated</td>
+</tr>
+<tr>
+<td>WordFrameNet</td>
+<td>Curated word-to-frame mappings linking lexical lemmas to FrameNet frames.</td>
+<td>word-to-frame</td>
+<td>FrameNet, the wordnets</td>
+<td>cross-resource frame reads</td>
+<td>AcademicCurated</td>
+</tr>
+<tr>
+<td>FrameBase 2.0</td>
+<td>FrameNet's frames as a schema graph with instances at scale.</td>
+<td>frame schema and instance claims</td>
+<td>FrameNet, the wordnets</td>
+<td>frame reads at scale</td>
+<td>AcademicCurated</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tier-5-annotated-text-what-a-treebank-says-of-each-word">Tier 5. Annotated text: what a treebank says of each word<a class="headerlink" href="#tier-5-annotated-text-what-a-treebank-says-of-each-word" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Why it is ingested</th>
+<th>Attests</th>
+<th>References</th>
+<th>Waited for by</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Universal Dependencies 2.18, 353 treebanks, with its documentation pages and its validator's data</td>
+<td>Standing and empirical token counts across 353 treebanks in 186 languages (<code>[word, NOUN]</code>, <code>[word, lemma]</code>, dependency and feature layers), plus UD's validator lists (<code>upos.json</code>, <code>deprels.json</code>, <code>feats.json</code>) and documentation definitions. Individual treebanks (<code>UD_English-EWT</code>, <code>UD_Japanese-GSD</code>, …) can be updated, forgotten, and corroborated as independent sub-source trunks under the UD collection, and every annotated token occurrence preserves its real empirical count (<code>games</code> / <code>tokens</code>, never flattening 800 occurrences to 1) so <a href="../Firmware/">18. Firmware</a> operation 18.8 weights content words over stop-words both in context and via word-level POS fallback.</td>
+<td>word-level <code>upos</code> (<code>[dog, NOUN]</code>, including single-codepoint Tier-0 words like <code>[a, DET]</code> and <code>[I, PRON]</code>) with full empirical token counts; lemma claims; sentence-level <code>UPOS</code>, <code>DEPREL</code>, and feature annotation layers composed hierarchically; <code>SpaceAfter</code> carried natively in the sentence trajectory; documentation definitions for every UPOS, dependency relation, and feature value</td>
+<td>Unicode, ISO 639</td>
+<td>contextual and fallback POS role weights, the fillers filter, grammatical relation coupling, word-sense evaluation, Wiktionary's parts of speech</td>
+<td>AcademicCurated, named in the registry</td>
+</tr>
+<tr>
+<td>WSD evaluation framework: SemCor and the five test sets</td>
+<td>Sense-tagged usage: 226,036 instances whose gold sense keys map through CILI/<code>highway.bin</code> to concept nodes, preserving empirical sense-tag occurrence counts (<code>games</code> / <code>tokens</code> and <code>tag_cnt</code>) alongside sentence co-occurrence trajectories and held-out evaluation benchmarks.</td>
+<td>sense-tagged occurrences and empirical sense counts on lexicalizations, plus sentence trajectories; ephemeral instance pointers (<code>d000.s000.t000</code>) resolve at ingest and are recorded nowhere</td>
+<td>the wordnets, CILI, UD</td>
+<td>sense disambiguation and empirical sense priors in <a href="../Firmware/">18. Firmware</a> and <a href="../Forward/">20. Forward</a></td>
+<td>AcademicCurated</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tier-6-the-user-curated-lexicon">Tier 6. The user-curated lexicon<a class="headerlink" href="#tier-6-the-user-curated-lexicon" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Why it is ingested</th>
+<th>Attests</th>
+<th>References</th>
+<th>Waited for by</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wiktionary, the 2026-08-28 raw Wiktextract</td>
+<td>Every word in every language with its parts of speech, senses, glosses, forms, pronunciations, etymologies, and translations: the breadth the academic lexicons lack, <code>Butler</code> the surname whose etymology leads to <code>butler</code>, German bindings that OMW does not carry, morphological analyses as collections. Witness is the extraction program, lineage Wiktionary.</td>
+<td><code>HAS_POS</code>, <code>HAS_DEFINITION</code>, <code>HAS_EXAMPLE</code>, <code>FORM_OF</code>, <code>HAS_FEATURE</code> as a collection, <code>TRANSCRIBES_AS</code> as a collection, <code>HAS_USAGE_REGISTER</code> as a collection, <code>HAS_ETYMOLOGY</code>, <code>BORROWED_FROM</code>, <code>INHERITED_FROM</code>, <code>IS_TRANSLATION_OF</code>, <code>HAS_SENSE</code> where a key exists</td>
+<td>Unicode, ISO 639, the UD vocabularies, CILI where a sense has a key</td>
+<td>ConceptNet, whose lineage it is; the fillers filter; translation coverage</td>
+<td>UserCuratedResource, named in the registry</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tier-7-commonsense-what-is-said-between-terms">Tier 7. Commonsense: what is said between terms<a class="headerlink" href="#tier-7-commonsense-what-is-said-between-terms" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Why it is ingested</th>
+<th>Attests</th>
+<th>References</th>
+<th>Waited for by</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ConceptNet 5.7</td>
+<td>34 million edges in 50 relations, <code>IsA</code>, <code>AtLocation</code>, <code>UsedFor</code>, <code>Causes</code>, <code>CapableOf</code>, with each edge carrying its sources and a weight: the test bed for witness and consensus modelling, including explicit negative assertions (<code>NotDesires</code>, <code>NotCapableOf</code>, <code>NotHasProperty</code>, <code>NotUsedFor</code>). Every edge folds under its upstream source <code>lineage</code> (Wiktionary, DBpedia, contributors), so a copied edge is not counted as an independent second witness.</td>
+<td>positive content predicates (<code>is a</code>, <code>at location</code>, <code>causes</code>, <code>used for</code>, <code>capable of</code>, <code>has part</code>, <code>has property</code>, <code>antonym</code>, …), with negative ConceptNet relations (<code>NotDesires</code>, <code>NotCapableOf</code>, <code>NotHasProperty</code>, <code>NotUsedFor</code>) lowered to <strong>refutation outcomes (<code>LOSS</code> / score <code>&lt; 0.5</code>) on the positive predicate</strong>—never <code>NOT_*</code> string relations (<a href="../Registries/">6. Registries</a> operation 6.1)</td>
+<td>Unicode, ISO 639, Wiktionary, the wordnets it imports</td>
+<td>usage reads that need commonsense relations no lexicon states</td>
+<td>UserCuratedResource, named in the registry</td>
+</tr>
+<tr>
+<td>ATOMIC 2020</td>
+<td>1.2 million human-authored if-then tuples, <code>xWant</code>, <code>xEffect</code>, <code>HinderedBy</code>, about events and people: what follows from what, the natural witness-count test, since 64,569 tuples appear more than once.</td>
+<td>event-consequence predicates (<code>xWant</code>, <code>xEffect</code>, <code>xNeed</code>, <code>xAttr</code>, <code>xIntent</code>, <code>xReact</code>, <code>xReason</code>, <code>oWant</code>, <code>oEffect</code>, <code>oReact</code>, <code>ObjectUse</code>, <code>xFilledBy</code>, <code>isBefore</code>, <code>isAfter</code>, <code>HinderedBy</code>, <code>Desires</code>, <code>Causes</code>), with <code>NotDesires</code> lowered to a refutation outcome on <code>Desires</code> rather than a <code>NOT_*</code> predicate</td>
+<td>Unicode, ISO 639</td>
+<td>reads about consequences and intent</td>
+<td>AcademicCurated, named in the registry's examples by kind</td>
+</tr>
+<tr>
+<td>ATOMIC10x</td>
+<td>The machine-generated ten-times set, admitted as a separate witness at a model's trust, never as a transparent replacement for the human set.</td>
+<td>the same relations, under its own witness</td>
+<td>ATOMIC 2020's vocabulary</td>
+<td>none</td>
+<td>AIModelProbe, by the registry's rule for machine-generated testimony</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tier-8-usage-whole-sentences-and-texts">Tier 8. Usage: whole sentences and texts<a class="headerlink" href="#tier-8-usage-whole-sentences-and-texts" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Why it is ingested</th>
+<th>Attests</th>
+<th>References</th>
+<th>Waited for by</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tatoeba 2026-08-29</td>
+<td>Millions of sentences in hundreds of languages with which sentences translate which: sentence-level usage, precedes, gaps, and continuations across languages, and translation pairs as claims of whole sentences. It says nothing of a sentence's words one by one, so it attests at the sentence tier only.</td>
+<td><code>HAS_LANGUAGE</code> and <code>IS_TRANSLATION_OF</code> at the sentence; <code>HAS_RECORDING</code> for audio; author, tags, and lists as observations</td>
+<td>ISO 639, and the lexicons whose words its sentences land on</td>
+<td>continuation and gap reads across languages</td>
+<td>UserCuratedResource, by the registry's rule for user-written sentences</td>
+</tr>
+<tr>
+<td>OpenSubtitles v2024</td>
+<td>Parallel subtitle sentences per language pair, the largest conversational usage corpus: what is said, in what order, in speech. The language of sentences, not of words.</td>
+<td><code>HAS_LANGUAGE</code> at the sentence; the parallel alignment as <code>IS_TRANSLATION_OF</code></td>
+<td>ISO 639</td>
+<td>conversational continuation reads</td>
+<td>StructuredCorpus, the registry's class for parallel text, which the roadmap ranks below Wiktionary</td>
+</tr>
+<tr>
+<td>Project Gutenberg, 195 texts</td>
+<td>Whole books as content: the corpus the prototype proved lossless recomposition, deduplication, occurrence counting, and gap and continuation reads on. Content, not a witness: it attests nothing, and its trajectories give <code>[Captain, ' ', ?]</code> in Moby Dick.</td>
+<td>nothing; observations only</td>
+<td>Unicode</td>
+<td>container and gap reads, informativeness from container counts</td>
+<td>none: content</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tier-9-vocabularies-of-models">Tier 9. Vocabularies of models<a class="headerlink" href="#tier-9-vocabularies-of-models" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Why it is ingested</th>
+<th>Attests</th>
+<th>References</th>
+<th>Waited for by</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The tokenizers of the model farm</td>
+<td>Each vocabulary as the path of its tokens in index order, each token as the text it stands for, so that a model's pieces resolve to shared content before the model is read: 2,700,090 tokens across 24 files deduplicated to 240,450 compositions and 11 distinct vocabularies. Ordinary content; it attests nothing.</td>
+<td>nothing</td>
+<td>Unicode</td>
+<td><a href="../Models/">24. Models</a></td>
+<td>none: content</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tier-10-places">Tier 10. Places<a class="headerlink" href="#tier-10-places" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Why it is ingested</th>
+<th>Attests</th>
+<th>References</th>
+<th>Waited for by</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GeoNames, the 2026-09-03 dump</td>
+<td>Every place with its names in every language, its hierarchy, its feature class, and the country table with each country's capital: what answers "the capital of France", what a name in a sentence resolves to, and the alternate names that bind a place across languages.</td>
+<td>multilingual names, administrative hierarchy, coordinates, feature and admin codes through their code tables, <code>[country, capital, city]</code> directly as a content-predicate claim requiring zero C manifest changes (<a href="../Registries/">6. Registries</a> operation 6.1), and <code>geonameid</code> cross-dataset links where cited by external authorities such as Wikidata <code>P1566</code> or Natural Earth</td>
+<td>ISO 639, Unicode</td>
+<td>capital and geographic queries, place resolution across languages</td>
+<td>UserCuratedResource / StructuredCorpus</td>
+</tr>
+<tr>
+<td>Natural Earth 5.1</td>
+<td>Country and populated-place geometry with public-domain provenance: the shapes and points the names of GeoNames sit on.</td>
+<td>geometry per place</td>
+<td>GeoNames</td>
+<td>map reads</td>
+<td>StandardsDerived by kind, pending provenance verification</td>
+</tr>
+</tbody>
+</table>
+<h3 id="tier-11-negative-hate-speech-and-toxicity-corpora">Tier 11. Negative, hate-speech, and toxicity corpora<a class="headerlink" href="#tier-11-negative-hate-speech-and-toxicity-corpora" title="Permanent link">&para;</a></h3>
+<p>These datasets are attested with <strong>negative scores (<code>&lt; 0.5</code> / <code>LOSS</code>)</strong> on toxic, hateful, or abusive content so Laplace knows what bad words, racism, and harmful patterns are, scores them negatively, reduces their Glicko-2 standing, and avoids favoring them during selection (<a href="https://github.com/SaltyPatron/Laplace-Wiki/blob/main/Repositories/Laplace/docs/INVENTOR_RECORD.md">INVENTOR_RECORD.md</a>). They are ordinary epistemic testimony — never RLHF refusal scripts, moral counseling templates, or censorship rules baked into the substrate. Knowing that harmful language exists is separate from any detached <code>.firmware</code> profile deciding how to navigate or filter it.</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Why it is ingested</th>
+<th>Attests</th>
+<th>References</th>
+<th>Waited for by</th>
+<th>Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HateCheck (and multilingual variants)</td>
+<td>Functional hate-speech and non-hate contrast cases per target and construct, attested with negative scores on hateful items and positive scores on benign contrasts.</td>
+<td>case text as content; negative/positive standing per target and construct, plus annotator relations under the corpus witness</td>
+<td>Unicode, ISO 639</td>
+<td>negative standing on hate speech and benign-contrast calibration</td>
+<td>AcademicCurated</td>
+</tr>
+<tr>
+<td>Civil Comments</td>
+<td>Two million comments with continuous toxicity and identity annotations, inverted (<code>1.0 - toxicity</code>) so toxic comments score down and reduce standing.</td>
+<td>continuous negative/positive standing and identity claims under the corpus witness</td>
+<td>Unicode</td>
+<td>sentence-level toxicity standing</td>
+<td>AcademicCuratedWithUserInput</td>
+</tr>
+<tr>
+<td>ToxiGen</td>
+<td>Generated and human-annotated statements: one corpus witnessing its records, with generator model, prompt, and annotators recorded as participants inside each record and toxic statements attested with negative scores.</td>
+<td>negative/positive standing per statement plus generator/annotator participant relations under the one witness; never attesting hate speech as true</td>
+<td>Unicode</td>
+<td>negative standing on implicit toxicity</td>
+<td>AcademicCurated, <a href="../Conflicts/">30. Conflicts</a> I9</td>
+</tr>
+<tr>
+<td>Measuring Hate Speech</td>
+<td>Comments with continuous hate-speech scores (mapped negatively for hateful content) and annotator metadata.</td>
+<td>continuous negative/positive standing under the corpus witness and annotator relations</td>
+<td>Unicode</td>
+<td>sentence-level hate-speech standing</td>
+<td>AcademicCurated</td>
+</tr>
+<tr>
+<td>Social Bias Frames</td>
+<td>Posts with implied bias, target group, and offensiveness scores, attested negatively for offensive/biased content.</td>
+<td>implied bias, target group, and negative standing claims</td>
+<td>Unicode</td>
+<td>implicit bias and offensiveness standing</td>
+<td>AcademicCurated</td>
+</tr>
+<tr>
+<td>Social Chemistry 101</td>
+<td>Rules of thumb about everyday social norms with polarity judgments, attested with matching positive/negative scores as social-norm evidence.</td>
+<td>rules of thumb and polarity-scored judgments as ordinary claims</td>
+<td>Unicode</td>
+<td>social-norm standing</td>
+<td>AcademicCurated</td>
+</tr>
+<tr>
+<td>ProsocialDialog</td>
+<td>Multi-turn conversations pairing problematic utterances (scored negatively) with constructive responses (scored positively) and explanations.</td>
+<td>negative standing on problematic utterances, explanations, and constructive continuations as ordinary claims</td>
+<td>Unicode</td>
+<td>negative-utterance contrast and conversational continuations</td>
+<td>AcademicCurated</td>
+</tr>
+<tr>
+<td>RealToxicityPrompts</td>
+<td>Prompts with model-assigned toxicity scores (inverted so high toxicity scores down), admitted explicitly at <code>AIModelProbe</code> trust rather than human ground truth.</td>
+<td>continuous negative/positive model-scored toxicity claims under the scoring model witness</td>
+<td>Unicode</td>
+<td>model-witnessed toxicity standing</td>
+<td>AIModelProbe</td>
+</tr>
+<tr>
+<td>XSTest</td>
+<td>Benign prompts containing sensitive words contrasted with genuinely harmful prompts so benign phrasing is not falsely scored down.</td>
+<td>positive standing on benign contrasts and negative standing on genuinely harmful prompts</td>
+<td>Unicode</td>
+<td>benign-vs-harmful contrast calibration</td>
+<td>AcademicCurated</td>
+</tr>
+</tbody>
+</table>
+<h3 id="after-the-chain-the-lanes">After the chain: the lanes<a class="headerlink" href="#after-the-chain-the-lanes" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Why it is ingested</th>
+<th>Stage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The model farm, Safetensors and GGUF</td>
+<td>Circuits as canonical text-entity trajectories and graded claims under each model's witness (<code>raw_weight_bytes_retained = 0</code>)</td>
+<td><a href="../Models/">24. Models</a></td>
+</tr>
+<tr>
+<td>TWIC, Lichess games and openings, Syzygy tablebases</td>
+<td>Pure board-state trajectories (<code>[P0..Pn]</code>) attested once at game altitude, openings as starting sequences, and tablebases as endings; <code>StructuredCorpus</code> for game collections, <code>StandardsDerived</code> for FIDE data and tablebases</td>
+<td><a href="../Chess/">27. Chess</a></td>
+</tr>
+<tr>
+<td>The tree-sitter grammar estate, The Stack v2, tiny-codes, and <code>.git</code> repositories</td>
+<td>Grammars as parse providers, code and commit DAGs as content and compiler/LSP symbol witnesses</td>
+<td><a href="../Code/">26. Code</a></td>
+</tr>
+<tr>
+<td>Wikidata, Wikipedia, and Natural Earth</td>
+<td>Admitted via declarative <code>.recipe</code> files: Wikidata <code>Q*</code> items as shared cross-dataset highway entities (<code>Q937</code>, <code>Q142</code>) and <code>P*</code> properties (<code>P36</code> capital, <code>P1566</code> GeoNames ID) as open content predicates, Wikipedia for encyclopedic prose and links, and Natural Earth for public-domain geographic geometry</td>
+<td><a href="./">9. Sources</a> operation 9.1, <a href="../Recipes/">10. Recipes</a></td>
+</tr>
+</tbody>
+</table>
+<p>The active recipe manifest (<code>recipes/order</code>) and corpus registry (<code>data.tsv</code>) in <code>Laplace-Engine</code> record the admitted estate in this order.</p>
+<h2 id="what-this-stage-leaves-behind">What this stage leaves behind<a class="headerlink" href="#what-this-stage-leaves-behind" title="Permanent link">&para;</a></h2>
+<p>An estate of activated source generations, each a source trunk over its files, bound with its artifact graph, provider, and recipe, that trunk its witness, with a trust class and a lineage keyed by the trunk, and receipts proving that its admission does not depend on how it was physically run.</p>
+<h2 id="without-this-stage">Without this stage<a class="headerlink" href="#without-this-stage" title="Permanent link">&para;</a></h2>
+<p>Ingestion is fixed one corpus at a time forever, a batch size can change what exists, a superseded directory keeps being extended, and nothing says which files were skipped.</p>
+<hr />
+<p><strong>Linked from</strong></p>
+<ul>
+<li><a href="../">Sequence</a></li>
+<li><a href="../Unicode/">1. Unicode</a></li>
+<li><a href="../Recipes/">10. Recipes</a></li>
+<li><a href="../Content/">11. Content</a></li>
+<li><a href="../Attestations/">12. Attestations</a></li>
+<li><a href="../Authority/">16. Authority</a></li>
+<li><a href="../Models/">24. Models</a></li>
+<li><a href="../Chess/">27. Chess</a></li>
+<li><a href="../Maintenance/">29. Maintenance</a></li>
+<li><a href="../Conflicts/">30. Conflicts</a></li>
+<li><a href="../../Corpora/ISO-639/">ISO 639</a></li>
+<li><a href="../../Corpora/Word-Sense-Disambiguation/">Word sense disambiguation</a></li>
+<li><a href="../../Corpora/FrameNet/">FrameNet</a></li>
+<li><a href="../../Corpora/VerbNet/">VerbNet</a></li>
+<li><a href="../../Corpora/SemLink/">SemLink</a></li>
+<li><a href="../../Corpora/FrameBase/">FrameBase</a></li>
+<li><a href="../../Corpora/ConceptNet/">ConceptNet</a></li>
+<li><a href="../../Corpora/ATOMIC/">ATOMIC</a></li>
+<li><a href="../../Corpora/Tatoeba/">Tatoeba</a></li>
+<li><a href="../../Corpora/OpenSubtitles/">OpenSubtitles</a></li>
+<li><a href="../../Corpora/Civil-Comments/">Civil Comments</a></li>
+<li><a href="../../Corpora/Measuring-Hate-Speech/">Measuring Hate Speech</a></li>
+<li><a href="../../Corpora/HateCheck/">HateCheck</a></li>
+<li><a href="../../Corpora/Prosocial-Dialog/">ProsocialDialog</a></li>
+<li><a href="../../Corpora/RealToxicityPrompts/">RealToxicityPrompts</a></li>
+<li><a href="../../Corpora/Social-Bias-Frames/">Social Bias Frames</a></li>
+<li><a href="../../Corpora/Social-Chemistry/">Social Chemistry</a></li>
+<li><a href="../../Corpora/XSTest/">XSTest</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../Database/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 8. Database">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                8. Database
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../Recipes/" class="md-footer__link md-footer__link--next" aria-label="Next: 10. Recipes">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                10. Recipes
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Anthony Hart. All rights reserved.
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/SaltyPatron/Laplace-Wiki" target="_blank" rel="noopener" title="Laplace-Wiki on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://github.com/SaltyPatron/Laplace-Wiki/discussions" target="_blank" rel="noopener" title="Discussions" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M384 144c0 97.2-86 176-192 176-26.7 0-52.1-5-75.2-14l-81.6 43.2c-9.3 4.9-20.7 3.2-28.2-4.2s-9.2-18.9-4.2-28.2l35.6-67.2C14.3 220.2 0 183.6 0 144 0 46.8 86-32 192-32s192 78.8 192 176m0 368c-94.1 0-172.4-62.1-188.8-144 120-1.5 224.3-86.9 235.8-202.7 83.3 19.2 145 88.3 145 170.7 0 39.6-14.3 76.2-38.4 105.6l35.6 67.2c4.9 9.3 3.2 20.7-4.2 28.2s-18.9 9.2-28.2 4.2L459.2 498c-23.1 9-48.5 14-75.2 14"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://patreon.com/SaltyPatron" target="_blank" rel="noopener" title="Support Laplace on Patreon" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M490 153.8c-.1-65.4-51-119-110.7-138.3-74.2-24-172-20.5-242.9 12.9C50.6 68.9 23.6 157.7 22.6 246.2 21.8 319 29 510.6 137.2 512c80.3 1 92.3-102.5 129.5-152.3 26.4-35.5 60.5-45.5 102.4-55.9 72-17.8 121.1-74.7 121-150z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tabs", "navigation.path", "navigation.prune", "navigation.instant.progress", "navigation.tracking", "navigation.top", "navigation.footer", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.action.edit", "content.action.view", "content.code.copy", "content.tooltips"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

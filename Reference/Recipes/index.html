@@ -1,0 +1,2987 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The Laplace documentation.">
+      
+      
+      
+        <link rel="canonical" href="https://saltypatron.github.io/Laplace-Wiki/Reference/Recipes/">
+      
+      
+        <link rel="prev" href="../CLI/">
+      
+      
+        <link rel="next" href="../Firmware/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Recipes - Laplace</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/brand.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Laplace">
+  <meta property="og:title" content="Recipes - Laplace">
+  <meta property="og:description" content="The Laplace documentation.">
+  <meta property="og:url" content="https://saltypatron.github.io/Laplace-Wiki/Reference/Recipes/">
+  <meta property="og:image" content="https://saltypatron.github.io/Laplace-Wiki/assets/social-preview.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://saltypatron.github.io/Laplace-Wiki/assets/social-preview.jpg">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#recipes" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Laplace" class="md-header__button md-logo" aria-label="Laplace" data-md-component="logo">
+      
+  <img src="../../assets/laplace-icon.webp" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Laplace
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Recipes
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/SaltyPatron/Laplace-Wiki" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    SaltyPatron/Laplace-Wiki
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../Repositories/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Repository documentation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../Architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Engineering/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Engineering
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Sequence/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Sequence
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Storage/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Storage
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Semantics/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Semantics
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Corpora/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Corpora
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../Query/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Query
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Operations/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Operations
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../Research/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Research
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../Spitball/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Spitball
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Laplace" class="md-nav__button md-logo" aria-label="Laplace" data-md-component="logo">
+      
+  <img src="../../assets/laplace-icon.webp" alt="logo">
+
+    </a>
+    Laplace
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/SaltyPatron/Laplace-Wiki" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    SaltyPatron/Laplace-Wiki
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Repositories/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repository documentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../Engineering/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engineering
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../Sequence/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sequence
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../Storage/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Storage
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../Semantics/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Semantics
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../Corpora/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Corpora
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Query/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Query
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../Operations/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Repositories/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repositories
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Monorepo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monorepo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Environment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Build/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Formats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formats
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Schema/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Schema
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SQL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Native/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Native
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CLI/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recipes
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recipes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-source-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The source file
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-recipe-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The recipe file
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The recipe file">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#which-files-and-what-gives-them-a-tree" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which files, and what gives them a tree
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#formats-grammar-nodes-and-compiled-tier-layouts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Formats, grammar nodes, and compiled tier layouts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-each-named-part-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What each named part is
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#paths" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paths
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-a-part-is-the-thing-of" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a part is the thing of
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-a-file-attests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a file attests
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-highway" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The highway
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-a-file-is-recorded" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How a file is recorded
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-stock-recipes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The stock recipes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-recipes-are-checked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where recipes are checked
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Firmware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Firmware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Ingest/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ingest
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Reads/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reads
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Laplace-MCP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Laplace-MCP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Checks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Checks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Types, masks and the highway
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../Research/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Spitball/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spitball
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-source-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The source file
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-recipe-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The recipe file
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The recipe file">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#which-files-and-what-gives-them-a-tree" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which files, and what gives them a tree
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#formats-grammar-nodes-and-compiled-tier-layouts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Formats, grammar nodes, and compiled tier layouts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-each-named-part-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What each named part is
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#paths" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Paths
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-a-part-is-the-thing-of" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a part is the thing of
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-a-file-attests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a file attests
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-highway" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The highway
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-a-file-is-recorded" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How a file is recorded
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-stock-recipes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The stock recipes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-recipes-are-checked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where recipes are checked
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Reference
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/SaltyPatron/Laplace-Wiki/edit/main/Reference/Recipes.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+    
+      
+    
+    <a href="https://github.com/SaltyPatron/Laplace-Wiki/raw/main/Reference/Recipes.md" title="View source of this page" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
+    </a>
+  
+
+
+<h1 id="recipes">Recipes<a class="headerlink" href="#recipes" title="Permanent link">&para;</a></h1>
+<p>A source is a directory under <code>recipes/</code> holding a <code>source</code> file and a recipe for each kind of file the source comes in; a recipe is configuration, the layout or grammar that gives a file its tree and what each named part of that tree is, read by one decomposer; the file <code>order</code> lists the sources in the order they go in.</p>
+<p>There is one compiled structure reader (<code>Laplace-Engine/src/ingest/structure_compile.c</code>, <code>structure_records.c</code>, <code>structure_decode.c</code>) and one compiled statement VM (<code>src/ingest/recipe_compile.c</code>, <code>recipe_says.c</code>, <code>say.c</code>); no code hardcodes a single source. A line is one directive; <code>#</code> where a line begins or after a space begins a comment, outside a name written between double quotes; a name of several words is written between double quotes; <code>$NAME</code> in a path is read from the environment (<code>LAPLACE_DATA</code>, <code>LAPLACE_MODELS</code>, <code>LAPLACE_SRC</code>, and <code>$HOME</code> with <code>USERPROFILE</code> fallback on Windows); <code>*</code> in a root takes the newest of several. A recipe line the engine does not know stops the recipe's load and says which line.</p>
+<p>For a curated source, reading is extraction: the recipe takes the raw product, the content and what the source states, out of the packaging, its formats, records and layout, which stay as provenance with their trunks. <strong>Fast native scanners</strong> handle flat line- and delimiter-based formats (<code>tsv</code>, <code>csv</code>, <code>psv</code>, <code>jsonl</code>, <code>conllu</code>, <code>wndb</code>, <code>pgn</code>, paragraphs) directly at memory bandwidth without GLR CST overhead, while <strong>compiled Tree-sitter grammars</strong> parse programming languages (300+ code grammars) and genuinely nested markup/graph formats (<code>tree-sitter-xml</code>, <code>tree-sitter-json</code>, <code>tree-sitter-turtle</code>, plus nested sub-grammars via <code>ts_parser_set_included_ranges</code> where needed) down to UAX #29 text leaves and <code>tier0.bin</code> / <code>highway.bin</code>. <code>.format</code> and <code>.recipe</code> rules compile once at load time into <span class="arithmatex">\(O(1)\)</span> jump tables and hash-indexed disposition programs. Content decomposes to codepoints for its identity; a claim attaches once, at the tier the source asserts it, never spread over the words below; an XML attribute is said of its element; a mapping row is one interchange strand, never a claim per column; and a default the format declares (<code>default FIELD VALUE</code>) attests nothing.</p>
+<h2 id="the-source-file">The source file<a class="headerlink" href="#the-source-file" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Directive</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name NAME</code></td>
+<td>the source's name, the name <code>laplace ingest NAME</code> and <code>order</code> use</td>
+</tr>
+<tr>
+<td><code>witness NAME...</code></td>
+<td>who testifies when this source attests, named as content inside the source record (<code>[record, file trunks]</code>); <code>{dir}</code>, <code>{name}</code>, <code>{first NAME}</code> expand per file when needed for sub-record voices</td>
+</tr>
+<tr>
+<td><code>lineage NAME...</code></td>
+<td>the witness it derives from; copies of one lineage fold into one dependence root per claim while each witness trunk keeps its <code>attestation</code> row</td>
+</tr>
+<tr>
+<td><code>class NAME</code> / <code>trust N</code></td>
+<td>the witness's trust prior: either a named trust class from <code>Laplace-Native/manifest/trust_classes.toml</code> or an explicit numeric trust prior in <code>[−1, 1]</code></td>
+</tr>
+<tr>
+<td><code>held REASON</code></td>
+<td>a source not yet supplied on disk: <code>laplace ingest --plan</code> reports <code>REASON</code> without failing</td>
+</tr>
+<tr>
+<td><code>root PATH</code></td>
+<td>where the source is kept; several may be given and the first that exists is the source</td>
+</tr>
+<tr>
+<td><code>files PATTERN</code></td>
+<td>the files it is, when not everything under a root; several may be given</td>
+</tr>
+<tr>
+<td><code>ignore NAME</code></td>
+<td>ignore-file name (<code>.gitignore</code>) respected in gitignore syntax under walked directories</td>
+</tr>
+<tr>
+<td><code>except PATTERN...</code></td>
+<td>files under its root that are not the source</td>
+</tr>
+<tr>
+<td><code>prefer NAME over NAME</code></td>
+<td>read a preferred sibling file when present, falling back otherwise</td>
+</tr>
+<tr>
+<td><code>called NAME</code></td>
+<td>the source's record, where its witness is named file by file: the first part of its trunk</td>
+</tr>
+<tr>
+<td><code>after SOURCE...</code></td>
+<td>the sources it comes after; <code>order</code> is the total order. A source asked for by name is run after every source it comes after, each its own run; one whose prerequisite did not go in is not begun</td>
+</tr>
+<tr>
+<td><code>reads FORMAT...</code></td>
+<td>its files are ordinary content, read as these formats, the recipes that belong to no source</td>
+</tr>
+</tbody>
+</table>
+<p>A recipe of a source takes the source's witness, lineage, and trust unless it names its own.</p>
+<h2 id="the-recipe-file">The recipe file<a class="headerlink" href="#the-recipe-file" title="Permanent link">&para;</a></h2>
+<h3 id="which-files-and-what-gives-them-a-tree">Which files, and what gives them a tree<a class="headerlink" href="#which-files-and-what-gives-them-a-tree" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Directive</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name NAME</code></td>
+<td>the recipe's name (also referenced by <code>@RECIPE/FIELD</code> in <code>.firmware</code>)</td>
+</tr>
+<tr>
+<td><code>match GLOB...</code></td>
+<td>files it applies to, by file name; a glob with a directory in it, <code>annotated/train-*</code>, by the end of the path; the most specific pattern wins</td>
+</tr>
+<tr>
+<td><code>interpreter NAME...</code></td>
+<td>shebang interpreters (<code>sh</code>, <code>bash</code>, <code>python3</code>, <code>node</code>) that match extensionless executable scripts</td>
+</tr>
+<tr>
+<td><code>grammar text \| NAME</code></td>
+<td>UAX #29 text, a compiled Tree-sitter grammar loaded from <code>$LAPLACE_GRAMMARS</code>, or a native Engine grammar (<code>pgn</code>, <code>fen</code>)</td>
+</tr>
+<tr>
+<td><code>format NAME</code></td>
+<td>loads <code>recipes/formats/NAME.format</code> (<code>xml</code>, <code>json</code>, <code>turtle</code>, <code>conllu</code>, <code>wndb</code>, <code>csv</code>, <code>tsv</code>, <code>psv</code>), declaring the Tree-sitter grammar, record boundaries, column bindings, and <code>node</code> rules once for every recipe of that format</td>
+</tr>
+<tr>
+<td><code>product-format NAME</code></td>
+<td>composes outer framing records around an inner product format</td>
+</tr>
+<tr>
+<td><code>input decode NAME</code></td>
+<td>decodes binary container input (<code>syzygy</code> in <code>src/chess_syzygy.c</code>) before the grammar parses it (<a href="../../Corpora/Syzygy/">Syzygy</a>)</td>
+</tr>
+<tr>
+<td><code>like RECIPE</code></td>
+<td>reads as that recipe does, its layout and dispositions, under its own name, witness, lineage, and trust</td>
+</tr>
+<tr>
+<td><code>class NAME</code>, <code>witness NAME...</code>, <code>lineage NAME...</code></td>
+<td>as for the source, for this recipe alone</td>
+</tr>
+</tbody>
+</table>
+<p>A recipe that names only a grammar records each file as its syntax tree, byte for byte. A recipe that lays a file out (<code>.format</code> node/column rules or compiled <code>tier</code> packaging) and says what its parts are is a curated source.</p>
+<h3 id="formats-grammar-nodes-and-compiled-tier-layouts">Formats, grammar nodes, and compiled tier layouts<a class="headerlink" href="#formats-grammar-nodes-and-compiled-tier-layouts" title="Permanent link">&para;</a></h3>
+<p>Format files (<code>recipes/formats/NAME.format</code>, with <code>include OTHER</code>) and recipes map compiled Tree-sitter CST nodes, tabular columns, and sentence layers directly into <code>SemanticRecord</code> values:</p>
+<table>
+<thead>
+<tr>
+<th>Directive</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>records SYMBOL...</code></td>
+<td>top-level Tree-sitter node types streamed as independent records in a single pass across batches</td>
+</tr>
+<tr>
+<td><code>columns ID FIELD under ROW tier N fields A B ...</code></td>
+<td>maps fixed positional child nodes (such as CoNLL-U's 10 tab-separated columns under <code>word_line</code>) to field names in <span class="arithmatex">\(O(1)\)</span></td>
+</tr>
+<tr>
+<td><code>node TYPE group [as NAME] [name PATH...] [list] [kind]</code></td>
+<td>a composite CST node (<code>as record</code>, <code>as row</code>, or named by <code>PATH</code> / <code>kind</code>)</td>
+</tr>
+<tr>
+<td><code>node TYPE note name FIELD text FIELD</code></td>
+<td>a comment/note CST node (<code># key = value</code> in CoNLL-U)</td>
+</tr>
+<tr>
+<td><code>node TYPE value name PATH text PATH</code></td>
+<td>a named attribute or key/value CST node</td>
+</tr>
+<tr>
+<td><code>node TYPE text [raw] [join] [kind] [field NAME grammar SUBGRAMMAR]</code></td>
+<td>a text leaf; <code>field NAME grammar SUBGRAMMAR</code> chains an inner Tree-sitter grammar (<code>kv_pipe</code>, <code>ud_relation</code>, <code>deps</code>, <code>ud_misc</code>) over that field's byte range</td>
+</tr>
+<tr>
+<td><code>node TYPE member name FIELD value FIELD</code></td>
+<td>an object member naming its value child</td>
+</tr>
+<tr>
+<td><code>node TYPE skip</code></td>
+<td>skips the CST subtree</td>
+</tr>
+<tr>
+<td><code>resolve xml \| json \| turtle \| lines</code></td>
+<td>unescapes format-level character/entity encodings</td>
+</tr>
+<tr>
+<td><code>trim</code>, <code>levels NAME...</code>, <code>split ELEMENT...</code></td>
+<td>whitespace trimming, nested JSON object levels, and multi-core record partitioning</td>
+</tr>
+<tr>
+<td><code>surface TIER ROW ID FORM [separator SEP] [unless FIELD VALUE] [verify text spacing]</code></td>
+<td>reconstructs or verifies a sentence record's untokenized surface text (including CoNLL-U multiword tokens and <code>SpaceAfter=No</code>) against its <code># text = ...</code> note</td>
+</tr>
+<tr>
+<td><code>layers TIER ROW FIELD...</code></td>
+<td>aligns per-token annotation columns (<code>FORM</code>, <code>LEMMA</code>, <code>UPOS</code>, <code>XPOS</code>, <code>FEATS</code>, <code>DEPREL</code>, <code>DEPS</code>, <code>MISC</code>) as compact sentence-level layers</td>
+</tr>
+<tr>
+<td><code>tree TIER ROW HEAD DEPREL</code></td>
+<td>composes the sentence's syntactic dependency tree over row ordinals and <code>DEPREL</code> slots</td>
+</tr>
+<tr>
+<td><code>part PATH grammar SUBGRAMMAR</code> / <code>part PATH by SEP [is IS] [pieces N] [space CHAR]</code></td>
+<td>parses an embedded field (<code>CxnElt</code>, <code>Functor</code>, <code>fen</code>, <code>json</code>, <code>object</code>, or <code>lp_parts</code> separators) through its compiled child grammar</td>
+</tr>
+<tr>
+<td><code>empty TEXT...</code></td>
+<td>sentinel token (<code>_</code> in CoNLL-U) denoting an absent field that attests nothing</td>
+</tr>
+<tr>
+<td><code>tier NAME by SEP</code>, <code>names ...</code>, <code>header</code>, <code>skip N</code>, <code>note</code>, <code>comment</code>, <code>remark</code>, <code>quoted</code>, <code>padded</code>, <code>is SEP</code>, <code>continued</code>, <code>escaped CHAR</code></td>
+<td>declarative flat-file layout directives compiled at recipe load into fast native record/column scanners (<code>lp_records</code>, <code>lp_paragraphs</code>, <code>lp_conllu_records</code>, <code>lp_csv</code>/<code>lp_tsv</code>/<code>lp_psv</code>, <code>wndb</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-each-named-part-is">What each named part is<a class="headerlink" href="#what-each-named-part-is" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Directive</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>content NAME...</code></td>
+<td>the part is content, the text it is, the same entity wherever that text stands</td>
+</tr>
+<tr>
+<td><code>key TIER NAME [within SCOPE]</code></td>
+<td>the part is the file's or record's internal pointer (<code>key row ID within record</code>): it resolves to the TIER's thing, preserving occurrence ordinals within <code>SCOPE</code>, and is written nowhere. A highway ID is never a <code>key</code>: it is content</td>
+</tr>
+<tr>
+<td><code>refer NAME TIER [within] [TIER...]</code></td>
+<td>the part's text is a pointer to a TIER, here or in another recipe of the source: it resolves to that thing; unresolved pointers are reported as explicit errors rather than silently dropped</td>
+</tr>
+<tr>
+<td><code>index FIELD in LIST [matching PATTERN] [base 0\|1]</code></td>
+<td>resolves a record-local numeric index into a parsed list; invalid or out-of-range indices reject admission rather than fabricating content</td>
+</tr>
+<tr>
+<td><code>type NAME LIST... [matching PATTERN] [as TEMPLATE...] [node]</code></td>
+<td>resolves the part through the highway's <code>LIST</code> (<code>lp_highway_resolve</code> / <code>lp_highway_key</code>); with <code>node</code>, the key is the canonical highway identifier text itself (<code>abandon.01</code>, <code>NOUN</code>, <code>nsubj</code>)</td>
+</tr>
+<tr>
+<td><code>type NAME upos crosswalk TAGSET</code> / <code>vocabulary NAME</code></td>
+<td>maps a source tagset (<code>brown</code>, <code>ptb</code>, <code>wordnet-pos</code>, <code>webster-pos</code>, or <code>recipes/vocabularies/NAME.tsv</code>) to its highway slot and crosswalks it to <code>upos</code></td>
+</tr>
+<tr>
+<td><code>value LIST NAME...</code></td>
+<td>declares what <code>NAME</code> means when attested: a value from highway road class <code>LIST</code> (or <code>-</code> for the source's own inventory), emitting <code>[thing, value]</code> (or <code>[thing, [KEY, VALUE]]</code> for <code>Name=Value</code> features) with zero markup column names in the claim</td>
+</tr>
+<tr>
+<td><code>relation "TEXT" NAME...</code></td>
+<td>declares in the source's own documented words (<code>"TEXT"</code>, never the raw column/attribute identifier) the relation <code>[thing, TEXT, value]</code> that <code>NAME</code> states (also referenced by <code>@RECIPE/NAME</code> in <code>.firmware</code>)</td>
+</tr>
+<tr>
+<td><code>dependence TIER CLASS</code></td>
+<td>marks observations emitted in <code>TIER</code> (including under <code>when</code>/<code>always</code>) with <code>LP_SAID_DEPENDENCE</code> (<code>7</code>) bound to <code>CLASS</code> in <code>manifest/trust_classes.toml</code> (such as <code>DerivedCalculation</code>), while keeping the corpus trunk as witness</td>
+</tr>
+<tr>
+<td><code>default FIELD VALUE</code> / <code>unless_equal FIELD OTHER</code></td>
+<td>suppresses redundant testimony when a field equals its format-declared default or duplicates a sibling scalar</td>
+</tr>
+<tr>
+<td><code>admit references NAME...</code></td>
+<td>admits only records whose external keys belong to the exported provider domain</td>
+</tr>
+<tr>
+<td><code>metadata NAME...</code></td>
+<td>the part is said of the file itself: it goes in the file's metadata tree</td>
+</tr>
+<tr>
+<td><code>omit NAME...</code></td>
+<td>the part is the file's bookkeeping, read by nothing, nor anything inside it</td>
+</tr>
+<tr>
+<td><code>perfcache</code></td>
+<td>properties already present in <code>tier0.flags</code> are read from the flags ROM and not re-attested</td>
+</tr>
+<tr>
+<td><code>own NAME...</code>, <code>codepoints NAME...</code>, <code>range NAME...</code></td>
+<td>source-scoped values and hexadecimal codepoint / <code>FIRST..LAST</code> notations</td>
+</tr>
+</tbody>
+</table>
+<p>Names are written as the file writes them. <code>ELEMENT.NAME</code> scopes <code>NAME</code> to <code>ELEMENT</code> (<code>MISC.Translit</code>); <code>NAME*</code> matches by prefix; <code>note:NAME</code> matches a comment/note key. Any named part left without a disposition—or attested without a <code>value</code> or <code>relation</code> meaning—is counted and reported as an explicit unresolved obligation (<code>say_obligations</code>), never silently dropped or polluted with raw markup names.</p>
+<h3 id="paths">Paths<a class="headerlink" href="#paths" title="Permanent link">&para;</a></h3>
+<p>Wherever a line names a part, it may name it by a path from the part being read: <code>A/B</code> the B in its A; <code>^</code> what it is inside; <code>^NAME</code> the nearest part of that name it is inside; <code>N</code> its Nth part, counted from 1 (<code>start/3</code> is <code>ice_cream</code> in <code>/c/en/ice_cream/n</code>); <code>NAME[CHILD=VALUE]</code> a part of that name whose CHILD is written VALUE (<code>property[predicate=skos:definition]</code>); <code>.</code> the part itself.</p>
+<h3 id="what-a-part-is-the-thing-of">What a part is the thing of<a class="headerlink" href="#what-a-part-is-the-thing-of" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Directive</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>thing TIER NAME... [resolved]</code></td>
+<td>a TIER is the thing its part <code>NAME</code> names, or the path of several parts (<code>resolved</code> keeps the non-empty resolved parts in recipe order); supports <code>NAME matching PATTERN</code>, <code>NAME space CHAR</code>, and <code>literal "TEXT"</code></td>
+</tr>
+<tr>
+<td><code>thing TIER NAME... within</code> / <code>within-file</code></td>
+<td>scopes a local name within its enclosing thing or file</td>
+</tr>
+<tr>
+<td><code>thing TIER span START END TEXT [inclusive]</code></td>
+<td>the codepoint span <code>START..END</code> of <code>TEXT</code></td>
+</tr>
+<tr>
+<td><code>thing TIER NAME... of [CHILD]</code></td>
+<td>the path of the things of its named child parts in file order (<code>thing DEPS of edge</code>)</td>
+</tr>
+<tr>
+<td><code>thing TIER .</code></td>
+<td>the part itself, whole</td>
+</tr>
+<tr>
+<td><code>thing TIER NAME product PRODUCT</code></td>
+<td>the product a native grammar reads off the part (<code>position</code> for <code>pgn</code>; <a href="../../Sequence/Chess/">Chess</a>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-a-file-attests">What a file attests<a class="headerlink" href="#what-a-file-attests" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Directive</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>attest TIER NAME... [of PATH] [by PATH]</code></td>
+<td>emits <code>[thing, value]</code> (for <code>value</code>-typed fields) or <code>[thing, TEXT, value]</code> (for <code>relation "TEXT"</code> fields) on <code>TIER</code>'s thing (or <code>of PATH</code>)</td>
+</tr>
+<tr>
+<td><code>relate TIER NAME to NAME [of PATH] [alone] [by PATH]</code></td>
+<td>emits <code>[thing, relation, other]</code> where the first <code>NAME</code> has a <code>value</code> declaration (<code>[thing, relation]</code> when <code>alone</code> and the target is omitted, such as CoNLL-U <code>HEAD = 0</code>)</td>
+</tr>
+<tr>
+<td><code>pair TIER NAME... [of PATH]</code></td>
+<td>emits <code>[thing, value]</code> directly (<code>pair row MISC.CopyOf</code>)</td>
+</tr>
+<tr>
+<td><code>holds TIER NAME... [via]</code></td>
+<td>relates <code>TIER</code> to inner things declared with <code>value</code></td>
+</tr>
+<tr>
+<td><code>itself TIER [by PATH]</code></td>
+<td><code>TIER</code>'s thing is itself the n-ary claim tuple</td>
+</tr>
+<tr>
+<td><code>voices TIER NAME... [within-file]</code>, <code>voice TIER NAME</code></td>
+<td>records speaker/annotator qualifiers (<code>LP_SAID_VOICE</code>) inside the judgment record while keeping the corpus trunk as witness</td>
+</tr>
+<tr>
+<td><code>together TIER</code></td>
+<td>groups a record's claims with 1-based ordinal positions in vertex <code>M</code></td>
+</tr>
+<tr>
+<td><code>games TIER NAME</code></td>
+<td>sets the observation repeat count (<code>run</code> / <code>games</code>) from an integer count column</td>
+</tr>
+<tr>
+<td><code>score TIER NAME [from A to B]</code></td>
+<td>maps a numeric rating on <code>[A, B]</code> into <code>[0, 1]</code> (<code>WIN</code>, <code>DRAW</code>, <code>LOSS</code>, or <code>LP_SPARE_SCORE</code>)</td>
+</tr>
+<tr>
+<td><code>strict TIER</code></td>
+<td>refuses any record of <code>TIER</code> that attests nothing or has an out-of-range/non-numeric <code>score</code>, exiting 1 before registering a witness (<code>statement.recipe</code>)</td>
+</tr>
+<tr>
+<td><code>where NAME is \| is-not \| matches ...</code></td>
+<td>filters outermost records that speak</td>
+</tr>
+<tr>
+<td><code>when NAME is \| is-not \| matches ...</code>, <code>always</code></td>
+<td>conditional block over <code>attest</code>, <code>pair</code>, <code>relate</code>, <code>omit</code>, <code>refer</code>, and <code>dependence</code></td>
+</tr>
+<tr>
+<td><code>stem [FROM] TO</code>, <code>itself-mark CHAR</code>, <code>about PATTERN</code>, <code>line PATTERN</code></td>
+<td>filename stem extraction, UCD self-codepoint marker, and page-pattern extraction</td>
+</tr>
+</tbody>
+</table>
+<p>Nothing is renamed: every entity and documented relation text is decomposed as written.</p>
+<h3 id="the-highway">The highway<a class="headerlink" href="#the-highway" title="Permanent link">&para;</a></h3>
+<p>A resource's recipe says which of its things are types and what it maps between them; <code>laplace highway</code> reads every source that says any, in order, by the same decomposer, so a type's ID is the very thing its recipe composes for it when the source is ingested (<a href="../Types/">Types</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Directive</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>types LIST "SAY" TIER</code></td>
+<td>each thing of TIER is a type of the highway's LIST, in the order the files write them (a text of a list is a type by itself)</td>
+</tr>
+<tr>
+<td><code>keyed LIST TIER PATH [matching PATTERN] [as TEMPLATE]</code></td>
+<td>the value at PATH is a resource's identifier of that type, as those who point at it write it</td>
+</tr>
+<tr>
+<td><code>alias LIST TIER PATH [matching ...] to PATH [matching ...]</code></td>
+<td>an identifier that names the type another identifier names</td>
+</tr>
+<tr>
+<td><code>maps TIER PATH LIST [matching ...] to PATH LIST [matching ...]</code></td>
+<td>an edge between the type one identifier names and the type another names</td>
+</tr>
+</tbody>
+</table>
+<p>A pattern is POSIX extended; a template writes <code>\0</code> the whole match and <code>\1</code> to <code>\9</code> its parts; with no template, the first part, or the whole. Any reference that names no type in its list is reported as an explicit diagnostic/failure rather than silently dropped.</p>
+<h2 id="how-a-file-is-recorded">How a file is recorded<a class="headerlink" href="#how-a-file-is-recorded" title="Permanent link">&para;</a></h2>
+<p>A file's <strong>content identity</strong> is strictly the Merkle root of its content tree — mutable OS filesystem metadata (<code>stx_mtime</code>, <code>stx_atime</code>, <code>stx_ctime</code>, <code>pathname</code>) must <strong>never</strong> salt content identity, so moving or touching an identical file collides on the exact same content <code>lp_id</code>. Filesystem provenance (<code>pathname</code>, <code>filename</code>, timestamps) attaches separately as metadata/witness container records referencing the canonical content node. Unhandled metadata or recipe fields surface explicitly as obligations (<code>say_obligations</code>) rather than being silently dropped. A file recorded by its grammar decomposes into its lossless syntax tree with exact inter-token bytes preserved so it recomposes byte for byte; leaves are text, decomposed by UAX #29. A curated file's content is its outermost records in file order without synthetic chunking or arbitrary block-splitting boundaries. The file's provenance record is written last after its content and attestations commit.</p>
+<p>A source's trunk is <code>[record, content]</code>: the record is the witness its <code>source</code> file names, or its <code>called</code> line where the witness is named file by file; the content is its files' trunks in the order of their paths. It is written after the last of its files, in a load of its own, and found recorded like any other trunk, by its ID. This source trunk is the witness ID in <code>public.attestation</code> (<code>(claim, witness, lineage, games, tokens, score, "position", trust)</code>), while record-, file-, and voice-level provenance is containment (<code>LP_SAID_RECORD</code>, <code>LP_SAID_CLAIM</code>, <code>LP_SAID_HOLDS</code>, <code>LP_SAID_VOICE</code>, and <code>LP_SAID_DEPENDENCE</code> vertices under each file's content tree, walked by <code>laplace_attested</code> and <code>laplace_attribution</code>), replacing the retired <code>witness</code> table with nothing lost.</p>
+<h2 id="the-stock-recipes">The stock recipes<a class="headerlink" href="#the-stock-recipes" title="Permanent link">&para;</a></h2>
+<p>Format recipes that belong to no source, which any source's <code>reads</code> may name and which <code>laplace ingest FILE</code> uses by extension, shebang <code>interpreter</code>, or structural content sniffing (<code>detect_structure_recipe</code> in <code>Laplace-Engine/src/ingest/recipe.c</code> when an extension is absent or unrecognized):</p>
+<table>
+<thead>
+<tr>
+<th>Recipe</th>
+<th>Matches</th>
+<th>Reads</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>text</code></td>
+<td><code>*.txt *.md</code></td>
+<td>UAX #29 codepoint, grapheme, word segment (a separator separates at the word tier, <a href="../Types/#segmentation">Types</a>), sentence, paragraph, file</td>
+</tr>
+<tr>
+<td><code>markdown</code></td>
+<td><code>*.md *.markdown</code></td>
+<td>native paragraph/line scanner (<code>lp_paragraphs</code>), leaves text</td>
+</tr>
+<tr>
+<td><code>xml</code></td>
+<td><code>*.xml</code></td>
+<td><code>format xml</code>: compiled <code>tree-sitter-xml</code> syntax tree, leaves text</td>
+</tr>
+<tr>
+<td><code>json</code></td>
+<td><code>*.json</code></td>
+<td><code>format json</code>: compiled <code>tree-sitter-json</code> syntax tree; a tokenizer's <code>tokenizer.json</code> is read so</td>
+</tr>
+<tr>
+<td><code>jsonl</code></td>
+<td><code>*.jsonl *.ndjson</code></td>
+<td>native line-delimited record scanner (<code>lp_records</code>) parsing each JSON object</td>
+</tr>
+<tr>
+<td><code>tsv</code> / <code>csv</code></td>
+<td><code>*.tsv *.tab</code> / <code>*.csv</code></td>
+<td>fast native tabular scanners (<code>lp_tsv</code>, <code>lp_csv_quoted</code>)</td>
+</tr>
+<tr>
+<td><code>turtle</code></td>
+<td><code>*.ttl *.nt *.n3</code></td>
+<td><code>format turtle</code>: subject statements, predicate relations, language tags and datatypes</td>
+</tr>
+<tr>
+<td><code>wn-lmf</code></td>
+<td></td>
+<td><code>format xml</code>: lexical entries, synsets, lexicalizations (<code>[lemma, language, ILI]</code>), and highway <code>ili</code> nodes</td>
+</tr>
+<tr>
+<td><code>statement</code></td>
+<td><code>*.statement</code></td>
+<td>runtime witness statements (<code>laplace witness</code>): <code>[subject, relation, object]</code> (or <code>[subject, relation]</code>) with tab-separated <code>[0, 1]</code> score, <code>omit pathname filename</code>, <code>strict row</code></td>
+</tr>
+<tr>
+<td><code>file</code></td>
+<td></td>
+<td>OS <code>statx</code> file provenance metadata (attached outside content identity)</td>
+</tr>
+</tbody>
+</table>
+<p>A worked example from <code>universal-dependencies/conllu.recipe</code> (paired with <code>recipes/formats/conllu.format</code>, which binds <code>grammar conllu</code>, <code>records sentence</code>, <code>columns ... fields ID FORM LEMMA UPOS XPOS FEATS HEAD DEPREL DEPS MISC</code>, and sub-grammars <code>kv_pipe</code>, <code>ud_relation</code>, <code>deps</code>, <code>ud_misc</code>):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>name conllu
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>match *.conllu
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>format conllu
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>empty _
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>surface record row ID FORM separator " " unless MISC.SpaceAfter No verify text spacing
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>thing row FORM
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>layers record row FORM LEMMA UPOS XPOS FEATS DEPREL DEPS MISC
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>tree record row HEAD DEPREL
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>content text FORM LEMMA XPOS FEATS MISC
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>type UPOS upos
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>content DEPREL relation
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>type base deprel node
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>content subtype
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>value deprel base
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>when subtype matches .
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>dependence DEPREL DerivedCalculation
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>dependence relation DerivedCalculation
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>always
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>attest DEPREL base of ^
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>attest relation base of ^/^/^
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>key row ID within record
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>when HEAD is 0
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>omit HEAD
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>always
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>refer HEAD row
+<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>
+<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>omit "newdoc id" "newpar id" sent_id MISC.SpaceAfter
+<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>metadata note:newdoc* note:newpar* note:doc_* note:meta::* note:title note:author note:url
+<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>content note:*
+<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>
+<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>value upos UPOS
+<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>value - FEATS
+<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>relation "Language-specific part-of-speech tag" XPOS
+<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>relation "Lemma or stem of word form" LEMMA
+<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>value - DEPREL
+<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>
+<a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>attest row LEMMA UPOS XPOS FEATS
+<a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a>attest row MISC
+<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a>attest record note:*
+<a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a>relate row DEPREL to HEAD alone
+</code></pre></div>
+<p><code>format conllu</code> parses each sentence and its 10 token columns through the fast native CoNLL-U scanner and structured field parsers (<code>FEATS</code>, <code>DEPREL</code>, <code>DEPS</code>, <code>MISC</code>); <code>surface</code> verifies exact untokenized spacing against <code># text = ...</code>; <code>layers</code> and <code>tree</code> record aligned token layers and syntactic subtrees; <code>ID</code> and <code>HEAD</code> resolve sentence-locally via <code>key row ID within record</code> and <code>refer HEAD row</code> and are written nowhere; <code>UPOS</code> and <code>DEPREL</code> bind to highway slots via <code>type</code> and <code>value</code> (marking subtype family membership with <code>dependence ... DerivedCalculation</code>); and <code>LEMMA</code>, <code>XPOS</code>, and documented <code>MISC</code> attributes state their UD-documented <code>relation "..."</code> wording rather than raw column names.</p>
+<h2 id="where-recipes-are-checked">Where recipes are checked<a class="headerlink" href="#where-recipes-are-checked" title="Permanent link">&para;</a></h2>
+<p><code>laplace structure LAYOUT FILE</code> shows a file's tree as a layout parts it. <code>laplace tree FILE</code> shows a file's syntax tree as its grammar reads it. <code>laplace ingest --plan</code> shows which recipe takes which file; <code>--claims</code> prints every claim as text and loads nothing; <code>--no-load</code> decomposes and checks recomposition without writing, and says every named part left open and every identifier no list of the highway holds. A recipe that does not load stops its own source and no other.</p>
+<hr />
+<p><strong>Linked from</strong></p>
+<ul>
+<li><a href="../../Sequence/">Sequence</a></li>
+<li><a href="../../Sequence/Sources/">9. Sources</a></li>
+<li><a href="../../Sequence/Recipes/">10. Recipes</a></li>
+<li><a href="../../Corpora/">Corpora</a></li>
+<li><a href="../../Corpora/Syzygy/">Syzygy</a></li>
+<li><a href="../../Corpora/TreeSitter/">Tree-sitter</a></li>
+<li><a href="../">Reference</a></li>
+<li><a href="../Formats/">Formats</a></li>
+<li><a href="../CLI/">CLI</a></li>
+<li><a href="../Ingest/">Ingest</a></li>
+<li><a href="../Glossary/">Glossary</a></li>
+<li><a href="../Types/">Types, masks and the highway</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../CLI/" class="md-footer__link md-footer__link--prev" aria-label="Previous: CLI">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                CLI
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../Firmware/" class="md-footer__link md-footer__link--next" aria-label="Next: Firmware">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Firmware
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Anthony Hart. All rights reserved.
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/SaltyPatron/Laplace-Wiki" target="_blank" rel="noopener" title="Laplace-Wiki on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://github.com/SaltyPatron/Laplace-Wiki/discussions" target="_blank" rel="noopener" title="Discussions" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M384 144c0 97.2-86 176-192 176-26.7 0-52.1-5-75.2-14l-81.6 43.2c-9.3 4.9-20.7 3.2-28.2-4.2s-9.2-18.9-4.2-28.2l35.6-67.2C14.3 220.2 0 183.6 0 144 0 46.8 86-32 192-32s192 78.8 192 176m0 368c-94.1 0-172.4-62.1-188.8-144 120-1.5 224.3-86.9 235.8-202.7 83.3 19.2 145 88.3 145 170.7 0 39.6-14.3 76.2-38.4 105.6l35.6 67.2c4.9 9.3 3.2 20.7-4.2 28.2s-18.9 9.2-28.2 4.2L459.2 498c-23.1 9-48.5 14-75.2 14"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://patreon.com/SaltyPatron" target="_blank" rel="noopener" title="Support Laplace on Patreon" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M490 153.8c-.1-65.4-51-119-110.7-138.3-74.2-24-172-20.5-242.9 12.9C50.6 68.9 23.6 157.7 22.6 246.2 21.8 319 29 510.6 137.2 512c80.3 1 92.3-102.5 129.5-152.3 26.4-35.5 60.5-45.5 102.4-55.9 72-17.8 121.1-74.7 121-150z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tabs", "navigation.path", "navigation.prune", "navigation.instant.progress", "navigation.tracking", "navigation.top", "navigation.footer", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.action.edit", "content.action.view", "content.code.copy", "content.tooltips"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

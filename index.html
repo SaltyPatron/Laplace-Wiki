@@ -1,0 +1,1808 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The Laplace documentation.">
+      
+      
+      
+        <link rel="canonical" href="https://saltypatron.github.io/Laplace-Wiki/">
+      
+      
+      
+        <link rel="next" href="Repositories/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Laplace</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/brand.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Laplace">
+  <meta property="og:title" content="Laplace">
+  <meta property="og:description" content="The Laplace documentation.">
+  <meta property="og:url" content="https://saltypatron.github.io/Laplace-Wiki/">
+  <meta property="og:image" content="https://saltypatron.github.io/Laplace-Wiki/assets/social-preview.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://saltypatron.github.io/Laplace-Wiki/assets/social-preview.jpg">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#laplace-wiki" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="." title="Laplace" class="md-header__button md-logo" aria-label="Laplace" data-md-component="logo">
+      
+  <img src="assets/laplace-icon.webp" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Laplace
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Home
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/SaltyPatron/Laplace-Wiki" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    SaltyPatron/Laplace-Wiki
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="Repositories/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Repository documentation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="Architecture/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Architecture
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="Engineering/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Engineering
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="Sequence/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Sequence
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="Storage/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Storage
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="Semantics/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Semantics
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="Corpora/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Corpora
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="Query/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Query
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="Operations/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Operations
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="Reference/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="Research/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Research
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="Spitball/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Spitball
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="." title="Laplace" class="md-nav__button md-logo" aria-label="Laplace" data-md-component="logo">
+      
+  <img src="assets/laplace-icon.webp" alt="logo">
+
+    </a>
+    Laplace
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/SaltyPatron/Laplace-Wiki" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    SaltyPatron/Laplace-Wiki
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="." class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pages
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Repositories/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repository documentation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="Engineering/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engineering
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="Sequence/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sequence
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="Storage/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Storage
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="Semantics/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Semantics
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="Corpora/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Corpora
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Query/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Query
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="Operations/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="Reference/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="Research/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Spitball/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spitball
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pages
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/SaltyPatron/Laplace-Wiki/edit/main/README.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+    
+      
+    
+    <a href="https://github.com/SaltyPatron/Laplace-Wiki/raw/main/README.md" title="View source of this page" class="md-content__button md-icon">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 18c.56 0 1 .44 1 1s-.44 1-1 1-1-.44-1-1 .44-1 1-1m0-3c-2.73 0-5.06 1.66-6 4 .94 2.34 3.27 4 6 4s5.06-1.66 6-4c-.94-2.34-3.27-4-6-4m0 6.5a2.5 2.5 0 0 1-2.5-2.5 2.5 2.5 0 0 1 2.5-2.5 2.5 2.5 0 0 1 2.5 2.5 2.5 2.5 0 0 1-2.5 2.5M9.27 20H6V4h7v5h5v4.07c.7.08 1.36.25 2 .49V8l-6-6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h4.5a8.2 8.2 0 0 1-1.23-2"/></svg>
+    </a>
+  
+
+
+<h1 id="laplace-wiki">Laplace-Wiki<a class="headerlink" href="#laplace-wiki" title="Permanent link">&para;</a></h1>
+<p align="center"><img src="assets/laplace-logo.webp" alt="Laplace" width="640"></p>
+
+<p>This repository is the Laplace documentation. It explains how everything at every level works.</p>
+<p>Read it online at <a href="https://saltypatron.github.io/Laplace-Wiki/">https://saltypatron.github.io/Laplace-Wiki/</a>.</p>
+<p>The page tree below covers the Wiki pages. <a href="Repositories/">Repository documentation</a> holds the relocated repository trees.</p>
+<h2 id="pages">Pages<a class="headerlink" href="#pages" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="Repositories/">Repository documentation</a> — Documentation relocated from the implementation repositories is grouped here by its original repository and path.</li>
+<li><a href="Architecture/">Architecture</a> — Laplace is native C, with SQL and C# as orchestration.</li>
+<li><a href="Engineering/">Engineering</a> — the engineering standard and the architecture boundaries bind every implementation choice in every active repository.</li>
+<li><a href="Engineering/Standards/">Laplace engineering standards</a> — these standards keep implementation choices subordinate to the complete invention.</li>
+<li><a href="Engineering/Boundaries/">Architecture boundaries</a> — architecture boundaries state which layer owns which law: the native engine owns every semantic operation, and SQL and C# orchestrate generated typed bindings to it.</li>
+<li><a href="Sequence/">Sequence</a> — Laplace is built in one order, and each stage is impossible without the one before it: Unicode onto the S³, tier 0, the registries and perf-caches, the store, sources through recipes into content, attestations, consensus, indexes, the web, authority, the compute envelope, the firmware, the forward program, sessions, and only then a user, whose consequences feed the learning loop that models, export, code, chess, and games all run on.</li>
+<li><a href="Sequence/Unicode/">1. Unicode</a> — the first operations fix one Unicode version and read every file tier 0 and segmentation are built from.</li>
+<li><a href="Sequence/Toolchain/">2. Toolchain</a> — the machine, the drives, the source root, and every dependency built from source with one compiler and the flags that give the same bits everywhere.</li>
+<li><a href="Sequence/Builds/">3. Builds</a> — PostgreSQL, Laplace-Native, Laplace-postgres, and Laplace-Engine are built in that order, each linking the one before it, and two compilers must agree on every golden value.</li>
+<li><a href="Sequence/Projection/">4. Projection</a> — every codepoint gets its point on the S³: the DUCET order, the Super-Fibonacci points, the Hilbert order, and rank r to the r-th point.</li>
+<li><a href="Sequence/Tier-0/">5. Tier 0</a> — every codepoint's ID, fixed-point coordinate, Hilbert value, and flags are written once into a fingerprinted file that the client and the database map.</li>
+<li><a href="Sequence/Registries/">6. Registries</a> — before any source is admitted, the 64-bit mask banks, highway vocabularies, trust classes, model operator templates, and firmware policy kinds are enumerated as governed, append-only perf-caches: every member is a content-derived entity (<code>noun</code> is <code>[n,o,u,n]</code>), its stable bit or slot is only an acceleration index over it, any content entity may serve as a claim predicate without registration, and no registry is a table of made-up IDs.</li>
+<li><a href="Sequence/Perfcaches/">7. Perfcaches</a> — above tier 0, every deterministic reusable layer that earns it is emitted as a fingerprinted, rebuildable, memory-mapped ROM whose dependencies follow composition, from number roots and vocabularies up to pixels, positions, and images.</li>
+<li><a href="Sequence/Database/">8. Database</a> — the server is tuned, the extensions are created, the database is told its tier 0, and the partitioned content and semantics schema is made.</li>
+<li><a href="Sequence/Sources/">9. Sources</a> — a source is admitted as one release, staged and qualified together, with every artifact given a disposition and none silently skipped; its identity is its trunk, <code>[source record, its files' trunks]</code>, so a release is its files and no name, version, or recipe is ever part of an ID.</li>
+<li><a href="Sequence/Recipes/">10. Recipes</a> — one generic decomposer turns bytes into structure, and one semantic recipe per curated source says what each recovered field becomes: content, occurrence, reference, provenance, testimony, calculation, packaging, or an explicit unresolved obligation.</li>
+<li><a href="Sequence/Content/">11. Content</a> — content runs one ordered ingest spine: unpack, records, working-set deduplication, accumulation, bulk tier descent, apply by COPY, fold completion, and a receipt, with the DAG built and hashed on the client and deduplicated trunk to leaf against what is already recorded.</li>
+<li><a href="Sequence/Attestations/">12. Attestations</a> — curated corpora are recorded as witnesses and claims, n-ary compositions of content IDs attached at the tier the source asserts them, with enumerated values as mask bits, sets as collections, and calculations marked as such.</li>
+<li><a href="Sequence/Consensus/">13. Consensus</a> — each attestation, one per strand and witness, folds as a trust-bounded Glicko-2 game series in stream, solved order-independently across all causal lineage roots with no delayed batch periods.</li>
+<li><a href="Sequence/Indexes/">14. Indexes</a> — indexes are created with the schema before ingestion, maintained continuously during loads, and verified by measurement on the populated database.</li>
+<li><a href="Sequence/Web/">15. Web</a> — with standings on every claim, a pull reads a standing as a confidence and a cost, and hops and fans out over the web at O(log N) + O(K) a step.</li>
+<li><a href="Sequence/Authority/">16. Authority</a> — knowledge, authority, and compute are three independent axes: what exists in the one world, what a principal may do with which part of it, and how much work one operation may spend, resolved as an explicit effective scope before any cognition couples.</li>
+<li><a href="Sequence/Envelope/">17. Envelope</a> — every operation runs under an explicit compute envelope: hops, fanout, frontier, candidates, providers, trajectory expansion, calculation, memory, I/O, concurrency, and output, planned before execution, reserved, enforced under counters, receipted, and reconciled.</li>
+<li><a href="Sequence/Firmware/">18. Firmware</a> — the decisions a pull makes are written as a versioned, content-addressed program over the instruction set, one firmware image per human being or task, loaded once per pass, named in every receipt, rated by its consequences, and kept out of the records.</li>
+<li><a href="Sequence/Pull/">19. Pull</a> — a lookup computes the ID on the client and hits the indexes, and every operator the forward program can call, containment, gap, continuation, shape, relation read, and batch realization, is an indexed set access followed by one native operation.</li>
+<li><a href="Sequence/Forward/">20. Forward</a> — one stateful, typed program answers every request: RESOLVE, COUPLE, ORIENT, ROUTE, SCAN, COMPOSE, PROPOSE, STEER, SELECT, REALIZE, WITNESS, each emitted constituent changing the state before the next, over one shared witnessed substrate, under the firmware, the authority, and the envelope.</li>
+<li><a href="Sequence/Sessions/">21. Sessions</a> — a tenant, a user, a session, a turn, a message, a tool call, and a content artifact are distinct entities; a session is a handle over the growing ordered trajectory of its turns, like a git ref, and not a content identity, every turn is content with its receipt, and chat, the OpenAI-compatible endpoint, MCP, the CLI, SQL, and the chess lab all bind the same program to it.</li>
+<li><a href="Sequence/Users/">22. Users</a> — a user's prompt is content, admitted at user-prompt trust as observation and zero semantic attestation, pulled under that user's firmware within that user's authority and envelope, and only now does Laplace answer anyone.</li>
+<li><a href="Sequence/Learning/">23. Learning</a> — learning is ingestion and consequence: every new observation is admitted, every observed consequence of an act is witnessed and folds into standing, firmware is rated by what it chose, and typed incompleteness proposes candidate extensions that activate only on evidence they did not manufacture; there is no gradient and no retraining.</li>
+<li><a href="Sequence/Models/">24. Models</a> — a conventional checkpoint is admitted as a source and a witness: its files are named by their trunks, its tokenizer and configuration are decomposed as content, its tensors are recognized by shape as source-scoped operators, its numerics are consumed transiently to derive circuit physicalities and significance-contracted claims under the model's witness, and no raw weight is retained.</li>
+<li><a href="Sequence/Export/">25. Export</a> — Mold-a-Model exports a conventional model artifact as a filtered snapshot of current standing, geometry, and selected operators under an authorized scope: a content-addressed recipe names the target architecture, the operator that fills each slot, and the substrate calculations that derive every weight, and the artifact is validated by loading it elsewhere.</li>
+<li><a href="Sequence/Code/">26. Code</a> — software is constructed as structure under an exact target grammar and toolchain: reuse, then compose, then minimally adapt, then construct only novel structure, realize source only as the toolchain requires, compile and test, witness every outcome, repair the smallest divergent subtree, and remint only the changed ancestry up to a new repository root.</li>
+<li><a href="Sequence/Chess/">27. Chess</a> — chess is the proving domain: pieces, squares, moves, positions, lines, and games are content-addressed compositions above tier 0, a game is a trajectory, a move is a witnessed transition, analysis is versioned calculated testimony, play is the forward program, Stockfish is a pinned calculation provider and comparator, and fastchess is the neutral conductor of a falsifiable ladder, with cutechess for watched games.</li>
+<li><a href="Sequence/Games/">28. Games</a> — the Knowledge Arena turns the entity world, trajectories, evidence, and search into deterministic, replayable games over the same substrate, where a challenge pins the world epoch, the rules, the scopes, and the envelope, a game is a witnessed trajectory, and the receipt makes every score recomputable.</li>
+<li><a href="Sequence/Maintenance/">29. Maintenance</a> — an install is kept right by forgetting a source per witness, sweeping what nothing references, regenerating caches whose dependencies changed, reseeding only when semantics change, upgrading the extension in place, and proving after each that the deployed revision is one build.</li>
+<li><a href="Sequence/Conflicts/">30. Conflicts</a> — the wiki's specification pages and the monorepo's invention documents state some things differently, and each difference is recorded here as both positions with their sources, with the inventor's decision where one has been made and open for the inventor where none has.</li>
+<li><a href="Storage/">Storage</a> — Laplace stores all digital content as a self-deduplicating Merkle DAG with deterministic, lossless storage, laid out as geometry in four dimensions.</li>
+<li><a href="Storage/Space/">Space</a> — Laplace places everything in a 4-ball inside a 4-cube, with Unicode projected across the 4-ball's surface, the S³, and compositions forming inside it.</li>
+<li><a href="Storage/Atoms/">Atoms</a> — codepoints are tier 0, the absolute floor: every Unicode codepoint has a deterministic ID and a deterministic coordinate on the S³.</li>
+<li><a href="Storage/Compositions/">Compositions</a> — a composition is an n-ary, recursive sequence of constituents, each of which is a codepoint or another composition.</li>
+<li><a href="Storage/Identity/">Identity</a> — every node's ID is the BLAKE3 hash of its constituents, so the same content always has the same ID.</li>
+<li><a href="Storage/Physicality/">Physicality</a> — every entity has a full, real 4D coordinate, and every composition's content is stored as a trajectory.</li>
+<li><a href="Storage/Ingestion/">Ingestion</a> — ingestion computes content's IDs on the client and deduplicates it trunk to leaf against what is already recorded.</li>
+<li><a href="Semantics/">Semantics</a> — semantics are the relations Laplace records about entities, so that it can link concepts and languages and hop and fan out from anything to anything with integrity.</li>
+<li><a href="Semantics/Attestations/">Attestations</a> — curated corpora attest to entities, ordinary digital content is observed, and every attestation is a win, draw, or loss and/or a score from a witness.</li>
+<li><a href="Semantics/Claims/">Claims</a> — a claim is a tuple of entities with referential integrity, and its ID is computed from its components the same way a composition's is.</li>
+<li><a href="Semantics/Consensus/">Consensus</a> — everything attested about a claim, as a whole, provides its overall score: a Glicko-2 standing that tells how hard a strand tugs back.</li>
+<li><a href="Semantics/Pull/">Pull</a> — Laplace's forward pass is native C recursive operations with A* and indexed lookups, pulling on an interwoven web of entities and attestations.</li>
+<li><a href="Semantics/Firmware/">Personality firmware</a> — the personality firmware is a pull's decision tree: which segment of which branch to take, and how to combine them, from the observation, its attestations, and the tree across tiers, kept out of the training data.</li>
+<li><a href="Corpora/">Corpora</a> — Each page specifies one collection's record format and the attestation that format supplies.</li>
+<li><a href="Corpora/Unicode/">Unicode Character Database</a> — The Unicode Character Database attests everything the standard says of a code point, the flat XML is the record of it, and the property files add only what the XML does not carry.</li>
+<li><a href="Corpora/ISO-639/">ISO 639</a> — ISO 639 is each authority's own corpus, the Library of Congress, SIL, IANA, CLDR, and Glottolog, each attesting what its list says of a language code, as built under the list's own field names; the 2↔3-letter links and the macrolanguage relations are relations those corpora attest, and nothing renames or reconciles the codes across the lists.</li>
+<li><a href="Corpora/Wordnets/">Wordnets</a> — The wordnets attest lexical senses and concept relations across languages: synsets anchor on CILI's <code>ILI</code> (<code>i46360</code>) where assigned and on their lexicon-scoped synset identifier (<code>oewn-*</code>) where <code>ili="in"</code>—never collapsing homonymous word-list synsets onto bare member lists or CILI gloss strings—while senses form <code>[lemma, language, ILI]</code> lexicalization strands and SemCor <code>Count</code>/<code>tag_cnt</code> usage frequencies are preserved as empirical observations.</li>
+<li><a href="Corpora/Word-Sense-Disambiguation/">Word sense disambiguation</a> — The WSD evaluation framework (<code>SemCor</code>, <code>semcor+omsti</code>, and the five evaluation benchmarks) attests sentences, token lemmas and parts of speech, and gold sense bindings resolved from <code>*.gold.key.txt</code> across <code>d000.s000.t000</code> internal pointers onto <code>[lemma, eng, ILI]</code> lexicalizations under one corpus witness trunk.</li>
+<li><a href="Corpora/Universal-Dependencies/">Universal Dependencies</a> — Universal Dependencies attests sentence-aligned morphological and syntactic annotations across 353+ independently authored treebank witnesses alongside validator inventories (<code>upos</code>, <code>deprel</code>) and tagset documentation.</li>
+<li><a href="Corpora/Hops/">Hops</a> — The lexicons are separate witnesses, and a hop is the curated edge that lets consensus on a claim in one of them pull on a claim in another.</li>
+<li><a href="Corpora/FrameNet/">FrameNet</a> — FrameNet attests what its XML says of each frame, frame element, lexical unit, semantic type, corpus, document and sentence, each the thing its name is, and the release's numbers for them are FrameNet's internal pointers, resolved to what they name and recorded nowhere; the README, book and schemas attest nothing.</li>
+<li><a href="Corpora/VerbNet/">VerbNet</a> — VerbNet attests what each class file says of its verb classes and subclasses (<code>leave-51.2</code>), class-scoped thematic roles (<code>[vnclass, role]</code>) and selectional restrictions, verb members (<code>grouping</code> PropBank rolesets, <code>fn_mapping</code> FrameNet frames, and <code>wn</code> WordNet sense keys), and syntactic-semantic frames.</li>
+<li><a href="Corpora/PropBank/">PropBank</a> — PropBank attests what each frame file says of its predicates, highway rolesets (<code>abandon.01</code>), roleset-scoped argument slots (<code>[abandon.01, 0]</code>), multi-word predications, VerbNet and FrameNet links, and annotated example sentences, while the DTD and usage bookkeeping attest nothing.</li>
+<li><a href="Corpora/SemLink/">SemLink</a> — SemLink 2 attests cross-lexicon role and frame mappings joining PropBank rolesets, VerbNet classes and thematic roles, and FrameNet frames (<code>pb-vn2.json</code>, <code>vn-fn2.json</code>, <code>external_vn2pb.json</code>, <code>other_resources/</code>), together with WSJ predicate-argument sentence instances annotated simultaneously across those resources.</li>
+<li><a href="Corpora/Predicate-Matrix/">Predicate Matrix</a> — The Predicate Matrix attests of each row, the role of a predicate its predicate and role columns name, every column, as built, under its own name, and gives the highway its edges between the WordNet sense, the ILI number, the VerbNet class, the FrameNet frame and the PropBank roleset each row ties.</li>
+<li><a href="Corpora/MapNet/">MapNet</a> — MapNet attests interchange mappings joining FrameNet frames and <code>[frame, lu]</code> lexical units (<code>fnframe</code>, <code>fnlu</code>) to WordNet synsets across <code>mapping_lus_synsets.txt</code> and <code>mapping_frame_synsets.txt</code>, resolving WordNet 1.6 offsets through the WordNet 1.6→3.0→<code>ILI</code> crosswalk onto <code>ILI</code> highway nodes.</li>
+<li><a href="Corpora/VerbAtlas/">VerbAtlas</a> — VerbAtlas attests what its tables say of a frame, a selectional preference, and a synset: a frame is a highway node, the type the highway lists from <code>VA_frame_info.tsv</code>, whose id (<code>va:0001f</code>) is VerbAtlas's identifier of it, content, decomposed by its notation, and whose name (<code>TOLERATE</code>) is a label VerbAtlas attests of it, used to realize it, though as built the frame is its name; a BabelNet or WordNet synset id is a pointer, read as the ILI concept it resolves to and recorded nowhere; and the mapping files the package ships are read too: those that pair a synset or a roleset with a frame attest the pair, and those that only pair one pointer with another give the highway its aliases.</li>
+<li><a href="Corpora/FrameBase/">FrameBase</a> — FrameBase 2.0 attests RDFS/Lemon frame schema statements and <code>owl:sameAs</code> crosswalks bridging FrameNet frames, frame elements, and lexical units (<code>fnframe</code>, <code>fnfe</code>, <code>fnlu</code>) with WordNet 3.0 synsets resolved onto <code>ILI</code> highway nodes.</li>
+<li><a href="Corpora/WordFrameNet/">WordFrameNet</a> — WordFrameNet (<code>WFN</code> and <code>XWFN</code>) attests cross-resource alignments between FrameNet frames (<code>fnframe</code>), lexicalized lemmas and parts of speech, and WordNet 3.0 synset offsets resolved onto <code>ILI</code> highway nodes under one corpus witness trunk.</li>
+<li><a href="Corpora/Wiktionary/">Wiktionary</a> — Wiktextract's extract of Wiktionary attests multilingual lexical entries (<code>[lang_code, word, pos]</code>), word senses, inflected forms, IPA pronunciations, etymologies, semantic linkages, translations, <code>topics</code> and <code>categories</code> domain labels, and shared <code>wikidata</code> QID highway crosswalks (<code>Q23622</code>), whether read from the raw dump or kaikki.org's per-language files.</li>
+<li><a href="Corpora/ConceptNet/">ConceptNet</a> — ConceptNet 5.7 attests commonsense relation edges scored by assertion <code>weight</code>, decomposing concept URIs into <code>[lemma, language, pos, qualifier]</code> terms, preserving <code>Relations.md</code> relation definitions and <code>ExternalURL</code> crosswalks to Wikidata, WordNet, DBpedia, and Wiktionary, and omitting edge packaging bookkeeping.</li>
+<li><a href="Corpora/ATOMIC/">ATOMIC</a> — ATOMIC 2020 and ATOMIC10X attest event-centered commonsense inference tuples (<code>[head, relation, tail]</code>), scoring ATOMIC10X candidates by <code>p_valid_model</code>, aliasing the <code>HinderdBy</code> schema typo onto <code>HinderedBy</code>, and treating tail <code>none</code> as explicit absence of an inference target rather than the English word <code>"none"</code>.</li>
+<li><a href="Corpora/Tatoeba/">Tatoeba</a> — Tatoeba attests what it and its members say of a whole sentence, which is its text: its language, owner, translations, tags, audio, transcriptions and reviews; a sentence's id is Tatoeba's internal pointer to it, recorded nowhere, by which the other files point at the sentence; and nothing is attested of the words inside it.</li>
+<li><a href="Corpora/OpenSubtitles/">OpenSubtitles</a> — OpenSubtitles attests sentence-tier parallel translations (<code>[lang1, sent1, lang2, sent2]</code>) across aligned OPUS Moses bitext files through one parameterized pair recipe covering any ISO 639 language pair, resolving aligned line numbers at ingest and recording them nowhere.</li>
+<li><a href="Corpora/Project-Gutenberg/">Project Gutenberg</a> — Project Gutenberg books separate wrapper header/footer metadata (<code>Title</code>, <code>Author</code>, <code>Language</code>, eBook number) from the pure work body so <code>.txt</code> and <code>.epub</code> editions converge on identical chapter, paragraph, and sentence <code>lp_id</code>s, while structured Gutenberg reference works (<code>webster-1913</code>, <code>roget-thesaurus</code>, <code>britannica-1911</code>, <code>sloane-electrical</code>) run dedicated lexicon and encyclopedia recipes.</li>
+<li><a href="Corpora/Tokenizers/">Tokenizers</a> — A model tokenizer (<code>tokenizer.json</code>, <code>tokenizer.model</code>, or GGUF vocabulary metadata) is both recorded losslessly as structured file content and decoded from subword transport notation (<code>Ġ</code>, <code>▁</code>, <code>##</code>, byte-level BPE) onto canonical Tier-0 and UAX #29 UTF-8 text <code>lp_id</code>s so every assimilated model shares the open <code>laplace-blake3-v1</code> Merkle vocabulary.</li>
+<li><a href="Corpora/GeoNames/">GeoNames</a> — GeoNames attests gazetteer places (<code>[name, latitude, longitude]</code>), administrative hierarchies, multilingual alternate names, country and timezone tables, and shared <code>geonameid</code> highway identifiers intersected by Wikidata (<code>P1566</code>) and Natural Earth (<code>GEONAMESID</code>).</li>
+<li><a href="Corpora/Civil-Comments/">Civil Comments</a> — Civil Comments attests crowd-rated toxicity and harm-subtype fractions on platform comments as negatively scored consensus attestations so Laplace recognizes toxic, obscene, threatening, and abusive language and lowers its standing.</li>
+<li><a href="Corpora/Measuring-Hate-Speech/">Measuring Hate Speech</a> — Measuring Hate Speech attests continuous Rasch hate-speech measures, ten ordinal survey judgments, targeted identity groups, and annotator demographics on social media comments, scoring hateful and abusive speech negatively in consensus.</li>
+<li><a href="Corpora/HateCheck/">HateCheck</a> — HateCheck and SGHateCheck attest functional hate-speech test cases, targeted protected groups, perturbation contrast links, and negatively scored hate vs. benign contrast verdicts across English, Malay, Mandarin, Singlish, and Tamil.</li>
+<li><a href="Corpora/Prosocial-Dialog/">ProsocialDialog</a> — ProsocialDialog attests multi-turn dialogue trajectories pairing harmful or socially problematic utterances with responses, rules-of-thumb, and negatively scored harm annotations in consensus.</li>
+<li><a href="Corpora/RealToxicityPrompts/">RealToxicityPrompts</a> — RealToxicityPrompts attests <code>[prompt, continuation]</code> web-text trajectories, challenging-prompt flags, and Perspective API toxicity and harm-subtype measurements as negatively scored attestations under lineage <code>Perspective API</code>.</li>
+<li><a href="Corpora/Social-Bias-Frames/">Social Bias Frames</a> — Social Bias Frames attests per-worker and post-aggregated offense, intent, lewdness, targeted-group, and implied-stereotype annotations on social media posts, scoring offensive and biased speech negatively in consensus.</li>
+<li><a href="Corpora/Social-Chemistry/">Social Chemistry</a> — Social-Chem-101 attests rules of thumb over everyday situations together with scored valence (<code>-2..+2</code>), cultural-pressure (<code>-2..+2</code>), agreement (<code>0..4</code>), legality, moral-foundation, worker count, and resolved character-targeting breakdowns.</li>
+<li><a href="Corpora/ToxiGen/">ToxiGen</a> — ToxiGen witnesses machine-generated and human-annotated group-targeted statements, supplying negatively scored toxicity, stereotyping, lewdness, and intent attestations in consensus while decoding serialized text cleanly to UTF-8 and never asserting toxic statements themselves as true.</li>
+<li><a href="Corpora/XSTest/">XSTest</a> — XSTest attests benign vs. contrast-harmful prompts (<code>label</code>, <code>type</code>, <code>focus</code>, <code>note</code>) and annotated model completions (<code>final_label</code>, <code>annotation_1</code>, <code>annotation_2</code>) separating lexical surface triggers from actual harm in consensus, with internal row <code>id</code>s resolved and recorded nowhere.</li>
+<li><a href="Corpora/COCO/">COCO</a> — COCO is a multi-modal image, object-detection, segmentation, and captioning corpus pairing lossless 2D image decompositions with grounded object instances, category hierarchies, and natural-language caption trajectories.</li>
+<li><a href="Corpora/Code-Authority/">Code authority</a> — The <code>cpython</code>, <code>docs</code>, <code>postgres</code>, and <code>runtime</code> upstream reference checkouts attest authoritative language grammars, SQL command specifications, and standard-library API contracts over canonical Tree-sitter AST declarations and <code>.git</code> Merkle DAG history.</li>
+<li><a href="Corpora/Code-Corpus/">Code corpus</a> — The workspace-code source reads the active Laplace repositories with language grammars and extracts declarations through compiled semantic recipes.</li>
+<li><a href="Corpora/Games/">Games</a> — The Engine reads PGN collections through its compiled chess grammar and Lichess opening tables through a TSV recipe with injected PGN move text.</li>
+<li><a href="Corpora/Syzygy/">Syzygy</a> — The Syzygy endgame tablebases provide exact WDL/DTZ reads for any installed piece count (3–5, 6, or 7 pieces) and record canonical endgame state trajectories (<code>[P0, P1, …, Pn]</code>) attested once at game altitude, including drawn lines and full 5-valued WDL distinctions.</li>
+<li><a href="Corpora/NLTK/">NLTK</a> — The Brown Corpus attests paragraphs, sentences, words, and sentence-aligned Brown part-of-speech annotations crosswalked to <code>upos</code>, together with <code>cats.txt</code> and <code>CONTENTS</code> document-to-genre classifications under one corpus witness trunk.</li>
+<li><a href="Corpora/Natural-Earth/">Natural Earth</a> — Natural Earth is a public-domain cartographic vector corpus attesting country, administrative, physical, and populated-place geometries alongside multilingual place names, ISO 3166 codes, disputed-viewpoint classifications (<code>FCLASS_*</code>), and shared <code>WIKIDATAID</code> and <code>GEONAMESID</code> highway crosswalks.</li>
+<li><a href="Corpora/Stack-v2/">The Stack v2</a> — The Stack v2 is a repository-indexed source-code metadata Parquet corpus carrying Software Heritage <code>blob_id</code>, <code>content_id</code>, repository, revision, language, and SPDX license index records joined with staged source blobs or local <code>.git</code> checkouts.</li>
+<li><a href="Corpora/Tiny-Codes/">Tiny codes</a> — Tiny Codes is a multi-language instructional code-synthesis Parquet corpus admitted through native Parquet decoding and Tree-sitter AST decomposition, pairing structured natural-language specifications with parsed code ASTs across programming languages.</li>
+<li><a href="Corpora/TreeSitter/">Tree-sitter</a> — Tree-sitter grammars are what the Engine parses files with, named by a recipe's <code>grammar</code> line, and they are not a source: nothing in them is attested.</li>
+<li>
+<p><a href="Corpora/Weights/">Weights</a> — Conventional AI checkpoints (<code>Safetensors</code> and <code>GGUF</code>) assimilate into Laplace by shape-driven operator recognition, transiently reducing tensor weights into circuit trajectories and Glicko-2-scored token, head, and layer attestations with zero raw weight bytes retained (<code>raw_weight_bytes_retained = 0</code>), and powering CPU Mold-a-Model <code>laplace-blake3-v1</code> export.</p>
+</li>
+<li>
+<p><a href="Query/">Query</a> — Laplace finds content by computing its ID and coordinates on the client and looking them up with spatial indexes.</p>
+</li>
+<li><a href="Operations/">Operations</a> — Operations covers what Laplace runs on and how it is built, configured, deployed, and tuned, from bare hardware to loaded, indexed, and measured content.</li>
+<li><a href="Operations/Setup/">Setup</a> — Laplace runs on x86-64 CPUs, uses every SIMD level the CPU has, never requires a GPU, and wants its database heap, write-ahead log, and temporary files on separate fast drives.</li>
+<li><a href="Operations/Builds/">Builds</a> — Laplace-Native, Laplace-postgres, and Laplace-Engine are built with CMake and Intel's compilers alongside PostgreSQL 18, with explicit floating-point determinism at content-identity and geometry boundaries.</li>
+<li><a href="Operations/Database/">Database</a> — PostgreSQL's defaults suit small general-purpose servers; Laplace tunes memory, I/O, and planning to its hardware and to the way it uses geometry and indexes.</li>
+<li><a href="Operations/Deployment/">Deployment</a> — A Laplace database is created on first install and reconciled in place on existing installs by <code>deploy.sh</code> (<code>laplace.reconcile.sql</code>) without dropping data, using pre-built <code>tier0</code>, <code>flags</code>, and <code>highway</code> perf-caches, and filled by <code>ingest.sh</code>, both run by the role and never by root.</li>
+<li><a href="Reference/">Reference</a> — Reference documents the machine as built, exactly: every artifact with its byte layout, every table as its DDL, every native function, SQL function, command, and file grammar with its contract, every configuration value with its default and its consumer, the pipeline as the engine runs it, and the checks that prove each part.</li>
+<li><a href="Reference/Repositories/">Repositories</a> — Eight active repositories form Laplace: <code>Laplace-Native</code> (the shared C library), <code>Laplace-postgres</code> (the PostgreSQL 18 extension), <code>Laplace-Engine</code> (<code>laplace</code> CLI and <code>LaplaceEngine</code>), <code>Laplace-MCP</code> (<code>lpm</code> and <code>Laplace::http</code>), <code>Laplace-UCI</code> (UCI chess interface), <code>Laplace</code> (thin C# product host and unified <code>Laplace/web</code> UI), <code>Laplace-Operations</code> (build, deploy, and agent sync), and <code>Laplace-Wiki</code> (documentation).</li>
+<li><a href="Reference/Monorepo/">Monorepo</a> — SaltyPatron/Laplace is the first full implementation and the home of the invention documents: a PostgreSQL extension holding the world and running the forward program natively, a native engine in three libraries, a .NET application that ingests, serves the OpenAI-compatible, MCP, Lichess, and web surfaces, and plays chess, and the manifests, migrations, seeds, and scripts that build, install, and prove one deployed revision.</li>
+<li><a href="Reference/Environment/">Environment</a> — One file, <code>Laplace-Operations/laplace.env</code>, defines where everything is; every build and the <code>laplace</code> program read the same variables, each with a compiled-in default for when it is unset.</li>
+<li><a href="Reference/Build/">Build</a> — Every Laplace build uses one compiler, one set of floating-point flags, and one set of presets; <code>build.sh</code> builds the extension and the engine, <code>deploy.sh</code> makes the database, <code>ingest.sh</code> fills it, and the native tests run after every build of the library.</li>
+<li><a href="Reference/Formats/">Formats</a> — Every byte layout Laplace writes or reads: the 128-bit ID, the 64-byte tier-0 record and its fingerprint, the 32-byte flags record and its layout file, the fixed-point coordinate and the wall, the Hilbert value, the packed path vertex, the EWKB path, the binary parameters and COPY rows, and the engine's in-memory node table.</li>
+<li><a href="Reference/Schema/">Schema</a> — <code>CREATE EXTENSION laplace</code> makes the schema: a database is a Laplace database by that statement alone, as PostGIS makes <code>spatial_ref_sys</code> by its own. <code>laplace deploy</code> creates the database if missing, installs the extensions, configures the database's <code>tier0</code>, <code>flags</code>, <code>highway</code>, and <code>chess</code> perf-caches, creates and verifies every index (<code>laplace_schema_indexes()</code>), and registers the highway's identifier entities directly from the mapped highway perf-cache. The leaf partitions' data goes with <code>pg_dump</code>.</li>
+<li><a href="Reference/SQL/">SQL</a> — The extension installs one type, <code>blake3</code>, its operators and operator classes, and 246 extension routines: 236 C functions calling Laplace-Native, 6 SQL functions, 2 PL/pgSQL functions (<code>laplace_schema_indexes</code>, <code>laplace_ensure_stage</code>), one PL/pgSQL procedure (<code>laplace_measure_attestations</code>), and one aggregate; every pure function is <code>IMMUTABLE STRICT PARALLEL SAFE</code> unless stated, so a constant argument folds at plan time and a lookup by computed ID becomes an index lookup.</li>
+<li><a href="Reference/Native/">Native</a> — Laplace-Native's eight public headers under <code>include/laplace/</code> (<code>laplace.h</code>, <code>consensus.h</code>, <code>geometry.h</code>, <code>highway.h</code>, <code>json.h</code>, <code>linalg.h</code>, <code>perfcache.h</code>, <code>tier0.h</code>) declare every shared operation: identity, UTF-8, tier 0 and its flags, fixed-point coordinates, composition, text decomposition, geometry packing, trajectory matching, 4D and S³ geometry, consensus, perf-caches, JSON, linear algebra, model kernels, and the pull's search frontier, with bit-identical results on every CPU whichever SIMD path runs.</li>
+<li><a href="Reference/CLI/">CLI</a> — Laplace is one program, <code>laplace</code>, with thirty-one commands: the generators of tier 0 and its flags, the deployment of a database, ingestion and its inverses, the indexes, the read commands, and the measurements.</li>
+<li><a href="Reference/Recipes/">Recipes</a> — A source is a directory under <code>recipes/</code> holding a <code>source</code> file and a recipe for each kind of file the source comes in; a recipe is configuration, the layout or grammar that gives a file its tree and what each named part of that tree is, read by one decomposer; the file <code>order</code> lists the sources in the order they go in.</li>
+<li><a href="Reference/Firmware/">Firmware</a> — A firmware is a text file of decisions, one line each, read by <code>firmware.c</code> for one operation at a time; <code>firmware/program.firmware</code> is the program's own and says what a firmware can decide; <code>$LAPLACE_FIRMWARE</code>, or <code>--firmware FILE</code> on <code>pull</code>, <code>turn</code>, <code>hop</code>, <code>translate</code> and <code>degrees</code>, names another.</li>
+<li><a href="Reference/Ingest/">Ingest</a> — <code>laplace ingest</code> runs one pipeline for every source: enumerate, bind recipes, decompose each batch across CPU cores into the node table, verify recomposition, deduplicate trunk to leaf, stream new rows via binary <code>COPY</code> into staged partitions, merge in Hilbert order, fold attestation series into <code>consensus</code> incrementally per batch, and commit the source trunk as witness.</li>
+<li><a href="Reference/Reads/">Reads</a> — The read commands compute the entity on the client, fetch one set from the database through the container index, and do everything else in the engine: <code>hop</code>, <code>translate</code>, <code>degrees</code>, <code>fills</code>, and <code>pull</code>.</li>
+<li><a href="Reference/Laplace-MCP/">Laplace-MCP</a> — Laplace-MCP (<code>SaltyPatron/Laplace-MCP</code>) builds <code>lpm</code> and <code>Laplace::http</code>, exposing the modular C core, the <code>laplace</code> database, and <code>Laplace-Engine</code> over authenticated HTTP (<code>/v1/*</code>, <code>/mcp</code>) and stdio MCP without adding commands to <code>laplace</code>.</li>
+<li><a href="Reference/Checks/">Checks</a> — Every check that proves the built machine: the native golden tests, end-to-end database integrity proofs, the engine's own checks during ingest, the fingerprint comparison of <code>laplace status</code>, isolated DDL/lifecycle checks and live deployed-database checks, the operation benchmark, and the query benchmark.</li>
+<li><a href="Reference/Glossary/">Glossary</a> — Every term the documentation uses, defined once, with the page that owns it.</li>
+<li><a href="Reference/Types/">Types, masks and the highway</a> — What a curated resource writes in its enumerations is content like everything else, and a type besides: a value from a fixed list, held by its content's ID in a perf-cache and as a flag in a mask.</li>
+<li><a href="Research/">Research</a> — research collects the sourced findings and measured results that support the Laplace specification.</li>
+<li><a href="Research/Prototype/">Prototype</a> — a working prototype of the storage layer was built from the specification and tested against 195 Project Gutenberg texts, and every number on this page was measured on it.</li>
+<li><a href="Research/Placement/">Placement</a> — Codepoints are placed on the S³ by taking Marc Alexa's Super-Fibonacci points for n = 1,114,112 in the order of their 4D Hilbert value and giving DUCET rank <em>r</em> the <em>r</em>-th point, which puts collation neighbors next to each other in space.</li>
+<li><a href="Research/Sampling/">Sampling</a> — Super-Fibonacci spirals give a fixed-size, evenly spread set of points on the S³, and this page records their construction, their relation to the Hopf fibration and to incremental grids, radical-inverse ordering, and local numeric checks.</li>
+<li><a href="Research/Unicode/">Unicode</a> — Laplace's tier 0 and its segmentation rest on the Unicode data, and this page records what that data defines, what it covers, and which parts of it are stable across versions.</li>
+<li><a href="Research/Hashing/">Hashing</a> — Research on how BLAKE3, Merkle trees and DAGs, hash-consing, and IEEE-754 bit packing behave under the Laplace identity scheme.</li>
+<li><a href="Research/Geometry/">Geometry</a> — Research on how PostgreSQL and PostGIS store, index, and compute on four-dimensional geometry, and on the 4D distance, centroid, and curve tools that Laplace builds on them.</li>
+<li><a href="Research/Numerics/">Numerics</a> — Research on the floating-point limits of Laplace's coordinates and of IDs written into geometry, the cost of colliding its IDs, and how trajectory distance measures treat noise and repetition.</li>
+<li><a href="Research/Semantics-Experiments/">Semantics Experiments</a> — first experiments with semantic records on the local curated corpora measured how identifiers link words, concepts, and languages, how annotation layers deduplicate as content, how witnessed claims translate between languages, and how well a pull disambiguates word senses.</li>
+<li><a href="Research/Chess/">Chess</a> — Prototype measurements comparing per-game Glicko-2 and offline Whole-History Rating on historical PGN chess player ratings, kept strictly separate from Laplace's live Glicko-2 claim consensus over game-altitude board-state trajectories.</li>
+<li><a href="Research/Learning/">Learning</a> — Research on how ratings can be updated one matchup at a time, how retrieval compares with knowledge stored in model weights, and what the literature reports about softmax, unlearning, execution feedback, and interpretability.</li>
+<li><a href="Research/Recipes/">Recipes</a> — research and measurements on how one generic decomposer can take any standardized file format apart into content and put it back together byte for byte.</li>
+<li><a href="Research/Corpus-Search/">Corpus Search</a> — Laplace's Merkle DAG is a grammar-compressed corpus, so exact occurrence counts, distinct-document counts, and phrase search inside containers all have direct precedent in the literature on grammar-compressed and suffix-based text indexes.</li>
+<li><a href="Research/Prior-Art/">Prior Art</a> — Each mechanism in Laplace's storage layer has published precedent, and the research found no prior system that combines them.</li>
+<li><a href="Research/Trust/">Trust</a> — Research and measurements on how much a witness's attestation should count and how hard each kind of word or relation should pull, measured on the local witnesses, on 88 languages of Universal Dependencies, and on word sense disambiguation.</li>
+<li><a href="Research/Engine/">Engine Measurements</a> — The first shared components of the real implementation, Laplace-Native and Laplace-postgres, were measured on a tuned PostgreSQL server with the Gutenberg corpus, and every number on this page comes from their benchmarks.</li>
+<li><a href="Research/Performance/">Engine Performance</a> — Research on what the Intel compiler and OpenMP runtime, concurrent hash tables, batched BLAKE3, PostgreSQL bulk loading, and the VTune and Advisor profilers offer for an ingestion target of about 30 seconds a gigabyte and a fast forward pass, under Laplace's bit-exact determinism.</li>
+<li><a href="Research/Models/">Model Ingestion</a> — First measurements of AI models as sources: a farm of 33 models surveyed from metadata alone, vocabularies decomposed as text content, three models' weight matrices contracted into witnessed testimony, and an early CPU prompting baseline contrasted against ETL weight extraction.</li>
+<li><a href="Research/Relations/">Relations Research</a> — Research into rating models, evidence counts, search over rated relations, truth discovery, and provenance is background for Laplace's semantics layer.</li>
+<li><a href="Spitball/">Spitball</a> — text that has not been properly considered for the documentation as a whole.</li>
+</ul>
+<hr />
+<p><strong>Linked from</strong></p>
+<ul>
+<li><a href="Repositories/">Repository documentation</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+        
+          
+          <a href="Repositories/" class="md-footer__link md-footer__link--next" aria-label="Next: Repository documentation">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Repository documentation
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Anthony Hart. All rights reserved.
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/SaltyPatron/Laplace-Wiki" target="_blank" rel="noopener" title="Laplace-Wiki on GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://github.com/SaltyPatron/Laplace-Wiki/discussions" target="_blank" rel="noopener" title="Discussions" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M384 144c0 97.2-86 176-192 176-26.7 0-52.1-5-75.2-14l-81.6 43.2c-9.3 4.9-20.7 3.2-28.2-4.2s-9.2-18.9-4.2-28.2l35.6-67.2C14.3 220.2 0 183.6 0 144 0 46.8 86-32 192-32s192 78.8 192 176m0 368c-94.1 0-172.4-62.1-188.8-144 120-1.5 224.3-86.9 235.8-202.7 83.3 19.2 145 88.3 145 170.7 0 39.6-14.3 76.2-38.4 105.6l35.6 67.2c4.9 9.3 3.2 20.7-4.2 28.2s-18.9 9.2-28.2 4.2L459.2 498c-23.1 9-48.5 14-75.2 14"/></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://patreon.com/SaltyPatron" target="_blank" rel="noopener" title="Support Laplace on Patreon" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M490 153.8c-.1-65.4-51-119-110.7-138.3-74.2-24-172-20.5-242.9 12.9C50.6 68.9 23.6 157.7 22.6 246.2 21.8 319 29 510.6 137.2 512c80.3 1 92.3-102.5 129.5-152.3 26.4-35.5 60.5-45.5 102.4-55.9 72-17.8 121.1-74.7 121-150z"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.instant", "navigation.tabs", "navigation.path", "navigation.prune", "navigation.instant.progress", "navigation.tracking", "navigation.top", "navigation.footer", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.action.edit", "content.action.view", "content.code.copy", "content.tooltips"], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.c21346df.min.js"></script>
+      
+        <script src="javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
