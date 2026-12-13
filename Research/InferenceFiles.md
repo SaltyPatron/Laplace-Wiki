@@ -38,8 +38,32 @@ Compare an explicit recipe, exhaustive enumeration of the same candidate space, 
 
 A separate query could expose a file listing every installed package that depends on that palette. No previous byte sequence needs recovering. Pin the graph snapshot, retain the supporting paths, and give the generated report its own content root. A later report may use that root as input without counting it as an independent witness.
 
+## Synthesize an executable from requested behavior
+
+A fourth request starts with a desired behavior and no historical file, expected digest or predetermined program. The caller might ask for an offline Raspberry Pi utility that reads a directory of images, reports the exact count of sky-blue pixels per image and emits a CSV sorted by filename. The durable object worth reusing is the relationship between the request, a solution and the evidence that it works.
+
+Resolve context into an explicit contract. For this example count opaque RGBA8 pixels equal to (135, 206, 235, 255), retain repeated occurrences, and compare filenames by byte order. Specify the Pi target ABI and input formats. Keep the input directory a runtime argument so one binary serves many collections.
+
+Laplace could find a decoder, a run counter and a CSV writer through their recorded relationships, then synthesize the missing logic. For Laplace rasters it could count matching pixel runs once per distinct row and weight the count by row multiplicity. For ordinary files it could stream decoded pixels. Both plans must agree on the defined inputs. A second request for another color could reuse the same program with a parameter.
+
+Keep four identities distinct.
+
+| Object | Why retain it |
+| --- | --- |
+| Behavior contract | Search for compatible solutions even when the wording differs |
+| Program composition | Reuse the algorithm or adapt it for a different execution context |
+| Target executable | Deliver stable bytes for a given build and platform |
+| Evidence | Record which cases passed, failed or remain untested and under which environment |
+
+A content digest identifies the resulting artifact. It cannot establish that the program solves the task. Evaluate candidates in isolation against independent cases. The [raster fixtures](StorageReuse.md) give 100,000 blue pixels for the solid image, 50,000 for stripes and 99,900 for the diagonal. Hold out additional images with transparency, repeated rows and new dimensions. Preserve counterexamples alongside successes.
+
+Make synthesis an explicit operation. Publish the selected artifact under a pinned identity for ordinary filesystem reads. Execution requires separate authorization. A missing dependency during a normal program launch must not implicitly authorize generation or execution.
+
+To test learning, withhold the complete utility. Compare synthesis with and without previously verified subprograms on new tasks. Measure correct solutions within a fixed compute budget, failed candidates, time to first usable artifact and reuse across targets. This experiment remains proposed.
+
 ## Prior work and scope
 
+- [Program synthesis](https://www.microsoft.com/en-us/research/publication/program-synthesis/) studies construction from specifications. [DreamCoder](https://arxiv.org/abs/2006.08381) learns reusable program abstractions across tasks.
 - [Semantic File Systems](https://web.mit.edu/6.826/archive/S97/13-Gifford-Semantic-file-systems-paper.pdf) exposed queries as virtual directories.
 - [Nix derivations](https://nix.dev/manual/nix/2.31/store/derivation/outputs/) describe outputs including fixed content addresses. [Realisation](https://nix.dev/manual/nix/2.25/command-ref/nix-store/realise) can produce missing store objects from supplied derivations.
 - [Semantic FUSE design ADR-715](https://aaronsb.github.io/knowledge-graph-system/architecture/user-interfaces/ADR-715-semantic-fuse-filesystem/) proposes rendering concept files from a graph. [llm-fuse](https://github.com/poiesic/llm-fuse) exposes model output through files.
