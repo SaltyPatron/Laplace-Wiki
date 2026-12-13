@@ -34,9 +34,9 @@ All of [1. Unicode](Unicode.md) through [21. Sessions](Sessions.md).
 ### 22.4 Set the user's envelope
 
 - **In:** the user's entitlement.
-- **Do:** [17. Envelope](Envelope.md): the hops, fanout, and work this user's tier grants, over the same world. Support-provider entitlement enters as an external witness under [16. Authority](Authority.md) operation 16.8.
+- **Do:** [17. Envelope](Envelope.md): the hops, fanout, and work this user's tier grants, over the same world. Support-provider entitlement enters as an external witness under [16. Authority](Authority.md) operation 16.9.
 - **Out:** the ceiling.
-- **From:** [17. Envelope](Envelope.md), [16. Authority](Authority.md) operation 16.8.
+- **From:** [17. Envelope](Envelope.md), [16. Authority](Authority.md) operation 16.9.
 
 ### 22.5 Decompose the prompt in memory and admit uploads losslessly
 

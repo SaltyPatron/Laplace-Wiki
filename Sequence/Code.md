@@ -94,6 +94,13 @@ Everything is an AST, and the substrate is a Merkle DAG AST; that is why the tre
 - **Out:** the deployment, witnessed.
 - **From:** [16. Authority](Authority.md), [18. Firmware](Firmware.md) operation 18.17.
 
+### 26.13 Optionally analyze static machine cost of a built binary
+
+- **In:** a compiled binary or object artifact, when static performance analysis is explicitly requested.
+- **Do:** as an optional, on-demand software-engineering analysis tool—**never a preflight blocker on conversational turns or ordinary code generation** ([17. Envelope](Envelope.md) operation 17.3)—lift the built binary's functions, basic blocks, control-flow graph, instruction dependencies, and loop-count variables against the target ISA profile, comparing symbolic cycle bounds with measured benchmark runs as calibration witnesses.
+- **Out:** optional static cycle/latency analysis beside measured benchmark telemetry.
+- **From:** `docs/guides/machine-cost-analysis.md`.
+
 ## What this stage leaves behind
 
 Code as a player: grammar-valid structure built by reuse before novelty, every attempt and outcome witnessed against exact identities, repositories that remint only what changed, and patches that carry their own proof.

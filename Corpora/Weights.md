@@ -2,7 +2,7 @@
 
 Conventional AI checkpoints (`Safetensors` and `GGUF`) assimilate into Laplace by shape-driven operator recognition, transiently reducing tensor weights into circuit trajectories and Glicko-2-scored token, head, and layer attestations with zero raw weight bytes retained (`raw_weight_bytes_retained = 0`), and powering CPU Mold-a-Model `laplace-blake3-v1` export.
 
-Under the Recording Law ([INVENTOR_RECORD](../Repositories/Laplace/docs/INVENTOR_RECORD.md), [24. Models](../Sequence/Models.md), [25. Export](../Sequence/Export.md)), an AI model is admitted as one source trunk and one witness (`class AIModel`) in native C ([`Laplace-Engine/src/model.c`](https://github.com/SaltyPatron/Laplace-Engine/blob/main/src/model.c) + `Laplace-Native` SIMD/MKL/Eigen/Spectra kernels)—never stored as opaque binary weight blobs and never decomposed through legacy C# walkers.
+Under the Recording Law ([INVENTOR_RECORD](../Repositories/Laplace/docs/INVENTOR_RECORD.md), [24. Models](../Sequence/Models.md), [25. Export](../Sequence/Export.md)), an AI model is admitted as one source trunk and one witness (`class AIModel`) in native C ([`Laplace-Engine/src/model/model.c`](https://github.com/SaltyPatron/Laplace-Engine/blob/main/src/model/model.c) + `Laplace-Native` SIMD/MKL/Eigen/Spectra kernels)—never stored as opaque binary weight blobs and never decomposed through legacy C# walkers.
 
 ## Shape-driven assimilation & zero retained weights
 

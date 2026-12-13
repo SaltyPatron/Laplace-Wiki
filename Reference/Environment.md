@@ -12,7 +12,7 @@ Defaults below show Linux (`hart-server`); on Windows (`HART-DESKTOP`), `laplace
 | --- | --- | --- | --- |
 | `LAPLACE_SRC` | `/repos/src` (`E:\Repositories\Laplace` on desktop) | `laplace.env`, `LaplacePaths.cmake`, `build.sh`, `laplace.ps1` | the source root: Laplace's repositories and its dependencies' |
 | `LAPLACE_BUILD` | `/repos/build` (`D:\Libraries\build\Laplace` on desktop) | the CMake presets (`binaryDir`), `build.sh`, `laplace.ps1` | build trees: `$LAPLACE_BUILD/<repo>/icx-release` |
-| `LAPLACE_WORK` | `/repos/work` (`E:\Data\Laplace\work` on desktop) | `laplace.env`, every Operations script, `laplace ingest` | generated data and logs: `logs/root` (setup.sh, agents.sh), `logs/deploy`, `logs/ingest-runs`, `logs/ingest`, and tier 0 |
+| `LAPLACE_WORK` | `/repos/work` (`E:\Data\Laplace\work` on desktop) | `laplace.env`, every Operations script, `laplace ingest` | generated data, tier 0, setup and agent logs under `logs/root`, and ingestion measurements under `logs/ingest-runs`. Linux deployment and ingestion send run events to the system log as `laplace-ops` |
 | `LAPLACE_DEPSRC` | `$LAPLACE_SRC` | `laplace.env`, `setup.sh` | the dependencies' sources (BLAKE3, CORE-MATH, tree-sitter, PostgreSQL, …): beside Laplace's, or elsewhere |
 | `LAPLACE_DEPS` | `/repos/deps` | `laplace.env` | installed dependencies |
 | `LAPLACE_DATA` | `/vault/Data` (`E:\Data\Ingest` on desktop) | recipe `root` lines (`$LAPLACE_DATA`), `laplace.env` | corpora and the Unicode data |

@@ -75,7 +75,7 @@ pwsh Laplace-Operations/laplace.ps1 verify -Target desktop -Installed
 
 ## deploy.sh
 
-`Laplace-Operations/deploy.sh` prepares or reconciles a Laplace database in place without dropping existing data (`./deploy.sh as-is` deploys local unpushed checkouts; `./deploy.sh drop` drops and recreates empty when explicitly requested). It verifies that pre-built `tier0.bin`, `tier0.flags` (and `.layout`), and `tier0.highway` (`highway.bin`) artifacts exist before touching the database. Each step is logged under `$LAPLACE_WORK/logs/deploy/<UTC timestamp>/<step>.log` with its exit status, stopping on the first failure:
+`Laplace-Operations/deploy.sh` prepares or reconciles a Laplace database in place without dropping existing data (`./deploy.sh as-is` deploys local unpushed checkouts; `./deploy.sh drop` drops and recreates empty when explicitly requested). It verifies that pre-built `tier0.bin`, `tier0.flags` (and `.layout`), and `tier0.highway` (`highway.bin`) artifacts exist before touching the database. The operator emits structured events under the system log tag `laplace-ops`, preserves command output on the caller's streams and stops on failure.
 
 | Step | Command | Notes |
 | --- | --- | --- |
@@ -90,7 +90,7 @@ It takes a lock per database in `$LAPLACE_LOCKS` and leaves with exit 3 while an
 
 ## ingest.sh
 
-`Laplace-Operations/ingest.sh [source...]` fills the database `laplace.env` names: the sources named, or every source in `recipes/order`. It holds a lock per database, builds and installs nothing, and needs `laplace`, tier 0 and the highway already deployed. Its steps, logged under `$LAPLACE_WORK/logs/ingest-runs/<UTC timestamp>`:
+`Laplace-Operations/ingest.sh [source...]` fills the database `laplace.env` names: the sources named, or every source in `recipes/order`. It holds a lock per database, builds and installs nothing, and needs `laplace`, tier 0 and the highway already deployed. The profiling path keeps measurement artifacts under `$LAPLACE_WORK/logs/ingest-runs/<operation-id>`. Both profiling and installed ingestion use the same event format as deployment.
 
 | Step | What |
 | --- | --- |

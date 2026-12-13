@@ -59,7 +59,7 @@ Hops and fanout are first-class work coordinates. The work of a pull is shaped b
   1. **Compute & Perfcache Seeders**: credit hardware/ROM nodes that served verified perfcache lookups, coupling walks, or synthesis passes from the metered work receipt of 17.6.
   2. **Knowledge Seeders**: compute each contributing witness trunk's exact basis-point share (`share_bp` summing to `10000`, weighted by Glicko-2 Fisher information $I_{c,s} = g(\varphi_s)^2 E(1 - E)$ / $1/\varphi^2$ and trust-bounded games) via the canonical native C + SQL attribution operator, and credit each licensed witness trunk owner accordingly.
 - **Out:** the reconciled charge and deterministic royalty and compute seeder allocations.
-- **From:** [16. Authority](Authority.md) operation 16.9, [8. Database](Database.md) operation 8.7.
+- **From:** [16. Authority](Authority.md) operation 16.10, [8. Database](Database.md) operation 8.7.
 
 ## What this stage leaves behind
 

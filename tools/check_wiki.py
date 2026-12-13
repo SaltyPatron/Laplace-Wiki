@@ -14,10 +14,15 @@ Rules enforced:
      #anchor resolves to a heading in the target file.
 
 Run from anywhere: python3 tools/check_wiki.py
+Use --live-sql to compare Reference/SQL.md with the installed laplace extension.
+psql uses the normal libpq environment for the server and account.
 Exits non-zero and prints each problem when a rule is broken.
 """
 
+import argparse
+import json
 import re
+import subprocess
 import sys
 from collections import namedtuple
 from pathlib import Path
@@ -152,7 +157,69 @@ def local_links(md):
             yield n, href, file_part, anchor, target
 
 
+def installed_signatures():
+    """Read only extension-owned routines. Never execute SQL taken from Markdown."""
+    query = """
+        BEGIN READ ONLY;
+        SET LOCAL statement_timeout = '10s';
+        SELECT json_build_array(p.proname, pg_get_function_arguments(p.oid),
+                                pg_get_function_result(p.oid))
+        FROM pg_proc p JOIN pg_depend d ON d.objid = p.oid AND d.classid = 'pg_proc'::regclass
+        JOIN pg_extension e ON e.oid = d.refobjid AND d.refclassid = 'pg_extension'::regclass
+        WHERE d.deptype = 'e' AND e.extname = 'laplace' AND p.prokind IN ('f','a');
+        ROLLBACK;
+    """
+    rows = subprocess.check_output(
+        ["psql", "-XwqAt", "-v", "ON_ERROR_STOP=1", "-d", "laplace", "-c", query],
+        text=True, timeout=20,
+    )
+    signatures = {}
+    for row in rows.splitlines():
+        name, args, result = json.loads(row)
+        args = re.sub(r"(DEFAULT (?:NULL|'{}'))::[a-z0-9_]+(?:\[\])?", r"\1", args)
+        parts = args.replace("double precision", "float8").split(", ") if args else []
+        inputs = [part for part in parts if not part.startswith("OUT ")]
+        outputs = [part[4:] for part in parts if part.startswith("OUT ")]
+        if outputs:
+            result = result.removesuffix("record") + "(" + ", ".join(outputs) + ")"
+        signatures[f"{name}({', '.join(inputs)})"] = result.replace("double precision", "float8")
+    if not signatures:
+        raise ValueError("no routines found for extension laplace")
+    return signatures
+
+
+def check_sql_reference(text, signatures, errors):
+    """Match each documented overload, including defaults and ordered OUT columns."""
+    checked = set()
+    for line_no, line in enumerate(text.splitlines(), 1):
+        if not line.startswith("| `laplace_") or "(" not in line.split("|")[1]:
+            continue
+        location = f"Reference/SQL.md:{line_no}"
+        calls, results = line.split("|")[1:3]
+        calls = re.findall(r"`([^`]+)`", calls)
+        results = re.findall(r"`([^`]+)`", results)
+        if not calls or len(results) not in (1, len(calls)):
+            errors.append(f"{location}: malformed function or result list")
+            continue
+        if len(results) == 1:
+            results *= len(calls)
+        for call, result in zip(calls, results):
+            if call in checked:
+                errors.append(f"{location}: duplicate signature {call}")
+            checked.add(call)
+            if call not in signatures:
+                errors.append(f"{location}: no installed signature for {call}")
+            elif signatures[call] != result:
+                errors.append(f"{location}: {call} returns {signatures[call]}, documented {result}")
+    if not checked:
+        errors.append("Reference/SQL.md: no function signatures found")
+    return len(checked)
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--live-sql", action="store_true", help="check signatures via psql -d laplace")
+    args = parser.parse_args()
     errors = []
     pages = [p for p in markdown_files() if p.name not in NOT_PAGES or p.parent != Path(".")]
 
@@ -200,6 +267,14 @@ def main():
                     anchor_cache[target] = anchors(target)
                 if anchor.lower() not in anchor_cache[target]:
                     errors.append(f"{md}:{n}: no heading for anchor #{anchor} in {file_part or md}")
+
+    if args.live_sql:
+        try:
+            sql = (ROOT / "Reference/SQL.md").read_text(encoding="utf-8")
+            count = check_sql_reference(sql, installed_signatures(), errors)
+            print(f"Checked {count} documented SQL signatures against the installed extension.")
+        except (OSError, ValueError, subprocess.SubprocessError) as exc:
+            errors.append(f"Live SQL check failed: {exc}")
 
     for e in errors:
         print(e)

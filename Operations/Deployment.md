@@ -17,7 +17,8 @@ A Laplace database is created on first install and reconciled in place on existi
 3. **Ingest:** `./ingest.sh [source...]`, or the `Laplace-Ingest` workflow (dispatched, with the sources as its input).
    - `laplace ingest` takes the sources named, or every source in `recipes/order`; what is recorded is passed over by its trunk.
    - While it runs, the write-ahead log it makes is read each minute (`pg_walinspect`) and summed by table and index.
-   - Then `laplace status` and `laplace bench`. Each step's output is kept under `$LAPLACE_WORK/logs/ingest-runs/<time>`.
+   - The profiling path runs `laplace status` and `laplace bench` and stores measurements under `$LAPLACE_WORK/logs/ingest-runs/<operation-id>`. The installed path (`ingest.sh --installed`) checks the deployed Engine against the local database, ingests the selected sources and reads status without resetting statement counters or running benchmarks.
+   - Linux deployment and ingestion write structured run and step events through `logger -t laplace-ops`. Use `journalctl -t laplace-ops -o cat` to inspect them on a systemd host. Command output stays on the caller's streams. An exit code describes the operation. Verify source admission against the selected database.
 
 4. **Indexes:** `laplace deploy` creates every index before any data is loaded, and all indexes stay live throughout every ingestion batch. Indexes are never dropped for bulk loads, and GIN pending lists are kept drained continuously per batch (`laplace_clean_stage` and responsive autovacuum) rather than deferred to end-of-source.
    - IDs: B-tree.

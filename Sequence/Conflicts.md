@@ -8,10 +8,10 @@ An entry marked **Decided** records the canonical resolution implemented across 
 
 ### P1. Rank *r* takes the *r*-th Hilbert-ordered point, or the open radical-inverse point
 
-- **Wiki.** [4. Projection](Projection.md): n = 1,114,112 Super-Fibonacci points with φ = √2 and ψ = 1.5337…, sorted by Hilbert value, and DUCET rank *r* takes the *r*-th point of the walk (`Laplace-Native/src/tier0.c`). n is fixed to the Unicode codespace and every point is permanent within a Unicode version. [Atoms: Placement](../Storage/Atoms.md#placement), [Research: Placement](../Research/Placement.md).
+- **Wiki.** [4. Projection](Projection.md): n = 1,114,112 Super-Fibonacci points with φ = √2 and ψ = 1.5337…, sorted by Hilbert value, and DUCET rank *r* takes the *r*-th point of the walk (`Laplace-Native/src/codecs/tier0.c`). n is fixed to the Unicode codespace and every point is permanent within a Unicode version. [Atoms: Placement](../Storage/Atoms.md#placement), [Research: Placement](../Research/Placement.md).
 - **Earlier draft.** Earlier notes wrote tier-0 placement as an open radical-inverse law `t = radicalInverse(rank)` with no terminal N.
 - **Agree.** Both place all 1,114,112 codepoints on the S³ in DUCET order, both derive `lp_id` strictly from UTF-8 bytes of the codepoint and never from the point or rank, and both fingerprint `tier0.bin`.
-- **Decided for `tier0.bin` (with open research note on post-1,114,112 extension).** `Laplace-Native` (`src/tier0.c`) implements the 1,114,112 Hilbert-ordered Super-Fibonacci placement (`tier0.bin` 64-byte `lp_tier0_record`), which preserves collation-neighbor spatial locality on the S³ ([Research: Placement](../Research/Placement.md)). Because Unicode's codespace ceiling `U+10FFFF` (1,114,112 scalar positions) has been fixed by the Unicode Stability Policy since Unicode 2.0, `n = 1,114,112` covers the entire standard.
+- **Decided for `tier0.bin` (with open research note on post-1,114,112 extension).** `Laplace-Native` (`src/codecs/tier0.c`) implements the 1,114,112 Hilbert-ordered Super-Fibonacci placement (`tier0.bin` 64-byte `lp_tier0_record`), which preserves collation-neighbor spatial locality on the S³ ([Research: Placement](../Research/Placement.md)). Because Unicode's codespace ceiling `U+10FFFF` (1,114,112 scalar positions) has been fixed by the Unicode Stability Policy since Unicode 2.0, `n = 1,114,112` covers the entire standard.
 
 ### P2. The vertex packs 43/43/42 bits of ID with 28 spare bits, or 212 bits
 
@@ -21,7 +21,7 @@ An entry marked **Decided** records the canonical resolution implemented across 
 
 ### P3. A composition's coordinate is the exact integer centroid, or a Karcher mean
 
-- **Wiki & `Laplace-Native`.** [11. Content](Content.md) operation 11.6 and `Laplace-Native/src/coord.c`: the exact `__int128` integer average of the children's fixed-point coordinates (`trunc((Σ m_d) / n)` toward zero), which guarantees by convexity that every composition sits strictly inside the 4-ball wall (`Σ m_d² ≤ 2¹⁰⁶`).
+- **Wiki & `Laplace-Native`.** [11. Content](Content.md) operation 11.6 and `Laplace-Native/src/geom/coord.c`: the exact `__int128` integer average of the children's fixed-point coordinates (`trunc((Σ m_d) / n)` toward zero), which guarantees by convexity that every composition sits strictly inside the 4-ball wall (`Σ m_d² ≤ 2¹⁰⁶`).
 - **Legacy monorepo.** Managed model, chess, and collection code once used an iterative floating-point Karcher mean to obtain permutation invariance on sets.
 - **Decided.** One universal placement law everywhere: the **exact `__int128` integer centroid** (`lp_coord_centroid`). Because every collection ([12. Attestations](Attestations.md) operation 12.8) sorts its distinct member `lp_id`s ascending before composing, its constituent sequence—and therefore its exact integer centroid—is already strictly permutation-invariant without iterative floating-point spherical means.
 

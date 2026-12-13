@@ -62,6 +62,7 @@ Format files (`recipes/formats/NAME.format`, with `include OTHER`) and recipes m
 | `trim`, `levels NAME...`, `split ELEMENT...` | whitespace trimming, nested JSON object levels, and multi-core record partitioning |
 | `surface TIER ROW ID FORM [separator SEP] [unless FIELD VALUE] [verify text spacing]` | reconstructs or verifies a sentence record's untokenized surface text (including CoNLL-U multiword tokens and `SpaceAfter=No`) against its `# text = ...` note |
 | `layers TIER ROW FIELD...` | aligns per-token annotation columns (`FORM`, `LEMMA`, `UPOS`, `XPOS`, `FEATS`, `DEPREL`, `DEPS`, `MISC`) as compact sentence-level layers |
+| `annotations TAG TAG_BANK HEAD RELATION RELATION_BANK` | on an indexed `surface`, attest the ordered tag and dependency axes on the sentence. Basic word rows define positions. Each dependency pairs the full relation with a signed head displacement, with zero reserved for the root. Only complete axes produce a layer claim. |
 | `tree TIER ROW HEAD DEPREL` | composes the sentence's syntactic dependency tree over row ordinals and `DEPREL` slots |
 | `part PATH grammar SUBGRAMMAR` / `part PATH by SEP [is IS] [pieces N] [space CHAR]` | parses an embedded field (`CxnElt`, `Functor`, `fen`, `json`, `object`, or `lp_parts` separators) through its compiled child grammar |
 | `empty TEXT...` | sentinel token (`_` in CoNLL-U) denoting an absent field that attests nothing |
@@ -160,7 +161,7 @@ Format recipes that belong to no source, which any source's `reads` may name and
 | `statement` | `*.statement` | runtime witness statements (`laplace witness`): `[subject, relation, object]` (or `[subject, relation]`) with tab-separated `[0, 1]` score, `omit pathname filename`, `strict row` |
 | `file` | | OS `statx` file provenance metadata (attached outside content identity) |
 
-A worked example from `universal-dependencies/conllu.recipe` (paired with `recipes/formats/conllu.format`, which binds `grammar conllu`, `records sentence`, `columns ... fields ID FORM LEMMA UPOS XPOS FEATS HEAD DEPREL DEPS MISC`, and sub-grammars `kv_pipe`, `ud_relation`, `deps`, `ud_misc`):
+Selected clauses from `universal-dependencies/conllu.recipe` (paired with `recipes/formats/conllu.format`, which binds `grammar conllu`, `records sentence`, `columns ... fields ID FORM LEMMA UPOS XPOS FEATS HEAD DEPREL DEPS MISC`, and sub-grammars `kv_pipe`, `ud_relation`, `deps`, `ud_misc`):
 
 ```text
 name conllu
@@ -170,8 +171,7 @@ empty _
 
 surface record row ID FORM separator " " unless MISC.SpaceAfter No verify text spacing
 thing row FORM
-layers record row FORM LEMMA UPOS XPOS FEATS DEPREL DEPS MISC
-tree record row HEAD DEPREL
+annotations UPOS upos HEAD DEPREL deprel
 content text FORM LEMMA XPOS FEATS MISC
 type UPOS upos
 content DEPREL relation
@@ -181,9 +181,9 @@ value deprel base
 when subtype matches .
 dependence DEPREL DerivedCalculation
 dependence relation DerivedCalculation
-always
 attest DEPREL base of ^
 attest relation base of ^/^/^
+always
 
 key row ID within record
 when HEAD is 0
@@ -191,23 +191,21 @@ omit HEAD
 always
 refer HEAD row
 
-omit "newdoc id" "newpar id" sent_id MISC.SpaceAfter
-metadata note:newdoc* note:newpar* note:doc_* note:meta::* note:title note:author note:url
-content note:*
-
 value upos UPOS
 value - FEATS
-relation "Language-specific part-of-speech tag" XPOS
-relation "Lemma or stem of word form" LEMMA
+unless_equal XPOS FORM
+relation "part of speech" XPOS
+relation "lemma" LEMMA
 value - DEPREL
 
-attest row LEMMA UPOS XPOS FEATS
-attest row MISC
-attest record note:*
+attest row UPOS
+when UPOS is-not PUNCT
+attest row LEMMA XPOS FEATS
 relate row DEPREL to HEAD alone
+always
 ```
 
-`format conllu` parses each sentence and its 10 token columns through the fast native CoNLL-U scanner and structured field parsers (`FEATS`, `DEPREL`, `DEPS`, `MISC`); `surface` verifies exact untokenized spacing against `# text = ...`; `layers` and `tree` record aligned token layers and syntactic subtrees; `ID` and `HEAD` resolve sentence-locally via `key row ID within record` and `refer HEAD row` and are written nowhere; `UPOS` and `DEPREL` bind to highway slots via `type` and `value` (marking subtype family membership with `dependence ... DerivedCalculation`); and `LEMMA`, `XPOS`, and documented `MISC` attributes state their UD-documented `relation "..."` wording rather than raw column names.
+The CoNLL-U scanner supplies the word rows. `surface` verifies the declared spacing. The `annotations` directive records the analysis independently of lexical content, so the same path can support different sentences. `relate` records the directed lexical claim. Multiword forms retain their component mapping. Ranges and decimal empty nodes do not shift the basic dependency positions. Enhanced dependencies have separate resolution rules. A recipe that needs recursive grouping can still use `tree`.
 
 ## Where recipes are checked
 

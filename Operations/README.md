@@ -18,23 +18,39 @@ active workstream — never edit it or read its files as current instructions.
 Preserve invention documents, specifications and research when updating
 operational guidance.
 
-HART-DESKTOP is the development machine, not a GitHub Actions runner host.
-Development builds and tests may run locally. CI uses the existing designated
-runner hosts; routine cleanup or deployment must not provision replacement
-runners on the desktop.
+HART-DESKTOP is Windows development. Its database can be rebuilt for clean
+installation and recovery tests. Check the selected database first. Reuse
+unchanged components and recorded inputs when the operation permits it.
 
-Hardware-dependent and deployment-integrated Linux CI jobs run on self-hosted
-runners on `hart-server` (`agents.sh`) under the unprivileged runner account,
-using the installed toolchain and live staging environment. Standard Linux
-GitHub-hosted runners and container images remain available for isolated build,
-contract, and fresh-DDL/install checks that do not require the staging host.
-Windows jobs run on GitHub-hosted Windows runners until a self-hosted Windows
-runner is provisioned:
+HART-SERVER runs Linux staging and the staging CI runners. It also supplies
+the production substrate when HART-CLOUD is off. HART-PROD hosts the public
+application and its local `laplace-app` database. The API connects separately
+to the selected `laplace` substrate. HART-CLOUD provides on-demand Sapphire
+Rapids compute and database hosting. Starting the VM, admitting data, changing
+the production route and verifying recovery are distinct operations.
 
-- In `Laplace`: `ci-contract.yml` (Windows native package integrity and the
-  Windows leg of the authenticated CLI transport) and `windows-operations.yml`.
-- In `Laplace-Operations`: the `windows-backup` job of `deployment-contracts.yml`.
-- In `Laplace-UCI`: `build.yml` (Linux and Windows legs).
+From the Operations checkout, `laplace-ops inventory -Json` on Windows or
+`laplace-ops inventory --json` on Linux lists local source references, workflow
+entries, registered checks and missing checkouts. Dynamic dispatch needs direct
+verification. Linux runtime setup, credential refresh and repair use the
+declared product checkout's `deploy/linux/runtime` sources.
+
+- Use `laplace-ops cloud acquire -Minutes 30` to request a bounded lease.
+  Record its ID. Use `cloud status` for GCP power and `cloud inspect` for the
+  installed host. Release that lease with `cloud release -Lease <id>`.
+  The idle timer decides when to stop the VM.
+- Use `cloud plan` to check declared local sources and their prerequisites.
+  Use `cloud ingest` for admission with the installed Engine. Check actual
+  witness IDs and testimony. A plan does not establish admission.
+- On Windows, `laplace-ops test -Check cross-host-determinism` compares
+  installed Windows and Linux results. Select `cloud-determinism` to include
+  the running VM. `cloud-off-route` matches an API socket on HART-PROD to a
+  PostgreSQL session on HART-SERVER with the VM stopped. A routing observation
+  alone cannot establish an automatic failover or recovery time.
+- `ingest-readback` reads operator run and process data across the three
+  application hosts. `transfer-evidence` checks source coverage and read-only
+  turns separately from deployment. An attesting source alone does not
+  establish that a turn used its role bindings.
 
 Setup owns privileged prerequisites, users, permissions, packages, IIS topology,
 service installation and host configuration. The existing setup scripts compare

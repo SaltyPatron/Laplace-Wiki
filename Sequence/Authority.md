@@ -59,14 +59,21 @@ One knowledge world does not mean every principal has authority to use every par
 - **Out:** three separate inputs to STEER and SELECT.
 - **From:** [INVENTOR_RECORD.md](../Repositories/Laplace/docs/INVENTOR_RECORD.md).
 
-### 16.8 Bind entitlement as an external witness
+### 16.8 Run Red Spear, Blue Shield, White Judge over the same model
+
+- **In:** the deployment.
+- **Do:** Red Spear performs authorized adversarial exploration: privilege and scope escalation, cross-tenant leakage, confused-deputy paths, stale or transitive grants, inference leakage, restricted derivation, export and execute bypasses. Blue Shield enforces effective authority at the actual cognition and action boundaries of 16.5. White Judge is explicit, deterministic adjudication over policy, authority, provenance, and evidence with WHY and WHY_NOT receipts; it is not a hidden model that votes on Red versus Blue outputs.
+- **Out:** a security posture over the same explicit world.
+- **From:** `docs/CAPABILITIES.md` §Red Spear, Blue Shield, White Judge; `docs/INVENTIONS.md` #112.
+
+### 16.9 Bind entitlement as an external witness
 
 - **In:** a support provider such as Patreon.
 - **Do:** the provider does not become Laplace. It is an external witness that says this account is currently entitled to this membership tier, and Laplace applies its own versioned entitlement policy to that fact: support provider → verified entitlement → Laplace privileges. Payment does not become knowledge, ownership, governance, or authority.
 - **Out:** the principal's entitlement, as a witnessed fact the policy reads.
 - **From:** [INVENTOR_RECORD.md](../Repositories/Laplace/docs/INVENTOR_RECORD.md).
 
-### 16.9 Gate and license witness trunks as Knowledge Seeders
+### 16.10 Gate and license witness trunks as Knowledge Seeders
 
 - **In:** a witness trunk `[source record, file trunks]` ([9. Sources](Sources.md)) and its owner's visibility/licensing declaration.
 - **Do:** every ingested corpus, repository, or user dataset is a witness trunk. Its owner sets its authority scope (`private`, `tenant`, `public`, or `licensed` as a Content Package of 16.2). When an authorized principal's effective scope (16.4) includes that witness trunk during [20. Forward](Forward.md) or [25. Export](Export.md), the canonical native C + SQL attribution walk (`laplace_attested` / `laplace_attribution`) measures the trunk's exact Fisher-weighted contribution (`share_bp`, summing to `10000` basis points across contributing trunks) so the trunk owner earns deterministic royalties whenever their knowledge is coupled and realized.

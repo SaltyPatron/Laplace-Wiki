@@ -117,7 +117,7 @@ Therefore `c` also lies in `B^d`.
 
 By induction on finite composition depth, every centroid-composed entity remains inside or on the same fixed bounded ball.
 
-The centroid rule lives in `Laplace-Native/src/coord.c`.
+The centroid rule lives in `Laplace-Native/src/geom/coord.c`.
 
 ### Realized curves remain bounded too
 
@@ -125,7 +125,7 @@ A realized trajectory resolves each packed constituent identity to the constitue
 
 So for every finite composition admitted under this placement law, both its parent coordinate and the piecewise-linear realized constituent curve remain inside the same fixed bounded domain.
 
-The packed trajectory itself is serialization, not this realized spatial line. Packing lives in `Laplace-Native/src/geometry.c`; curve realization resolves child `entity.coord` positions in `Laplace-postgres` and `Laplace-Native`.
+The packed trajectory itself is serialization, not this realized spatial line. Packing lives in `Laplace-Native/src/geom/geometry.c`; curve realization resolves child `entity.coord` positions in `Laplace-postgres` and `Laplace-Native`.
 
 ### The theorem is radix-independent
 
@@ -170,7 +170,7 @@ A recipe decides how content decomposes into a tree, so the same bytes under a d
 
 Hashes are never faked. A hash of a made-up string (`substrate/source/WordNetDecomposer/v1`, `language:eng`, `operation/what_is/v1`) is a fake identifier, and a blob hash of a string's raw bytes gives the same text a second identity. Such a string is decomposed content, a referenced trunk, or a recorded attestation.
 
-Native composition lives in `Laplace-Native/src/compose.c`.
+Native composition lives in `Laplace-Native/src/core/compose.c`.
 
 ### Tier is altitude, not semantic identity
 
@@ -327,7 +327,7 @@ M (exact 53-bit integer-valued binary64):
   18 bits  ordinal / position metadata
 ```
 
-`Laplace-Native/src/geometry.c` distributes and reconstructs this complete payload exactly.
+`Laplace-Native/src/geom/geometry.c` distributes and reconstructs this complete payload exactly.
 
 This is why 4D is convenient; bounded recursive representation does not require exactly four dimensions.
 
@@ -804,6 +804,8 @@ This permits explicit receipted dispositions such as allow, deny, abstain or req
 
 Standing and permission are distinct. Consensus estimates support/uncertainty for propositions; authority decides whether an operation is allowed. A permission decision is not a popularity vote and must not be smuggled into canonical identity.
 
+Red Spear / Blue Shield / White Judge are security roles over this same model: adversarial boundary exploration, runtime enforcement, and explicit policy/authority adjudication with receipts rather than a hidden judge model.
+
 ## 17. Invariants
 
 ### 17.1 Mathematics
@@ -816,7 +818,7 @@ Neither depends on hash width, Unicode size, radix, CPU ISA or database row coun
 
 ### 17.2 Tier-0 placement
 
-Tier-0 placement places all 1,114,112 Unicode scalar values deterministically on the unit 3-sphere $S^3$ (`Laplace-Native/src/tier0.c`). Every point lies on or inside the unit glome, placement is injective, and the codepoint perfcache stores UCA/DUCET order explicitly and carries exact fixed-point coordinates; the loader accepts only that fingerprinted format.
+Tier-0 placement places all 1,114,112 Unicode codepoints deterministically on the unit 3-sphere $S^3$ (`Laplace-Native/src/codecs/tier0.c`). Every point lies on or inside the unit glome, placement is injective, and the codepoint perfcache stores UCA/DUCET order explicitly and carries exact fixed-point coordinates; the loader accepts only that fingerprinted format.
 
 ### 17.3 Carrier and trajectory
 

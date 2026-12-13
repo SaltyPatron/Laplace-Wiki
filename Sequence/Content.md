@@ -8,6 +8,20 @@ Ingestion is the learning process. It computes content's IDs on the client and d
 
 [5. Tier 0](Tier-0.md): the perf-cache the client maps. [7. Perfcaches](Perfcaches.md): the number, separator, and any higher ROMs. [8. Database](Database.md): the tables. [9. Sources](Sources.md): the active source generation. [10. Recipes](Recipes.md): the recipe for the file's format.
 
+## One handle across different physical forms
+
+An `entity` gives a composition a single handle. A `physicality` records concrete form. For example, the ordered digits `['2', '5', '5']` compose into one handle for `255`. An IPv4 octet, a pixel intensity, and a telemetry reading can all use that handle. Assigning any one of those roles to the entity itself would incorrectly apply it to every use.
+
+The DAG supports both directions of inquiry. Follow the handle down to inspect the digits. Follow it up through the physicalities that contain it to inspect where the value occurs and what role it plays in each structure. The shared handle makes those uses discoverable together without making them interchangeable.
+
+## How a new sentence reuses recorded structure
+
+UAX #29 supplies the text boundaries. The ordered IDs of each composition's immediate children determine its identity. A single child retains its own ID. For example, `[a, b, c]` has three vertices, while `[[a, b], c]` and `[a, [b, c]]` each have two. Each nested pair contributes one ID to its parent. All three compositions can render as `abc` while retaining distinct roots. These illustrate the identity rule. The text decomposer chooses the actual grouping for a given input.
+
+Suppose the word `cat` is already recorded. When Laplace ingests `the cat sat on the mat`, the sentence trajectory references the existing `cat` ID at its position between two space vertices. Both occurrences of `the` likewise reference one ID at different positions. The sentence preserves every occurrence and separator. Following the `cat` ID still reaches its original `[c, a, t]` trajectory.
+
+This sharing is what makes the structure a DAG across sentences. Once ingest recognizes a recorded subtree, it can stop descending that branch for storage. The new parent captures the new context without copying the subtree. The same rule applies when the shared child is an entire sentence or a larger composition.
+
 ## The spine
 
 ```text

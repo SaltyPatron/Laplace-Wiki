@@ -4,7 +4,7 @@ Tree-sitter grammars are what the Engine parses files with, named by a recipe's 
 
 ## Source
 
-A recipe's `grammar NAME` directive, or the shared `format NAME` file it includes (`recipes/formats/NAME.format`), loads a compiled Tree-sitter shared library from `$LAPLACE_GRAMMARS` (`Laplace-Engine/src/grammars.c`); the recipe's `node` rules specify what each syntax node kind represents in the file's tree, and its semantic directives specify what each recovered part attests ([Recipes](../Reference/Recipes.md)). A grammar is a parser used during ingest and realization, not a corpus in `recipes/order`: zero witnesses or claims are minted from the grammar library itself. Its `node-types.json` defines the grammar's static symbol and field inventory inspected by `laplace tree FILE`.
+A recipe's `grammar NAME` directive, or the shared `format NAME` file it includes (`recipes/formats/NAME.format`), loads a compiled Tree-sitter shared library from `$LAPLACE_GRAMMARS` (`Laplace-Engine/src/ingest/grammars.c`); the recipe's `node` rules specify what each syntax node kind represents in the file's tree, and its semantic directives specify what each recovered part attests ([Recipes](../Reference/Recipes.md)). A grammar is a parser used during ingest and realization, not a corpus in `recipes/order`: zero witnesses or claims are minted from the grammar library itself. Its `node-types.json` defines the grammar's static symbol and field inventory inspected by `laplace tree FILE`.
 
 ## Format (`node-types.json`)
 

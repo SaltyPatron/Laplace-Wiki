@@ -1,6 +1,8 @@
 # Firmware
 
-A firmware is a text file of decisions, one line each, read by `firmware.c` for one operation at a time; `firmware/program.firmware` is the program's own and says what a firmware can decide; `$LAPLACE_FIRMWARE`, or `--firmware FILE` on `pull`, `turn`, `hop`, `translate` and `degrees`, names another.
+A firmware is a text file with one decision per line. The engine reads it for one operation at a time. The default is `firmware/program.firmware` beside the recipes directory.
+
+Set `LAPLACE_FIRMWARE` to a file or to a directory containing `program.firmware`. An explicit `--firmware` takes precedence. If a bare name such as `deductive` does not resolve in the working directory, the engine looks for `deductive.firmware` beside the configured program. The directory works with or without a trailing separator. Use `laplace firmware --firmware deductive` to inspect the selected firmware ID and its relation bindings.
 
 The firmware is never a record. The same records pulled under another firmware give another selection, and no standing changes.
 
@@ -15,6 +17,7 @@ The firmware is never a record. The same records pulled under another firmware g
 | `fan N` | `fan` | per-entity retrieval budget for rated claims (continuous `laplace_salience` and selective two-key `up` probes replace binary hub cliffs) |
 | `hops N` | `hops` | how many hops a chain or scan may run |
 | `top always` / `top within N` | `top_within` | whether the top of a set is taken every time, or how near a tie has to be before another strand can be taken in its place |
+| `internal bank NAME...` | `internal_bank` | Under `for pull`, keep these predicate banks available for navigation. A relation in a named bank, including a recognized subtype, cannot by itself supply a direct answer claim. An independently supported endpoint remains eligible. The default program names `deprel` and `vnrole`. |
 | `only predicate NAME...` | `only_predicate` | dynamic list; ablation filter reading only strands of these relations |
 | `refuse predicate NAME...` | `refuse_predicate` | dynamic list; optional profile-level strand filter (structural role/kind filtering belongs on `banks.tsv` masks and vertex roles rather than hardcoded English/code predicate blacklists) |
 | `refuse witness NAME...` | `refuse_witness` | dynamic list; strands witnessed by these source names excluded for this profile |
