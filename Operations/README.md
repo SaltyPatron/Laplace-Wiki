@@ -67,7 +67,13 @@ declared product checkout's `deploy/linux/runtime` sources.
   to stream both sides of each OPUS ZIP on staging, verify line counts
   and compare uncompressed digests to any extracted copies. This reads
   local members directly without publishing or admitting them. Equal line
-  counts alone cannot establish translation quality.
+  counts alone cannot establish translation quality. Save this output as
+  `pairs.json` and the staging plan with `--file-decisions` as `plan.json`.
+  Run `python acceptance/corpus_delta.py staging.jsonl --plan plan.json --subtitles pairs.json`
+  with the matching staging `corpus_effect.py` observations to count uncovered
+  line pairs by archive status. Identical extracted copies, different copies
+  and archive-only pairs are counted separately. These counts measure file
+  coverage. They cannot establish the number of distinct translations.
 - Use `python acceptance/corpus_releases.py` for upstream metadata. To acquire a
   new foundation, use `./laplace.ps1 cloud pin -Bucket <bucket> -Snapshot <new.json>`.
   This starts a regional Cloud Build job. It reads publishers into temporary

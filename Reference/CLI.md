@@ -137,7 +137,7 @@ python acceptance/corpus_effect.py --host hart-server --scope-file common.json -
 python acceptance/corpus_delta.py left.jsonl --compare right.jsonl
 ```
 
-The intersection retains only identical witness IDs, source assignments and lineages in both baselines. Each host verifies the selection against its installed registry. The comparison checks revisions, cache identities, extension versions, firmware, prompts and effective policies. It reports output agreement separately from agreement at recorded stages. Physical paths and posting counts can still differ between databases. A witness selection alone cannot establish hardware determinism.
+The intersection retains only identical witness IDs, source assignments and lineages in both baselines. Each host verifies the selection against its installed registry. The comparison checks revisions, cache identities, extension versions, firmware, prompts and effective policies. It reports agreement separately for text, decisions, dispositions, selected testimony, traces and obligations. Database probe totals follow the input host order. Missing counters remain unknown. Physical paths and posting counts can still differ between databases. A witness selection alone cannot establish hardware determinism.
 
 ## laplace said
 
