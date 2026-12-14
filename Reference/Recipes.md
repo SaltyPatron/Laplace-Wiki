@@ -20,11 +20,16 @@ For a curated source, reading is extraction: the recipe takes the raw product, t
 | `ignore NAME` | ignore-file name (`.gitignore`) respected in gitignore syntax under walked directories |
 | `except PATTERN...` | files under its root that are not the source |
 | `prefer NAME over NAME` | read a preferred sibling file when present, falling back otherwise |
+| `zip ARCHIVE_PATTERN MEMBER_PATTERN` | read matching stored or deflated ZIP members through the source's streaming record recipes. Match the archive basename and the member's internal path separately. |
 | `called NAME` | the source's record, where its witness is named file by file: the first part of its trunk |
 | `after SOURCE...` | the sources it comes after; `order` is the total order. A source asked for by name is run after every source it comes after, each its own run; one whose prerequisite did not go in is not begun |
 | `reads FORMAT...` | its files are ordinary content, read as these formats, the recipes that belong to no source |
 
 A recipe of a source takes the source's witness, lineage, and trust unless it names its own.
+
+OpenSubtitles declares `zip *.txt.zip OpenSubtitles.*-*.*`. The plan lists selected members as `archive!/member` and counts their uncompressed sizes. Loading reads directly through MiniZip and checks the stream length and CRC. The ingestion path creates no extracted files. Encrypted archives, unsafe member names, unsupported compression and incomplete pairs fail explicitly.
+
+A pair has its own alignment keys. The publisher's full language tags remain in the member path and pair scope. Language resolution uses a registered alias when available and otherwise checks the primary language without inferring a spoken variety from a region. If both representations exist, the plan prefers the loose sides after checking sizes. Actual ingestion compares every byte before reading that pair once. Unequal or empty record counts prevent publication of the source. Matching record counts alone cannot validate a translation.
 
 ## The recipe file
 

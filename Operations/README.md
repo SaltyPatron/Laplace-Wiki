@@ -74,6 +74,21 @@ declared product checkout's `deploy/linux/runtime` sources.
   line pairs by archive status. Identical extracted copies, different copies
   and archive-only pairs are counted separately. These counts measure file
   coverage. They cannot establish the number of distinct translations.
+  The Engine lists ZIP records chosen for reading as `member` lines. In
+  a plan with `--file-decisions`, `member_paths` lists these inputs and
+  `omitted_paths` includes archive sides deferred to loose copies.
+  `selected_files` already includes each selected member.
+- To check an actual UD and subtitle intersection on HART-DESKTOP, run
+  `python acceptance/corpus_intersection.py --desktop --treebank <UD-directory> --deep <file.conllu> --lead <first-side> --partner <second-side> --packaging zip --fixture > proof.json`.
+  The test packages an aligned example from the two local files, compares
+  testimony with loose input, publishes to an isolated database and drops
+  that database on exit. Use `--packaging both` for duplicate coverage and
+  `--population <file.conllu>` for additional ranked examples.
+  `python acceptance/intersection_readback.py proof.json` checks the five
+  positive claims, both translation endpoints and one control against the
+  populated desktop database. Add `--host hart-server` for staging. This
+  sends content handles only. Missing claims produce a failing exit status
+  and a JSON result listing the available testimony.
 - Use `python acceptance/corpus_releases.py` for upstream metadata. To acquire a
   new foundation, use `./laplace.ps1 cloud pin -Bucket <bucket> -Snapshot <new.json>`.
   This starts a regional Cloud Build job. It reads publishers into temporary
