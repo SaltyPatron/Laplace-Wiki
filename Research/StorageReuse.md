@@ -24,7 +24,7 @@ A machine can compute an ID from an RGBA tuple. A reader holding only that ID ca
 Proposed contract: identify the canonical recipe, projection version and required shards in a manifest. Supply reverse lookup by ID for omitted values, or export the missing constituents with the transfer. Verify offline reconstruction after unmapping the originating cache. Charge reverse indexes and transfer data to the measured cost. Distinguish a known pixel with no database row from a missing dependency. Validate exact content on an identity conflict before sharing physical storage.
 
 | Optional population | Slots | 16-byte IDs only |
-|---|---:|---:|
+| --- | ---: | ---: |
 | ASCII | 128 | 2 KiB |
 | RGB332 | 256 | 4 KiB |
 | RGB565 | 65,536 | 1 MiB |
@@ -39,7 +39,7 @@ RGB565 is 16 bits per pixel. RGB with 16 bits per channel has 2^48 tuples. Prese
 From the root of [Laplace-Prototype](https://github.com/SaltyPatron/Laplace-Prototype/blob/02732268bb941e5b92c2e5dac51c1dd7bcc25e92/image/laplace_raster.py), run `python3 image/laplace_raster.py` with Python 3. Exact tuples stand in for IDs. The first four images share a store with precomputed pixel roots and have no rows in common. Count 32 bytes per run in each distinct row once, plus 32 bytes per consecutive row run. Each case has 100,000 pixels in 100 rows. The raw RGBA8 comparison is 400,000 bytes.
 
 | Case | Distinct rows | Stored pixel runs | Row runs | Vertex bytes |
-|---|---:|---:|---:|---:|
+| --- | ---: | ---: | ---: | ---: |
 | Solid blue | 1 | 1 | 1 | 64 |
 | Repeated alternating blue and white row | 1 | 1,000 | 1 | 32,032 |
 | One moving white pixel per blue row | 100 | 299 | 100 | 12,768 |

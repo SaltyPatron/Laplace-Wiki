@@ -57,7 +57,7 @@ Historical note: `Laplace-Prototype` established the initial golden Tier-0 hashe
 Database verification has two distinct, complementary layers:
 
 1. **Isolated fresh-DB DDL and destructive lifecycle tests in CI:** component CI may spin up an isolated fresh PostgreSQL 18 database to verify `CREATE EXTENSION laplace`, in-place `laplace.reconcile.sql` upgrades, `laplace deploy --prepare` / `--configure-server-cache`, `load()`, `projection`, `replay`, and destructive `forget`/`sweep` edge cases without risking live data. Isolated fresh-DB tests verify DDL and destructive mechanics — they never substitute for live populated qualification.
-2. **Live deployed-database qualification:** after deployment onto the installed PostgreSQL 18 stack (`hart-server` / `HART-DESKTOP`), `verify.sh tests` runs every deployed suite against the real populated `laplace` database through the installed extension, `laplace`, and `lpm`:
+2. **Live deployed-database qualification** runs on explicit request. On `hart-server` the Operations action `verify-deployed` runs `verify.sh tests` against the populated PostgreSQL 18 `laplace` database through the installed extension, `laplace` and `lpm`. The following suites exercise that installation.
 
 | Component | Runner | What runs |
 | --- | --- | --- |
