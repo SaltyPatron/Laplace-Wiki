@@ -37,7 +37,7 @@ The firmware is never a record. The same records pulled under another firmware g
 | `restart P` | `restart` | restart probability (`0` to `1`) at each walker step |
 | `sure N` | `sure` | standard-error margin separating two walk counts before one beats the other |
 | `lift N` | `lift` | minimum observed-over-base-rate co-occurrence ratio (`≥ 1`) for `CH_BESIDE` grounding |
-| `elect KEY...` | `elect` | proposal comparison order across `grounds`, `shared`, `confidence`, `continuity`, `agree`, `cooccur`, `walks`, `shape`, `heads` |
+| `elect KEY...` | `elect` | proposal comparison order across `grounds`, `shared`, `confidence`, `continuity`, `agree`, `cooccur`, `walks`, `shape`, `heads`, `lexical` |
 | `tie first` / `tie draw` / `tie ask` | `tie` | tie-break rule when proposals are indistinguishable across all `elect` keys: lowest ID, seeded draw, or ask |
 | `seed observation` / `seed session` | `seed_session` | derive the deterministic BLAKE3 seed from `(observation, firmware)` alone, or include `(session, turn)` |
 | `ooda N` | `ooda` | closed-loop Gödel/OODA verification and structural repair rounds (`0` = single pass) |
@@ -62,7 +62,13 @@ Reading: `firmware_for(path, op)` starts from the defaults, then applies top-lev
 
 ## Defaults
 
-Compiled into `firmware_for` before reading the file: `k` `2.0`, `lambda` `0.05`, `fan` `4096` (`512` for `search`), `hops` `8`, `emit` `0` (obligation/envelope-bounded), `enough` `0.0`, `top always`, `order witness`, `shape frechet`, `rounds` `3`, `breadth` `64`, `nearest` `512`, `walks` `64`, `walkfan` `512`, `steps` `4`, `restart` `0.25`, `sure` `2.0`, `lift` `2.0`, `ooda` `1`, `salience` `0.05`, `multitier on`, `combine on`, `tie first`, `seed observation`, and `elect grounds shared confidence continuity agree cooccur walks shape heads`.
+Compiled into `firmware_for` before reading the file: `k` `2.0`, `lambda` `0.05`, `fan` `4096` (`512` for `search`), `hops` `8`, `emit` `0` (obligation/envelope-bounded), `enough` `0.0`, `top always`, `order witness`, `shape frechet`, `rounds` `3`, `breadth` `64`, `nearest` `512`, `walks` `64`, `walkfan` `512`, `steps` `4`, `restart` `0.25`, `sure` `2.0`, `lift` `2.0`, `ooda` `1`, `salience` `0.05`, `multitier on`, `combine on`, `tie first`, `seed observation`, and `elect grounds continuity agree heads cooccur walks shape confidence shared`.
+
+The optional `lexical` key prefers a named realization of a jointly grounded sense when earlier comparison keys tie. It requires an exact prompt span, an attested source sense and a distinct attested target sense sharing a concept. A definition can still win under a different election order. This key has no effect on evidence access or admission.
+
+The firmware command and the turn's resolve receipt expose the effective election order. A lexical step carries the incoming `lexical_source_claim`, `lexical_source_sense`, `lexical_concept` and either `lexical_target_sense` or `lexical_definition`. The terminal `claim_id` can differ from `navigation_claim`. Reconstruct both links before crediting the step. Standalone trajectory votes can rank a candidate but cannot prove a relation between separate anchors. An ordered continuation must cover the interval from the first open anchor through the active tail.
+
+Deploy the parser and profile together. Older parsers reject the new key. Profiles that omit it retain their existing key order.
 
 ## The program's own firmware
 
@@ -100,7 +106,7 @@ for pull
   restart 0.25
   sure 2
   lift 2
-  elect grounds shared confidence continuity agree cooccur walks shape heads
+  elect grounds shared continuity lexical agree cooccur confidence walks shape heads
   tie first
   seed observation
   ooda 1
