@@ -45,6 +45,15 @@ declared product checkout's `deploy/linux/runtime` sources.
   that snapshot, `cloud inspect` runs the installed Engine with `--no-load`.
   Only `cloud ingest` admits sources. Check the resulting witness IDs,
   testimony, lineage, index reads and actual use separately.
+- `./laplace.ps1 cloud plan -Published` selects the pinned releases in
+  `corpus-v1.tsv` in dependency order. The same selection works with
+  `inspect` and `ingest`. Entries marked `-` have no published release.
+  The worker verifies manifest digests and object generations and sizes,
+  then mounts each dataset read-only in the region. Use
+  `python acceptance/corpus_plan.py hart-cloud --published` to check source
+  selection independently of database admission. `publisher_fetch.py
+  --snapshot <inventory> --reference <root> <dataset>` compares a local
+  tree to a full release inventory without downloading its payload.
 - The selection in `corpus-v1.tsv` classifies installed recipes, including
   evaluation and local inputs. Use `python acceptance/corpus_plan.py hart-server`
   for a read-only inventory. Missing prerequisites, held inputs and absent files

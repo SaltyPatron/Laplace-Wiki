@@ -172,6 +172,7 @@ empty _
 surface record row ID FORM separator " " unless MISC.SpaceAfter No verify text spacing
 thing row FORM
 annotations UPOS upos HEAD DEPREL deprel
+dependencies DEPS edge head relation "enhanced dependencies" "empty nodes"
 content text FORM LEMMA XPOS FEATS MISC
 type UPOS upos
 content DEPREL relation
@@ -205,7 +206,9 @@ relate row DEPREL to HEAD alone
 always
 ```
 
-The CoNLL-U scanner supplies the word rows. `surface` verifies the declared spacing. The `annotations` directive records the analysis independently of lexical content, so the same path can support different sentences. `relate` records the directed lexical claim. Multiword forms retain their component mapping. Ranges and decimal empty nodes do not shift the basic dependency positions. Enhanced dependencies have separate resolution rules. A recipe that needs recursive grouping can still use `tree`.
+The CoNLL-U scanner supplies the word rows. `surface` verifies the declared spacing. The `annotations` directive records the analysis independently of lexical content, so the same path can support different sentences. `relate` records the directed lexical claim. Multiword forms retain their component mapping. Ranges and decimal empty nodes do not shift the basic dependency positions. Basic heads form a single-root tree when complete. Duplicate roots, self-links and cycles in known basic heads are errors. A recipe that needs recursive grouping can still use `tree`.
+
+The optional `dependencies FIELD EDGE HEAD RELATION EDGE_AXIS EMPTY_AXIS` directive follows `annotations`. It consumes parsed edges, resolving each head within that sentence. Enhanced positions count syntactic words and empty nodes from one, skipping multiword ranges. Zero identifies the root. The edge axis holds ordered triples of dependent position, full relation and head position. Multiple heads and cycles are allowed here. The empty axis places elided forms at the corresponding positions. Both axes are attested on the sentence. A change confined to an enhanced edge can change its record ID while preserving the sentence and basic analysis.
 
 ## Where recipes are checked
 
