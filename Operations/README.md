@@ -78,6 +78,9 @@ declared product checkout's `deploy/linux/runtime` sources.
   a plan with `--file-decisions`, `member_paths` lists these inputs and
   `omitted_paths` includes archive sides deferred to loose copies.
   `selected_files` already includes each selected member.
+  Run `python acceptance/corpus_duplicates.py --check-reader` for the installed
+  staging client's ZIP, pair isolation, corruption and byte-progress tests.
+  The tests use temporary inputs and request no database publication.
 - To check an actual UD and subtitle intersection on HART-DESKTOP, run
   `python acceptance/corpus_intersection.py --desktop --treebank <UD-directory> --deep <file.conllu> --lead <first-side> --partner <second-side> --packaging zip --fixture > proof.json`.
   The test packages an aligned example from the two local files, compares
