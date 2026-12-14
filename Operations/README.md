@@ -39,9 +39,32 @@ declared product checkout's `deploy/linux/runtime` sources.
   Record its ID. Use `cloud status` for GCP power and `cloud inspect` for the
   installed host. Release that lease with `cloud release -Lease <id>`.
   The idle timer decides when to stop the VM.
-- Use `cloud plan` to check declared local sources and their prerequisites.
-  Use `cloud ingest` for admission with the installed Engine. Check actual
-  witness IDs and testimony. A plan does not establish admission.
+- Use `cloud plan` to check the VM's local sources. Use `cloud plan -Snapshot
+  cloud/foundation-v1.json` from Laplace-Operations to verify the publisher
+  release by generation and SHA-256 on a read-only regional GCS mount. With
+  that snapshot, `cloud inspect` runs the installed Engine with `--no-load`.
+  Only `cloud ingest` admits sources. Check the resulting witness IDs,
+  testimony, lineage, index reads and actual use separately.
+- The selection in `corpus-v1.tsv` classifies installed recipes, including
+  evaluation and local inputs. Use `python acceptance/corpus_plan.py hart-server`
+  for a read-only inventory. Missing prerequisites, held inputs and absent files
+  are reported separately. Keep model observations distinct from curated
+  lexicons, private material and held-out evaluation inputs.
+- Use `python acceptance/corpus_releases.py` for upstream metadata. To acquire a
+  new foundation, use `./laplace.ps1 cloud pin -Bucket <bucket> -Snapshot <new.json>`.
+  This starts a regional Cloud Build job. It reads publishers into temporary
+  storage, uploads original files and verified archive members, and publishes
+  the manifest last. The operator sends declarations and receives metadata.
+  Reuse the manifest for subsequent runs. Review version changes to ICU, UCD,
+  DUCET, the identifier registries and the recipes before admission.
+- `python acceptance/ud_audit.py` inspects staging CoNLL-U files.
+  `python acceptance/ud_audit.py --snapshot cloud/ud-v2.19.json` checks the
+  pinned treebanks on the cloud host. `python acceptance/ud_probes.py`
+  compares the installed staging reader with stored evidence. The language
+  inventory uses `acceptance/corpus_languages.py` with `parallel`,
+  `dictionaries` and `knowledge`, then `summary` with their JSON output files.
+  Language counts describe source material. Evaluate comprehension and
+  generation with independent prompts.
 - On Windows, `laplace-ops test -Check cross-host-determinism` compares
   installed Windows and Linux results. Select `cloud-determinism` to include
   the running VM. `cloud-off-route` matches an API socket on HART-PROD to a
