@@ -128,6 +128,17 @@ From `Laplace-Operations`, run `python acceptance/corpus_effect.py --compare-uns
 
 Use `python acceptance/grounding.py` for the companion ordinary-language cases. Both live checks default to the installed Windows client and accept `--host hart-server` or `--host hart-cloud` for a running Linux installation. Staging resolves the operator's active modular release with `--where` and verifies package hashes before running. `python acceptance/role_evidence.py --desktop --mcp <installed-lpm.exe>` compares the desktop CLI, stdio and authenticated loopback HTTP using the installed firmware.
 
+For a comparison across installations, generate baseline JSONL files with `corpus_effect.py` on both hosts, then run the following commands from `Laplace-Operations`.
+
+```powershell
+python acceptance/corpus_delta.py desktop.jsonl --common-scope staging.jsonl > common.json
+python acceptance/corpus_effect.py --scope-file common.json --omit universal-dependencies > left.jsonl
+python acceptance/corpus_effect.py --host hart-server --scope-file common.json --omit universal-dependencies > right.jsonl
+python acceptance/corpus_delta.py left.jsonl --compare right.jsonl
+```
+
+The intersection retains only identical witness IDs, source assignments and lineages in both baselines. Each host verifies the selection against its installed registry. The comparison checks revisions, cache identities, extension versions, firmware, prompts and effective policies. It reports output agreement separately from agreement at recorded stages. Physical paths and posting counts can still differ between databases. A witness selection alone cannot establish hardware determinism.
+
 ## laplace said
 
 `laplace said [-d conninfo] [--firmware FILE] [--as USER] [--session NAME] [--by NAME] [--files] [--receipt FILE] PROMPT RESPONSE`. A turn said elsewhere: another program gave the response (`--by`, `Laplace` when none is given) and nothing is generated. The prompt and the response are decomposed as `laplace turn` decomposes its own, and the same writer records the user's `[session, turn]` at its ordinal under `UserPromptContent` and the responder's `[response, prompt]` under `ResponseContent`. The turn `[prompt, response]` is content: said again in the same session it is the claim the session holds, and nothing is witnessed again. `--files` reads both texts from files; `--receipt` writes `resolve` and `witness` as `laplace turn` does.

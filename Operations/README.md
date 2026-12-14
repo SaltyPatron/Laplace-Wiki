@@ -56,9 +56,18 @@ declared product checkout's `deploy/linux/runtime` sources.
   tree to a full release inventory without downloading its payload.
 - The selection in `corpus-v1.tsv` classifies installed recipes, including
   evaluation and local inputs. Use `python acceptance/corpus_plan.py hart-server`
-  for a read-only inventory. Missing prerequisites, held inputs and absent files
-  are reported separately. Keep model observations distinct from curated
-  lexicons, private material and held-out evaluation inputs.
+  for a read-only inventory. The plan counts files by recipe and distinguishes
+  deliberate omissions from files with no matching recipe. Add `--file-decisions`
+  to list the corresponding paths. Missing prerequisites, multiple matching
+  roots, held inputs and absent files appear separately. A plan describes
+  selection and cannot establish what an installed database has admitted.
+  Keep model observations distinct from curated lexicons, private material
+  and held-out evaluation inputs.
+- Run `python acceptance/corpus_duplicates.py --subtitles --verify-archives`
+  to stream both sides of each OPUS ZIP on staging, verify line counts
+  and compare uncompressed digests to any extracted copies. This reads
+  local members directly without publishing or admitting them. Equal line
+  counts alone cannot establish translation quality.
 - Use `python acceptance/corpus_releases.py` for upstream metadata. To acquire a
   new foundation, use `./laplace.ps1 cloud pin -Bucket <bucket> -Snapshot <new.json>`.
   This starts a regional Cloud Build job. It reads publishers into temporary
